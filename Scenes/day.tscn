@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://c5ko81i4sw3dx" path="res://Scenes/farm_plot.tscn" id="2_ouyqe"]
 [ext_resource type="Script" uid="uid://dyl8hln4wrh5i" path="res://Scripts/fishing_minigame.gd" id="3_3fw17"]
 [ext_resource type="Script" uid="uid://b5rrsppvdd34g" path="res://Scripts/inventory.gd" id="4_3fw17"]
+[ext_resource type="Script" uid="uid://baavn13iukk6" path="res://Scripts/top_bar.gd" id="4_5m5cp"]
 [ext_resource type="Script" uid="uid://dxbm6qk22feaq" path="res://Scripts/inventory_item_view.gd" id="5_3fw17"]
 [ext_resource type="Script" uid="uid://bjwcmpmn1hjwl" path="res://Scripts/fisherman.gd" id="6_3fw17"]
 [ext_resource type="Script" uid="uid://do4yvhkau0res" path="res://Scripts/shopkeeper.gd" id="7_3fw17"]
@@ -24,6 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://wf10r5ln6qef" path="res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/17_carrot/carrot_produce_normal.png" id="16_cndmr"]
 [ext_resource type="Script" uid="uid://dho0d6f4v6x77" path="res://Scripts/player_day.gd" id="19_nhfe3"]
 [ext_resource type="Texture2D" uid="uid://d23h68fu14opa" path="res://Art/farmer.png" id="20_x3w7q"]
+[ext_resource type="Script" uid="uid://bs1fmcr2jojer" path="res://Scripts/farming_controller.gd" id="27_trb1n"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7ys1n"]
 load_path = "res://.godot/imported/tileset.png-d8d0a97090e6d35817ee744c453cdafd.ctex"
@@ -72,6 +74,7 @@ position = Vector2(380, 250)
 custom_minimum_size = Vector2(1536, 96)
 offset_right = 40.0
 offset_bottom = 40.0
+script = ExtResource("4_5m5cp")
 
 [node name="Bar List" type="HBoxContainer" parent="UI/Top Bar" unique_id=937368691]
 layout_mode = 2
@@ -89,11 +92,18 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="Prompt Bar" type="PanelContainer" parent="UI" unique_id=1247134983]
-offset_right = 40.0
-offset_bottom = 40.0
+custom_minimum_size = Vector2(520, 48)
+offset_left = 508.0
+offset_top = 104.0
+offset_right = 1028.0
+offset_bottom = 152.0
 
 [node name="Prompt" type="Label" parent="UI/Prompt Bar" unique_id=1993687221]
 layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Move closer to a farm plot"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Planting Minigame" type="PanelContainer" parent="UI" unique_id=411542099]
 offset_right = 40.0
@@ -511,3 +521,6 @@ script = ExtResource("7_3fw17")
 
 [node name="Timer" type="Timer" parent="." unique_id=918389129]
 one_shot = true
+
+[node name="Farming Controller" type="Node" parent="." unique_id=75086754]
+script = ExtResource("27_trb1n")

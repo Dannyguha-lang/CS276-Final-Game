@@ -4,7 +4,8 @@ func updateType(type,num):
 	var node = get_node(type)
 	if node:
 		node.get_node("ButtonContents/Label").text = str(num)
-	
+		node.disabled = num <= 0
+
 func chooseSeed(type):
 	if type == Inventory.selected_seed:
 		Inventory.selected_seed = "None"

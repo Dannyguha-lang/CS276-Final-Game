@@ -49,6 +49,7 @@ func _ready() -> void:
 	crop_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	crop_sprite.texture = null
 	_load_crop_textures()
+	add_to_group("farm_plots")
 
 # Load all five growth stages.
 func _load_crop_textures() -> void:
