@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://phhugde5hp8e" path="res://Scripts/projectile.gd" id="1_kgygb"]
 [ext_resource type="Texture2D" uid="uid://b2r5t425c083e" path="res://Art/Weapons/Tiles/tile_0039.png" id="2_qxib4"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_ayv6d"]
+
 [node name="SpiderProjectile" type="Area2D" unique_id=1561469473]
 script = ExtResource("1_kgygb")
 
@@ -10,3 +12,4 @@ script = ExtResource("1_kgygb")
 texture = ExtResource("2_qxib4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=284250028]
+shape = SubResource("CircleShape2D_ayv6d")

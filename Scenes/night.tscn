@@ -21,6 +21,9 @@
 [ext_resource type="Texture2D" uid="uid://wotedkwcnb1p" path="res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/14_potato/potato_produce_normal.png" id="12_kp0df"]
 [ext_resource type="Texture2D" uid="uid://wf10r5ln6qef" path="res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/17_carrot/carrot_produce_normal.png" id="13_kyc5m"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ig4sm"]
+size = Vector2(18, 25)
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_loplb"]
 
 [node name="Night" type="Node2D" unique_id=96747280]
@@ -35,11 +38,18 @@ visible = false
 
 [node name="Decorations" type="TileMapLayer" parent="Map" unique_id=640230540]
 
+[node name="WaterCollision" type="StaticBody2D" parent="Map" unique_id=1432661106]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map/WaterCollision" unique_id=376493898]
+
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1171606268]
 position = Vector2(4, 85)
+collision_mask = 3
 script = ExtResource("3_fur6u")
 
 [node name="Player Collision" type="CollisionShape2D" parent="Player" unique_id=1348939472]
+position = Vector2(2, 0.5)
+shape = SubResource("RectangleShape2D_ig4sm")
 
 [node name="Player Sprite" type="Sprite2D" parent="Player" unique_id=2073896314]
 texture = ExtResource("4_7g1oc")

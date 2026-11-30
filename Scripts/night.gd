@@ -5,7 +5,7 @@ extends Node2D
 func _ready() -> void:
 	Inventory.time = "night"
 	timer.one_shot = true
-	timer.wait_time = 30
+	timer.wait_time = 60
 	timer.timeout.connect(turnDay)
 	$EnemySpawner.startTimer()
 	timer.start()

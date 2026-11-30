@@ -7,7 +7,7 @@ signal died(enemy: EnemyBase)
 @export var damage := 5.0
 @export var element := "none"
 @export var attack_cooldown := 0.5
-@export var attack_range := 5
+@export var attack_range := 25
 @export var repath_cooldown := 0.5
 @export var projectile_scene: PackedScene
 @export var projectile_speed = 300
@@ -57,7 +57,6 @@ func shoot():
 	projectile.speed = projectile_speed
 	projectile.damage = damage
 	projectile.element = element
-	print("projectile ", projectile.direction, " ", projectile_speed )
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
