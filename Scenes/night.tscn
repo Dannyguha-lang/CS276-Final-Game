@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://d1ef1q5u5s5pd" path="res://Scripts/seed_buttons_night.gd" id="4_loplb"]
 [ext_resource type="Texture2D" uid="uid://gflfcelfj2xu" path="res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/01_tomato/tomato_produce_normal.png" id="5_hurcf"]
 [ext_resource type="Texture2D" uid="uid://dmdvspiwqcm3g" path="res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/02_cucumber/cucumber_produce_normal.png" id="6_gkxo8"]
+[ext_resource type="Script" uid="uid://baavn13iukk6" path="res://Scripts/top_bar.gd" id="7_ayv6d"]
 [ext_resource type="Texture2D" uid="uid://cqddga5cppvxi" path="res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/04_corn/corn_produce_normal.png" id="7_ckpq3"]
 [ext_resource type="Texture2D" uid="uid://b88t0o03qoyt7" path="res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/05_pumpkin/pumpkin_produce_normal.png" id="8_udoo7"]
 [ext_resource type="Texture2D" uid="uid://c4snqh5worwrd" path="res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/08_onion/onion_produce_normal.png" id="9_fur6u"]
@@ -57,6 +58,7 @@ enemy_base = ExtResource("3_ckpq3")
 custom_minimum_size = Vector2(1536, 96)
 offset_right = 40.0
 offset_bottom = 40.0
+script = ExtResource("7_ayv6d")
 
 [node name="Bar List" type="HBoxContainer" parent="UI/Top Bar" unique_id=801521391]
 layout_mode = 2
@@ -68,6 +70,9 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="Phase Label" type="Label" parent="UI/Top Bar/Bar List" unique_id=1177599100]
+layout_mode = 2
+
+[node name="Health Bar" type="Label" parent="UI/Top Bar/Bar List" unique_id=1311176255]
 layout_mode = 2
 
 [node name="Prompt Bar" type="PanelContainer" parent="UI" unique_id=522766153]

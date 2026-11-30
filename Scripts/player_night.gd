@@ -5,8 +5,13 @@ extends CharacterBody2D
 const MIN_POS = Vector2(54, 95)
 const MAX_POS = Vector2(1460, 860)
 
-@export var max_health: float = 100.0
-var health: float = 100.0
+var max_health: float:
+	get:
+		return float(Player.battle_stats["Max Health"])
+
+var health: float:
+	get:
+		return Player.current_health
 
 @export var bullet_scene: PackedScene = preload("res://scenes/bullet.tscn")
 @export var fire_rate: float = 0.20
@@ -18,14 +23,7 @@ func _ready() -> void:
 	if Player.has_saved_position:
 		global_position = Player.saved_position
 		
-	max_health = Player.battle_stats["Max Health"]
-	SPEED = Player.battle_stats["Speed"]
-	
-	if Player.current_health > 0:
-		health = Player.current_health
-	else:
-		health = max_health
-		Player.current_health = health
+		SPEED = Player.battle_stats["Speed"]
 
 func _physics_process(delta: float) -> void:
 	# Godot's arrow-key input actions.
@@ -152,7 +150,7 @@ func _apply_ability_modifier(bullet: Node2D) -> void:
 			bullet.damage = 25.0
 
 func takeDamage(amount: float,element:String) -> void:
-	health = max(health - amount, 0.0)
+	Player.takeDamage(amount)
 
 	var message = "OUCH! -%d HP  |  HP: %d/%d" % [
 		int(amount),
@@ -176,9 +174,8 @@ func takeDamage(amount: float,element:String) -> void:
 func die() -> void:
 	#get_tree().current_scene._notify("GAME OVER! Player died!")
 	set_physics_process(false)
-	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+	get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
 	
 func _exit_tree() -> void:
 	Player.saved_position = global_position
 	Player.has_saved_position = true
-	Player.current_health = health

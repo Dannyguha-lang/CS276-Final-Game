@@ -12,6 +12,8 @@ func _ready() -> void:
 	select_difficulty.item_selected.connect(setDifficulty)
 
 func _on_start_pressed() -> void:
+	if Player.current_health <= 0:
+		Player.current_health = float(Player.battle_stats["Max Health"])
 	get_tree().change_scene_to_packed(day)
 
 func _on_quit_pressed() -> void:
