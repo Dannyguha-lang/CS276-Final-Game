@@ -16,8 +16,7 @@ const weapon_chance = 0.10
 @onready var shadow: Sprite2D = $Background/Shadow
 @onready var bobber: Sprite2D = $Background/Bobber
 @onready var water: TextureRect = $Background
-@onready var result_container:PanelContainer = $ResultContainer
-@onready var result:Label = $ResultContainer/Result
+@onready var prompt = $"../../../FarmingController"
 var current_pattern;
 var offset;
 # Called when the node enters the scene tree for the first time.
@@ -28,8 +27,6 @@ func _input(event) -> void:
 	if state == State.GUESS and event.is_action_pressed("cast"):
 		guess()
 func start() -> void:
-	result.hide()
-	result_container.hide()
 	show()
 	await get_tree().process_frame
 	centre = water.size / 2.0
@@ -106,9 +103,7 @@ func guess() -> void:
 	await get_tree().create_timer(1).timeout
 	shadow.hide()
 	Inventory.addFish(catch,rarity)
-	result.text = "catch: %s \n rarity: %s" % [catch,rarity]
-	result.show()
-	result_container.show()
+	prompt.show_status("catch: %s \n rarity: %s" % [catch,rarity])
 	await get_tree().create_timer(2).timeout
 	start()
 	

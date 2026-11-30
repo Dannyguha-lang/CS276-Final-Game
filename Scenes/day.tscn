@@ -91,14 +91,14 @@ layout_mode = 2
 [node name="Health Bar" type="Label" parent="UI/Top Bar/Bar List" unique_id=1954459105]
 layout_mode = 2
 
-[node name="Prompt Bar" type="PanelContainer" parent="UI" unique_id=1247134983]
+[node name="PromptBar" type="PanelContainer" parent="UI" unique_id=1247134983]
 custom_minimum_size = Vector2(520, 48)
 offset_left = 508.0
 offset_top = 104.0
 offset_right = 1028.0
 offset_bottom = 152.0
 
-[node name="Prompt" type="Label" parent="UI/Prompt Bar" unique_id=1993687221]
+[node name="Prompt" type="Label" parent="UI/PromptBar" unique_id=1993687221]
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "Move closer to a farm plot"
@@ -176,12 +176,6 @@ scale = Vector2(4, 4)
 texture = ExtResource("8_cndmr")
 region_enabled = true
 region_rect = Rect2(48, 48, 16, 16)
-
-[node name="ResultContainer" type="PanelContainer" parent="UI/UIRoot/FishingMinigame" unique_id=1299947524]
-layout_mode = 2
-
-[node name="Result" type="Label" parent="UI/UIRoot/FishingMinigame/ResultContainer" unique_id=1299240638]
-layout_mode = 2
 
 [node name="Inventory" type="PanelContainer" parent="UI/UIRoot" unique_id=129611976]
 custom_minimum_size = Vector2(320, 320)
@@ -522,5 +516,5 @@ script = ExtResource("7_3fw17")
 [node name="Timer" type="Timer" parent="." unique_id=918389129]
 one_shot = true
 
-[node name="Farming Controller" type="Node" parent="." unique_id=75086754]
+[node name="FarmingController" type="Node" parent="." unique_id=75086754]
 script = ExtResource("27_trb1n")

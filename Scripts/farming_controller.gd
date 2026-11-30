@@ -16,8 +16,8 @@ const HARVEST_AMMO = {
 }
 
 @onready var player: CharacterBody2D = $"../Player"
-@onready var prompt_bar: PanelContainer = $"../UI/Prompt Bar"
-@onready var prompt_label: Label = $"../UI/Prompt Bar/Prompt"
+@onready var prompt_bar: PanelContainer = $"../UI/PromptBar"
+@onready var prompt_label: Label = $"../UI/PromptBar/Prompt"
 
 var selected_plot: FarmPlot = null
 

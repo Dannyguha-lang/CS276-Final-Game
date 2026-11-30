@@ -20,6 +20,7 @@ func addFish(catch,rarity):
 		weapons.append(rarity)
 	else:
 		fish.append(rarity)
+		print(fish)
 
 func addSeeds(type:String,number:int) -> bool:
 	if type not in seeds:
