@@ -54,29 +54,6 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("shoot") and fire_cooldown <= 0:
 		shoot()
 		
-func _unhandled_key_input(event: InputEvent) -> void:
-	if not event is InputEventKey or not event.pressed or event.echo:
-		return
-		
-	match event.keycode:
-		KEY_1:
-			Inventory.selected_ammo = "None"
-		KEY_2:
-			Inventory.selected_ammo = "chilli"
-		KEY_3:
-			Inventory.selected_ammo = "pumpkin"
-		KEY_4:
-			Inventory.selected_ammo = "carrot"
-		KEY_5:
-			Inventory.selected_ammo = "cucumber"
-		KEY_6:
-			Inventory.selected_ammo = "radish"
-		KEY_7:
-			Inventory.selected_ammo = "tomato"
-		KEY_8:
-			Inventory.selected_ammo = "corn"
-		KEY_9:
-			Inventory.selected_ammo = "potato"
 		
 func shoot() -> void:
 	if bullet_scene == null:

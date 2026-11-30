@@ -10,7 +10,6 @@
 [ext_resource type="Script" uid="uid://dxbm6qk22feaq" path="res://Scripts/inventory_item_view.gd" id="5_3fw17"]
 [ext_resource type="Script" uid="uid://bjwcmpmn1hjwl" path="res://Scripts/fisherman.gd" id="6_3fw17"]
 [ext_resource type="Script" uid="uid://do4yvhkau0res" path="res://Scripts/shopkeeper.gd" id="7_3fw17"]
-[ext_resource type="Texture2D" uid="uid://ds3wb5pcwgnmp" path="res://Tile Sets/Water+.png" id="7_7ys1n"]
 [ext_resource type="Script" uid="uid://dufkvihhk7sjo" path="res://Scripts/seed_buttons_day.gd" id="7_lvtp1"]
 [ext_resource type="Texture2D" uid="uid://mot4yh2rkaoq" path="res://Art/enemies/fish.png" id="8_7ys1n"]
 [ext_resource type="Texture2D" uid="uid://bhk7epcd4haaw" path="res://Tile Sets/global.png" id="8_cndmr"]
@@ -26,9 +25,12 @@
 [ext_resource type="Script" uid="uid://dho0d6f4v6x77" path="res://Scripts/player_day.gd" id="19_nhfe3"]
 [ext_resource type="Texture2D" uid="uid://d23h68fu14opa" path="res://Art/farmer.png" id="20_x3w7q"]
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7ys1n"]
+load_path = "res://.godot/imported/tileset.png-d8d0a97090e6d35817ee744c453cdafd.ctex"
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_kp0df"]
-atlas = ExtResource("7_7ys1n")
-region = Rect2(32, 0, 16, 16)
+atlas = SubResource("CompressedTexture2D_7ys1n")
+region = Rect2(144, 16, 16, 16)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lvtp1"]
 
@@ -121,7 +123,8 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="UIRoot" type="Control" parent="UI" unique_id=358371850]
-custom_minimum_size = Vector2(640, 512)
+custom_minimum_size = Vector2(512, 512)
+custom_maximum_size = Vector2(512, -1)
 propagate_maximum_size = true
 layout_mode = 3
 anchors_preset = 0
@@ -159,6 +162,7 @@ texture = ExtResource("8_7ys1n")
 region_rect = Rect2(48, 48, 16, 16)
 
 [node name="Bobber" type="Sprite2D" parent="UI/UIRoot/FishingMinigame/Background" unique_id=34577300]
+scale = Vector2(4, 4)
 texture = ExtResource("8_cndmr")
 region_enabled = true
 region_rect = Rect2(48, 48, 16, 16)
@@ -273,9 +277,10 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 16
 text = "↑"
 
-[node name="tomato" type="Button" parent="UI/SideBar/SeedButtons" unique_id=1897161425]
+[node name="tomato" type="Button" parent="UI/SideBar/SeedButtons" unique_id=1659256164]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
+toggle_mode = true
 
 [node name="ButtonContents" type="VBoxContainer" parent="UI/SideBar/SeedButtons/tomato" unique_id=66304135]
 custom_minimum_size = Vector2(64, 0)
@@ -295,9 +300,10 @@ text = "0
 "
 horizontal_alignment = 1
 
-[node name="cucumber" type="Button" parent="UI/SideBar/SeedButtons" unique_id=526466424]
+[node name="cucumber" type="Button" parent="UI/SideBar/SeedButtons" unique_id=2117191182]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
+toggle_mode = true
 
 [node name="ButtonContents" type="VBoxContainer" parent="UI/SideBar/SeedButtons/cucumber" unique_id=1686100469]
 custom_minimum_size = Vector2(64, 0)
@@ -317,9 +323,10 @@ text = "0
 "
 horizontal_alignment = 1
 
-[node name="corn" type="Button" parent="UI/SideBar/SeedButtons" unique_id=1968371936]
+[node name="corn" type="Button" parent="UI/SideBar/SeedButtons" unique_id=125462747]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
+toggle_mode = true
 
 [node name="ButtonContents" type="VBoxContainer" parent="UI/SideBar/SeedButtons/corn" unique_id=413310751]
 custom_minimum_size = Vector2(64, 0)
@@ -339,9 +346,10 @@ text = "0
 "
 horizontal_alignment = 1
 
-[node name="pumpkin" type="Button" parent="UI/SideBar/SeedButtons" unique_id=1332662983]
+[node name="pumpkin" type="Button" parent="UI/SideBar/SeedButtons" unique_id=810957657]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
+toggle_mode = true
 
 [node name="ButtonContents" type="VBoxContainer" parent="UI/SideBar/SeedButtons/pumpkin" unique_id=718745906]
 custom_minimum_size = Vector2(64, 0)
@@ -361,9 +369,10 @@ text = "0
 "
 horizontal_alignment = 1
 
-[node name="onion" type="Button" parent="UI/SideBar/SeedButtons" unique_id=2106684662]
+[node name="onion" type="Button" parent="UI/SideBar/SeedButtons" unique_id=768048198]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
+toggle_mode = true
 
 [node name="ButtonContents" type="VBoxContainer" parent="UI/SideBar/SeedButtons/onion" unique_id=1453468867]
 custom_minimum_size = Vector2(64, 0)
@@ -383,9 +392,10 @@ text = "0
 "
 horizontal_alignment = 1
 
-[node name="chilli" type="Button" parent="UI/SideBar/SeedButtons" unique_id=669542685]
+[node name="chilli" type="Button" parent="UI/SideBar/SeedButtons" unique_id=2146057792]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
+toggle_mode = true
 
 [node name="ButtonContents" type="VBoxContainer" parent="UI/SideBar/SeedButtons/chilli" unique_id=887523303]
 custom_minimum_size = Vector2(64, 0)
@@ -405,9 +415,10 @@ text = "0
 "
 horizontal_alignment = 1
 
-[node name="radish" type="Button" parent="UI/SideBar/SeedButtons" unique_id=1999224794]
+[node name="radish" type="Button" parent="UI/SideBar/SeedButtons" unique_id=1776021445]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
+toggle_mode = true
 
 [node name="ButtonContents" type="VBoxContainer" parent="UI/SideBar/SeedButtons/radish" unique_id=1355779663]
 custom_minimum_size = Vector2(64, 0)
@@ -427,9 +438,10 @@ text = "0
 "
 horizontal_alignment = 1
 
-[node name="potato" type="Button" parent="UI/SideBar/SeedButtons" unique_id=1035074739]
+[node name="potato" type="Button" parent="UI/SideBar/SeedButtons" unique_id=1164662295]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
+toggle_mode = true
 
 [node name="ButtonContents" type="VBoxContainer" parent="UI/SideBar/SeedButtons/potato" unique_id=1674082029]
 custom_minimum_size = Vector2(64, 0)
@@ -449,9 +461,10 @@ text = "0
 "
 horizontal_alignment = 1
 
-[node name="carrot" type="Button" parent="UI/SideBar/SeedButtons" unique_id=735847254]
+[node name="carrot" type="Button" parent="UI/SideBar/SeedButtons" unique_id=213083967]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
+toggle_mode = true
 
 [node name="ButtonContents" type="VBoxContainer" parent="UI/SideBar/SeedButtons/carrot" unique_id=819089519]
 custom_minimum_size = Vector2(64, 0)

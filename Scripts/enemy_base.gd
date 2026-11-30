@@ -112,4 +112,5 @@ func apply_stun(duration: float) -> void:
 	
 func die() -> void:
 	died.emit(self)
+	Inventory.spawnLoot()
 	queue_free()

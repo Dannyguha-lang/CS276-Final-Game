@@ -192,6 +192,7 @@ text = "↑"
 [node name="tomato" type="Button" parent="UI/SideBar/SeedButtons" unique_id=2129646908]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
+toggle_mode = true
 
 [node name="ButtonContents" type="VBoxContainer" parent="UI/SideBar/SeedButtons/tomato" unique_id=8608619]
 custom_minimum_size = Vector2(64, 0)
@@ -214,6 +215,7 @@ horizontal_alignment = 1
 [node name="cucumber" type="Button" parent="UI/SideBar/SeedButtons" unique_id=408211449]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
+toggle_mode = true
 
 [node name="ButtonContents" type="VBoxContainer" parent="UI/SideBar/SeedButtons/cucumber" unique_id=2066563763]
 custom_minimum_size = Vector2(64, 0)
@@ -236,6 +238,7 @@ horizontal_alignment = 1
 [node name="corn" type="Button" parent="UI/SideBar/SeedButtons" unique_id=1498275946]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
+toggle_mode = true
 
 [node name="ButtonContents" type="VBoxContainer" parent="UI/SideBar/SeedButtons/corn" unique_id=2040370447]
 custom_minimum_size = Vector2(64, 0)
@@ -258,6 +261,7 @@ horizontal_alignment = 1
 [node name="pumpkin" type="Button" parent="UI/SideBar/SeedButtons" unique_id=1820011487]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
+toggle_mode = true
 
 [node name="ButtonContents" type="VBoxContainer" parent="UI/SideBar/SeedButtons/pumpkin" unique_id=790403709]
 custom_minimum_size = Vector2(64, 0)
@@ -280,6 +284,7 @@ horizontal_alignment = 1
 [node name="onion" type="Button" parent="UI/SideBar/SeedButtons" unique_id=361038860]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
+toggle_mode = true
 
 [node name="ButtonContents" type="VBoxContainer" parent="UI/SideBar/SeedButtons/onion" unique_id=922547517]
 custom_minimum_size = Vector2(64, 0)
@@ -302,6 +307,7 @@ horizontal_alignment = 1
 [node name="chilli" type="Button" parent="UI/SideBar/SeedButtons" unique_id=1016517229]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
+toggle_mode = true
 
 [node name="ButtonContents" type="VBoxContainer" parent="UI/SideBar/SeedButtons/chilli" unique_id=1488920993]
 custom_minimum_size = Vector2(64, 0)
@@ -324,6 +330,7 @@ horizontal_alignment = 1
 [node name="radish" type="Button" parent="UI/SideBar/SeedButtons" unique_id=432139285]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
+toggle_mode = true
 
 [node name="ButtonContents" type="VBoxContainer" parent="UI/SideBar/SeedButtons/radish" unique_id=1791991493]
 custom_minimum_size = Vector2(64, 0)
@@ -346,6 +353,7 @@ horizontal_alignment = 1
 [node name="potato" type="Button" parent="UI/SideBar/SeedButtons" unique_id=387160448]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
+toggle_mode = true
 
 [node name="ButtonContents" type="VBoxContainer" parent="UI/SideBar/SeedButtons/potato" unique_id=1277763968]
 custom_minimum_size = Vector2(64, 0)
@@ -368,6 +376,7 @@ horizontal_alignment = 1
 [node name="carrot" type="Button" parent="UI/SideBar/SeedButtons" unique_id=1366972379]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
+toggle_mode = true
 
 [node name="ButtonContents" type="VBoxContainer" parent="UI/SideBar/SeedButtons/carrot" unique_id=19993852]
 custom_minimum_size = Vector2(64, 0)

@@ -9,12 +9,12 @@ class Base:
 	func get_position(_t: float) -> Vector2:
 		return Vector2.ZERO
  
-	# Phase in radians, 0..TAU over one period
+	# Phase in radians
 	func phase(t: float) -> float:
 		return t * TAU / period
  
  
-	#Randomise Variables
+	# Randomise Variables
 	func randomised(variation := 0.15) -> Base:
 		period *= randf_range(1.0 - variation, 1.0 + variation)
 		radius *= randf_range(1.0 - variation, 1.0)

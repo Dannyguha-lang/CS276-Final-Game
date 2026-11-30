@@ -6,8 +6,13 @@ func updateType(type,num):
 		node.get_node("ButtonContents/Label").text = str(num)
 	
 func chooseSeed(type):
-	if type in Inventory.seeds and Inventory.seeds[type] > 0:
+	if type == Inventory.selected_seed:
+		Inventory.selected_seed = "None"
+		ExpandCollapse()
+	elif type in Inventory.seeds and Inventory.seeds[type] > 0:
 		Inventory.selected_seed = type
+		ExpandCollapse()
+	
 func ExpandCollapse():
 	if collapsed:
 		for type in Inventory.ammo:
@@ -17,10 +22,12 @@ func ExpandCollapse():
 				node.disabled = true
 			else:
 				node.disabled = false
-			if type != Inventory.selected_ammo:
+			if type != Inventory.selected_seed:
 				node.hide()
+				node.button_pressed = false
 			else:
 				node.show()
+				node.button_pressed = true
 	else:
 		for type in Inventory.ammo:
 			var node = get_node(type)
@@ -29,7 +36,13 @@ func ExpandCollapse():
 				node.disabled = true
 			else:
 				node.disabled = false
-			node.show()
+			if type != Inventory.selected_seed:
+				node.show()
+				node.button_pressed = false
+
+			else:
+				node.show()
+				node.button_pressed = true
 
 func ExpandCollapsePress():
 	collapsed = not collapsed

@@ -55,23 +55,23 @@ func _process(delta: float) -> void:
 				state = State.GUESS
 				bobber.show()
 		State.GUESS:
-			t+=1
+			t+=delta
 			bobber.position = get_local_mouse_position()
 
 
 func calculateRarity(dist):
 	var chance = 0.03
-	if dist <= 3:
+	if dist <= 50:
 		chance += 0.03
-	elif dist <= 6:
+	elif dist <= 100:
 		chance += 0.02
-	elif dist <= 9:
+	elif dist <= 150:
 		chance += 0.01
-	elif dist <= 12:
+	elif dist <= 200:
 		chance -= 0.00
-	elif dist <= 15:
+	elif dist <= 250:
 		chance -= 0.01
-	elif dist <= 18:
+	elif dist <= 300:
 		chance -= 0.02
 	else:
 		chance -= 0.03
@@ -96,6 +96,7 @@ func calculateCatch():
 func guess() -> void:
 	state = State.REVEAL
 	target = centre + pattern(t)
+	bobber.position = get_local_mouse_position()
 	var dist := bobber.position.distance_to(target)
 	shadow.position = target
 	shadow.show()

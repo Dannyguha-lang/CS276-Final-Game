@@ -9,7 +9,7 @@ var mob_speed_multiplier = 1.0
 var mob_spawn_rate_multiplier = 1.0
 
 
-func setDifficulty(new_dif):
+func setDifficulty(new_dif): 
 	match new_dif:
 		"Easy":
 			difficulty = "Easy"

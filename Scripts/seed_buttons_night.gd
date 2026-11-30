@@ -4,13 +4,16 @@ func updateType(type,num):
 	var node = get_node(type)
 	if node:
 		node.get_node("ButtonContents/Label").text = str(num)
-
-
+	
 func chooseAmmo(type):
-	if type in Inventory.ammo and Inventory.ammo[type] > 0:
+	print(type)
+	if type == Inventory.selected_ammo:
+		Inventory.selected_ammo = "None"
+		ExpandCollapse()
+	elif type in Inventory.ammo and Inventory.ammo[type] > 0:
 		Inventory.selected_ammo = type
-
-
+		ExpandCollapse()
+	
 func ExpandCollapse():
 	if collapsed:
 		for type in Inventory.ammo:
@@ -22,8 +25,10 @@ func ExpandCollapse():
 				node.disabled = false
 			if type != Inventory.selected_ammo:
 				node.hide()
+				node.button_pressed = false
 			else:
 				node.show()
+				node.button_pressed = true
 	else:
 		for type in Inventory.ammo:
 			var node = get_node(type)
@@ -31,9 +36,14 @@ func ExpandCollapse():
 			if Inventory.ammo[type] <= 0:
 				node.disabled = true
 			else:
-				
 				node.disabled = false
-			node.show()
+			if type != Inventory.selected_ammo:
+				node.show()
+				node.button_pressed = false
+
+			else:
+				node.show()
+				node.button_pressed = true
 
 func ExpandCollapsePress():
 	collapsed = not collapsed
@@ -42,10 +52,7 @@ func ExpandCollapsePress():
 		$Panel/VBox/ExpandCollapse.text = "↓"
 	else:
 		$Panel/VBox/ExpandCollapse.text = "↑"
-	
-	
-			
-	
+		
 func _ready() -> void:
 	$tomato.pressed.connect(chooseAmmo.bind("tomato"))
 	$cucumber.pressed.connect(chooseAmmo.bind("cucumber"))
