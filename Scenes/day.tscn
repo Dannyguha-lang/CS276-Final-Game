@@ -36,6 +36,9 @@ region = Rect2(144, 16, 16, 16)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lvtp1"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5m5cp"]
+size = Vector2(23, 29)
+
 [node name="Day" type="Node2D" unique_id=419098203]
 script = ExtResource("1_kfifp")
 
@@ -490,9 +493,12 @@ horizontal_alignment = 1
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=971847733]
 position = Vector2(4, 85)
+collision_mask = 3
 script = ExtResource("19_nhfe3")
 
-[node name="Player Collision" type="CollisionShape2D" parent="Player" unique_id=899559284]
+[node name="Player Collision" type="CollisionShape2D" parent="Player" unique_id=561366062]
+position = Vector2(1.5, 0.5)
+shape = SubResource("RectangleShape2D_5m5cp")
 
 [node name="Player Sprite" type="Sprite2D" parent="Player" unique_id=1297459562]
 texture = ExtResource("20_x3w7q")
