@@ -9,6 +9,7 @@ var has_saved_position: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func takeDamage(amount: float) -> void:
+	print()
 	current_health = maxf(current_health - maxf(amount, 0.0), 0.0)
 
 func heal(amount: float) -> void:

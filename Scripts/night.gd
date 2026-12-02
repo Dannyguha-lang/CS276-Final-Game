@@ -9,11 +9,6 @@ func _ready() -> void:
 	timer.timeout.connect(turnDay)
 	$EnemySpawner.startTimer()
 	timer.start()
-	
-	await get_tree().create_timer(3.0).timeout
-	$Player.takeDamage(40.0, "none")
-	await get_tree().create_timer(3.0).timeout
-	Player.heal(25.0)
 
 func turnDay():
 	Inventory.addCycle()
