@@ -1,15 +1,126 @@
 [gd_scene format=3 uid="uid://cy4myb65rp3ek"]
 
+[ext_resource type="PackedScene" uid="uid://h17rjoh23tc8" path="res://Scenes/night_map.tscn" id="1_1ehe0"]
 [ext_resource type="Theme" uid="uid://cx80qejhsmb8e" path="res://Themes/ui.tres" id="1_28flt"]
-[ext_resource type="TileSet" uid="uid://cbjwsftw33k84" path="res://Tile Sets/Day_Background.tres" id="1_48xlc"]
 [ext_resource type="Script" uid="uid://bqaua8ecgq7gw" path="res://Scripts/menu.gd" id="3_1ehe0"]
+
+[sub_resource type="Gradient" id="Gradient_lamp"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1ehe0"]
+gradient = SubResource("Gradient_lamp")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_1ehe0"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ce3w2"]
+gradient = SubResource("Gradient_1ehe0")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
 
 [node name="Main Menu" type="Node2D" unique_id=1206387288]
 
-[node name="Map" type="Node2D" parent="." unique_id=789994657]
+[node name="NightMap" parent="." unique_id=1018886322 instance=ExtResource("1_1ehe0")]
+position = Vector2(0, 1)
 
-[node name="Background" type="TileMapLayer" parent="Map" unique_id=1518350326]
-tile_set = ExtResource("1_48xlc")
+[node name="Credits" type="PointLight2D" parent="NightMap" unique_id=1910529673]
+position = Vector2(767.00006, 399.99997)
+scale = Vector2(4.16, 3.52)
+color = Color(1, 0.82, 0.5, 1)
+energy = 1.1
+texture = SubResource("GradientTexture2D_1ehe0")
+
+[node name="Lamp1" type="PointLight2D" parent="NightMap" unique_id=815018081]
+position = Vector2(228, 107)
+color = Color(1, 0.82, 0.5, 1)
+energy = 1.1
+blend_mode = 1
+texture = SubResource("GradientTexture2D_ce3w2")
+
+[node name="Lamp2" type="PointLight2D" parent="NightMap" unique_id=2004321332]
+position = Vector2(972, 421)
+color = Color(1, 0.82, 0.5, 1)
+energy = 1.1
+blend_mode = 1
+texture = SubResource("GradientTexture2D_ce3w2")
+
+[node name="Lamp3" type="PointLight2D" parent="NightMap" unique_id=971473663]
+position = Vector2(1067, 420)
+color = Color(1, 0.82, 0.5, 1)
+energy = 1.1
+blend_mode = 1
+texture = SubResource("GradientTexture2D_ce3w2")
+
+[node name="Lamp4" type="PointLight2D" parent="NightMap" unique_id=715051690]
+position = Vector2(1212, 421)
+color = Color(1, 0.82, 0.5, 1)
+energy = 1.1
+blend_mode = 1
+texture = SubResource("GradientTexture2D_ce3w2")
+
+[node name="Lamp5" type="PointLight2D" parent="NightMap" unique_id=1084745446]
+position = Vector2(1308, 422)
+color = Color(1, 0.82, 0.5, 1)
+energy = 1.1
+blend_mode = 1
+texture = SubResource("GradientTexture2D_ce3w2")
+
+[node name="Lamp6" type="PointLight2D" parent="NightMap" unique_id=1302517728]
+position = Vector2(372, 686)
+color = Color(1, 0.82, 0.5, 1)
+energy = 1.1
+blend_mode = 1
+texture = SubResource("GradientTexture2D_ce3w2")
+
+[node name="Lamp7" type="PointLight2D" parent="NightMap" unique_id=127505465]
+position = Vector2(660, 710)
+color = Color(1, 0.82, 0.5, 1)
+energy = 1.1
+blend_mode = 1
+texture = SubResource("GradientTexture2D_ce3w2")
+
+[node name="Lamp8" type="PointLight2D" parent="NightMap" unique_id=1966752570]
+position = Vector2(660, 806)
+color = Color(1, 0.82, 0.5, 1)
+energy = 1.1
+blend_mode = 1
+texture = SubResource("GradientTexture2D_ce3w2")
+
+[node name="Lamp9" type="PointLight2D" parent="NightMap" unique_id=1593376403]
+position = Vector2(876, 710)
+color = Color(1, 0.82, 0.5, 1)
+energy = 1.1
+blend_mode = 1
+texture = SubResource("GradientTexture2D_ce3w2")
+
+[node name="Lamp10" type="PointLight2D" parent="NightMap" unique_id=1606902954]
+position = Vector2(876, 806)
+color = Color(1, 0.82, 0.5, 1)
+energy = 1.1
+blend_mode = 1
+texture = SubResource("GradientTexture2D_ce3w2")
+
+[node name="Lamp11" type="PointLight2D" parent="NightMap" unique_id=787781506]
+position = Vector2(1164, 734)
+color = Color(1, 0.82, 0.5, 1)
+energy = 1.1
+blend_mode = 1
+texture = SubResource("GradientTexture2D_ce3w2")
+
+[node name="Lamp12" type="PointLight2D" parent="NightMap" unique_id=1753765461]
+position = Vector2(1260, 735)
+color = Color(1, 0.82, 0.5, 1)
+energy = 1.1
+blend_mode = 1
+texture = SubResource("GradientTexture2D_ce3w2")
 
 [node name="Menu" type="PanelContainer" parent="." unique_id=283551056]
 custom_minimum_size = Vector2(200, 200)
@@ -56,3 +167,28 @@ custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 text = "Quit
 "
+
+[node name="Credits" type="Button" parent="Menu/MarginContainer/VBoxContainer" unique_id=1206697761]
+layout_mode = 2
+text = "Credits"
+
+[node name="Credits" type="PanelContainer" parent="." unique_id=1483751231]
+custom_minimum_size = Vector2(200, 210)
+offset_left = 664.0
+offset_top = 287.0
+offset_right = 864.0
+offset_bottom = 497.0
+theme = ExtResource("1_28flt")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Credits" unique_id=1600608848]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Credits/VBoxContainer" unique_id=30700461]
+layout_mode = 2
+text = "Credits"
+horizontal_alignment = 1
+
+[node name="Settings" type="PanelContainer" parent="." unique_id=1923106401]
+offset_right = 40.0
+offset_bottom = 40.0
+theme = ExtResource("1_28flt")
