@@ -22,8 +22,9 @@ var stun_time: float = 0.0
 var nav_ready := false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	add_to_group("enemies")     
+	addDifficulty(true,true,true)
 	health = max_health
+	add_to_group("enemies")     
 	target = get_tree().get_first_node_in_group("player")
 	
 	attack_timer.one_shot = true
@@ -34,6 +35,7 @@ func _ready() -> void:
 	
 	nav.path_desired_distance = 8.0
 	nav.target_desired_distance = attack_range
+	
 	
 	nav_ready = true
 func setAttackTimer():
@@ -113,3 +115,11 @@ func die() -> void:
 	died.emit(self)
 	Inventory.spawnLoot()
 	queue_free()
+
+func addDifficulty(d,s,h):
+	if d:
+		damage *= Difficulty.mob_damage_multiplier
+	if s:
+		speed *= Difficulty.mob_speed_multiplier
+	if h:
+		max_health *= Difficulty.mob_health_multiplier

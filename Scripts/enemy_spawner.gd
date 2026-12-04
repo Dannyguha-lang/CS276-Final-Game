@@ -1,15 +1,16 @@
 extends Node2D
-@export var max_enemies = 100
+@export var base_enemies = 100
 @export var spawn_time = 0.1
 @export var enemy_base:PackedScene
 var enemy_unlocks = {"ladybird":0,"rat":0,"bee":3,"fish":4,"snail":1,"bat":2,"spider":0}
-
+var max_enemies = 0
 @onready var spawn_timer: Timer = $SpawnerTimer
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	spawn_timer.wait_time = spawn_time
+	spawn_timer.wait_time = spawn_time / Difficulty.mob_spawn_rate_multiplier
 	spawn_timer.timeout.connect(_on_spawn_timer_timeout)
+	max_enemies = base_enemies * Difficulty.maximum_mobs_multiplier * Inventory.current_cycle
 	
 func startTimer():
 	spawn_timer.start()
@@ -41,8 +42,6 @@ func getRandomEnemy():
 	var ran = randi_range(0,len(pool) - 1)
 	return pool[ran]
 
-func updateMaxEnemies(num):
-	max_enemies = num
 func randomEdge(type):
 	if type == "fish":
 		var radius = 150

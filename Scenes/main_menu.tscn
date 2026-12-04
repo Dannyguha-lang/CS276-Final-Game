@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://h17rjoh23tc8" path="res://Scenes/night_map.tscn" id="1_1ehe0"]
 [ext_resource type="Theme" uid="uid://cx80qejhsmb8e" path="res://Themes/ui.tres" id="1_28flt"]
 [ext_resource type="Script" uid="uid://bqaua8ecgq7gw" path="res://Scripts/menu.gd" id="3_1ehe0"]
+[ext_resource type="Script" uid="uid://dyp21vsk2s6f5" path="res://Scenes/contents_controls.gd" id="4_ce3w2"]
 
 [sub_resource type="Gradient" id="Gradient_lamp"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -183,12 +184,138 @@ theme = ExtResource("1_28flt")
 [node name="VBoxContainer" type="VBoxContainer" parent="Credits" unique_id=1600608848]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Credits/VBoxContainer" unique_id=30700461]
+[node name="Title" type="Label" parent="Credits/VBoxContainer" unique_id=30700461]
 layout_mode = 2
 text = "Credits"
 horizontal_alignment = 1
 
+[node name="credit1" type="Label" parent="Credits/VBoxContainer" unique_id=930051770]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Background Assets:"
+autowrap_mode = 2
+
+[node name="credit2" type="Label" parent="Credits/VBoxContainer" unique_id=1497939510]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Farming Assets:"
+autowrap_mode = 2
+
+[node name="credit3" type="Label" parent="Credits/VBoxContainer" unique_id=482642151]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Fishing Assets:"
+autowrap_mode = 2
+
+[node name="credit4" type="Label" parent="Credits/VBoxContainer" unique_id=754055]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Weapon Assets:"
+autowrap_mode = 2
+
+[node name="credit5" type="Label" parent="Credits/VBoxContainer" unique_id=1244407209]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Music:"
+autowrap_mode = 2
+
+[node name="credit6" type="Label" parent="Credits/VBoxContainer" unique_id=398670884]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Sound Effects:"
+autowrap_mode = 2
+
 [node name="Settings" type="PanelContainer" parent="." unique_id=1923106401]
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 19.0
+offset_top = 2.0
+offset_right = 312.0
+offset_bottom = 226.0
 theme = ExtResource("1_28flt")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Settings" unique_id=1987732598]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="Buttons" type="VBoxContainer" parent="Settings/HBoxContainer" unique_id=2038700393]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Controls" type="Button" parent="Settings/HBoxContainer/Buttons" unique_id=1910409701]
+layout_mode = 2
+text = "Controls
+"
+
+[node name="Display" type="Button" parent="Settings/HBoxContainer/Buttons" unique_id=528662176]
+layout_mode = 2
+text = "Display"
+
+[node name="Sound&Effects" type="Button" parent="Settings/HBoxContainer/Buttons" unique_id=1168895325]
+layout_mode = 2
+text = "Sounds And Effects"
+
+[node name="Main" type="Button" parent="Settings/HBoxContainer/Buttons" unique_id=133724846]
+layout_mode = 2
+text = "Main Menu"
+
+[node name="ContentsControls" type="VBoxContainer" parent="Settings/HBoxContainer" unique_id=1187472807]
+layout_mode = 2
+theme_override_constants/separation = 10
+script = ExtResource("4_ce3w2")
+
+[node name="Title" type="Label" parent="Settings/HBoxContainer/ContentsControls" unique_id=948030918]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Controls"
+horizontal_alignment = 1
+
+[node name="forward" type="HBoxContainer" parent="Settings/HBoxContainer/ContentsControls" unique_id=854563758]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="Settings/HBoxContainer/ContentsControls/forward" unique_id=2008350823]
+custom_minimum_size = Vector2(125, 0)
+layout_mode = 2
+text = "Forward"
+
+[node name="Button" type="Button" parent="Settings/HBoxContainer/ContentsControls/forward" unique_id=1016105962]
+layout_mode = 2
+text = "Rebind"
+
+[node name="backwards" type="HBoxContainer" parent="Settings/HBoxContainer/ContentsControls" unique_id=751774311]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="Settings/HBoxContainer/ContentsControls/backwards" unique_id=261961732]
+custom_minimum_size = Vector2(125, 0)
+layout_mode = 2
+text = "Backwards"
+
+[node name="Button" type="Button" parent="Settings/HBoxContainer/ContentsControls/backwards" unique_id=260783520]
+layout_mode = 2
+text = "Rebind"
+
+[node name="left" type="HBoxContainer" parent="Settings/HBoxContainer/ContentsControls" unique_id=1807120964]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="Settings/HBoxContainer/ContentsControls/left" unique_id=613319228]
+custom_minimum_size = Vector2(125, 0)
+layout_mode = 2
+text = "Left"
+
+[node name="Button" type="Button" parent="Settings/HBoxContainer/ContentsControls/left" unique_id=91051796]
+layout_mode = 2
+text = "Rebind"
+
+[node name="right" type="HBoxContainer" parent="Settings/HBoxContainer/ContentsControls" unique_id=1548108453]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="Settings/HBoxContainer/ContentsControls/right" unique_id=1964307465]
+custom_minimum_size = Vector2(125, 0)
+layout_mode = 2
+text = "Right"
+
+[node name="Button" type="Button" parent="Settings/HBoxContainer/ContentsControls/right" unique_id=1878640175]
+layout_mode = 2
+text = "Rebind"
