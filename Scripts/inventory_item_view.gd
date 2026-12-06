@@ -25,6 +25,6 @@ func changeItem(item,image,iamount,value):
 	current_item = item
 	item_image.texture = image
 	item_name.text = "Name: "+ item
-	item_amount.text = "Amount: " + iamount
+	item_amount.text = "Amount: " + str(iamount)
 	item_value.text = "Value:" + str(value)
 	show()

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://qlmfeeuyx7db"
-path="res://.godot/imported/fishGreen.png-426e1da197be69c0a36448d02d5f86e7.ctex"
+uid="uid://7jh012u3bnuo"
+path="res://.godot/imported/fish_rare.png-580a01d678b18327e8960c7b0a6b82cd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/Enemy sprites/fishGreen.png"
-dest_files=["res://.godot/imported/fishGreen.png-426e1da197be69c0a36448d02d5f86e7.ctex"]
+source_file="res://Art/Enemy sprites/fish_rare.png"
+dest_files=["res://.godot/imported/fish_rare.png-580a01d678b18327e8960c7b0a6b82cd.ctex"]
 
 [params]
 

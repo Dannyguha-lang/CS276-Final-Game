@@ -43,46 +43,85 @@ func buildInventory(type:String):
 			pass
 		"weapons":
 			amounts = Inventory.weapons
+			images = Inventory.weapon_images
 			pass	
 		"fish":
-			amounts = Inventory.weapons
+			amounts = Inventory.fish
+			images = Inventory.fish_images
 			pass	
+		
 	var row
 	var x = 0
-	for k in amounts:
-		if x % row_width == 0:
-			if row:
-				rows.add_child(row)
-			row = HBoxContainer.new()
+	if type == "weapons":
+		for k in amounts:
+			print(k)
+			if x % row_width == 0:
+				if row:
+					rows.add_child(row)
+				row = HBoxContainer.new()
+			var button = Button.new()
+			var image = TextureRect.new()
+			var text = Label.new()
+			var box = VBoxContainer.new()
 			
-		var button = Button.new()
-		var image = TextureRect.new()
-		var text = Label.new()
-		var amount = Label.new()
-		var box = VBoxContainer.new()
-		
-		image.texture = load(images[k])
-		image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		image.custom_minimum_size = Vector2(32, 32)
-		image.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		
-		text.text = k
-		amount.text = str(amounts[k])
-		text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		amount.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		
-		box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		box.alignment = BoxContainer.ALIGNMENT_CENTER
+			image.texture = load(images[k["type"]])
+			image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			image.custom_minimum_size = Vector2(32, 32)
+			image.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+			
+			text.text = k["type"]
+			text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			
+			box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			box.alignment = BoxContainer.ALIGNMENT_CENTER
+			button.pressed.connect(func(): itemView.changeItem(text.text, image.texture, 1, Inventory.sell_values[k["rarity"]] * 5))
+			
+			box.add_child(image)
+			box.add_child(text)
+			button.add_child(box)
+			button.custom_minimum_size = Vector2(96, 96)
+			row.add_child(button)
+			print()
+			x +=1
+		if row:
+			rows.add_child(row)
+			
+	else:
+		for k in amounts:
+			if x % row_width == 0:
+				if row:
+					rows.add_child(row)
+				row = HBoxContainer.new()
+				
+			var button = Button.new()
+			var image = TextureRect.new()
+			var text = Label.new()
+			var amount = Label.new()
+			var box = VBoxContainer.new()
+			image.texture = load(images[k])
+			image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			image.custom_minimum_size = Vector2(32, 32)
+			image.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+			
+			text.text = k
+			amount.text = str(amounts[k])
+			text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			amount.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			
+			box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			box.alignment = BoxContainer.ALIGNMENT_CENTER
 
-		button.pressed.connect(func(): itemView.changeItem(text.text, image.texture, amount.text, 1))
-		
-		box.add_child(image)
-		box.add_child(text)
-		box.add_child(amount)
-		button.add_child(box)
-		button.custom_minimum_size = Vector2(96, 96)
-		row.add_child(button)
-		
-		x +=1
-	
+			button.pressed.connect(func(): itemView.changeItem(text.text, image.texture, amount.text, Inventory.sell_values[k]))
+			
+			box.add_child(image)
+			box.add_child(text)
+			box.add_child(amount)
+			button.add_child(box)
+			button.custom_minimum_size = Vector2(96, 96)
+			row.add_child(button)
+			
+			x +=1
+		if row:
+			rows.add_child(row)

@@ -4,6 +4,7 @@
 [ext_resource type="Theme" uid="uid://cx80qejhsmb8e" path="res://Themes/ui.tres" id="1_28flt"]
 [ext_resource type="Script" uid="uid://bqaua8ecgq7gw" path="res://Scripts/menu.gd" id="3_1ehe0"]
 [ext_resource type="Script" uid="uid://dyp21vsk2s6f5" path="res://Scenes/contents_controls.gd" id="4_ce3w2"]
+[ext_resource type="Texture2D" uid="uid://c5fnj5oynfplo" path="res://Art/Enemy sprites/fish_epic.png" id="5_n45e2"]
 
 [sub_resource type="Gradient" id="Gradient_lamp"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -319,3 +320,6 @@ text = "Right"
 [node name="Button" type="Button" parent="Settings/HBoxContainer/ContentsControls/right" unique_id=1878640175]
 layout_mode = 2
 text = "Rebind"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1141729272]
+texture = ExtResource("5_n45e2")

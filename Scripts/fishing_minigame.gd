@@ -9,7 +9,7 @@ var state := State.IDLE
 var t := 0.0
 var target := Vector2.ZERO
 var centre := Vector2.ZERO
-const weapon_chance = 0.10
+const weapon_chance = 0.5
 @export var period := 2.5
 @export var radius := Vector2(140, 90)
 @export var freq := Vector2(1, 2)
@@ -113,8 +113,5 @@ func end() -> void:
 
 
 func pattern(time:float):
-	var a := time * TAU / period
-	
-		
-		
+	var a := time * TAU / period	
 	return Vector2(sin(a * freq.x) * radius.x, sin(a * freq.y + 1.0) * radius.y)

@@ -4,23 +4,29 @@ var seeds: Dictionary = {"tomato":100,"cucumber":100,"corn":100,"pumpkin":100,"o
 var seed_images: Dictionary = {"tomato":"res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/01_tomato/tomato_seeds_icon.png","cucumber":"res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/02_cucumber/cucumber_seeds_icon.png","corn":"res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/04_corn/corn_seeds_icon.png","pumpkin":"res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/05_pumpkin/pumpkin_seeds_icon.png","onion":"res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/08_onion/onion_seeds_icon.png","chilli":"res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/10_red_chili/red_chili_seeds_icon.png","radish":"res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/13_purple_radish/purple_radish_seeds_icon.png","potato":"res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/14_potato/potato_seeds_icon.png","carrot":"res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/17_carrot/carrot_seeds_icon.png"}
 var ammo: Dictionary = {"tomato":100,"cucumber":100,"corn":100,"pumpkin":0,"onion":0,"chilli":0,"radish":0,"potato":0,"carrot":0}
 var ammo_images: Dictionary = {"tomato":"res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/01_tomato/tomato_produce_normal.png","cucumber":"res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/02_cucumber/cucumber_produce_normal.png","corn":"res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/04_corn/corn_produce_golden.png","pumpkin":"res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/05_pumpkin/pumpkin_produce_golden.png","onion":"res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/08_onion/onion_produce_normal.png","chilli":"res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/10_red_chili/red_chili_produce_normal.png","radish":"res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/13_purple_radish/purple_radish_produce_normal.png","potato":"res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/14_potato/potato_produce_normal.png","carrot":"res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/17_carrot/carrot_produce_normal.png"}
+var weapon_images:Dictionary = {"pistol":"res://Art/Weapons/Tiles/tile_0001.png","shotgun":"res://Art/Weapons/Tiles/tile_0007.png","sniper":"res://Art/Weapons/Tiles/tile_0003.png","automatic":"res://Art/Weapons/Tiles/tile_0005.png","machine gun":"res://Art/Weapons/Tiles/tile_0002.png"}
 var base_gun_stats:Dictionary = {"pistol":{"damage":10,"fire rate":1.0,"multishot":1,"range":100,"precision":1.0},"shotgun":{"damage":2,"fire rate":1.0,"multishot":5,"range":50,"precision":0.5},"sniper":{"damage":20,"fire rate":0.5,"multishot":1,"range":200,"precision":1.0},"automatic":{"damage":5,"fire rate":2.0,"multishot":1,"range":100,"precision":0.5},"machine gun":{"damage":2,"fire rate":5.0,"multishot":1,"range":100,"precision":0.2}}
-var sell_values: Dictionary = {"tomato":10,"cucumber":10,"corn":10,"pumpkin":10,"onion":10,"chilli":10,"radish":10,"potato":10,"carrot":10}
-var weapons:Array = []
-var fish:Array = []
+var sell_values: Dictionary = {"tomato":10,"cucumber":10,"corn":10,"pumpkin":10,"onion":10,"chilli":10,"radish":10,"potato":10,"carrot":10,"common":10,"uncommon":50,"rare":100,"epic":200,"legendary":500}
+var weapons:Array = [{ "type": "shotgun", "rarity": "common", "multishot": 5, "precision": 0.5, "range": 50, "damage": 2.0, "fire rate": 1.0 }]
+var fish_images = {"common":"res://Art/Enemy sprites/fish_common.png","uncommon":"res://Art/Enemy sprites/fish_uncommon.png","rare":"res://Art/Enemy sprites/fish_rare.png","epic":"res://Art/Enemy sprites/fish_epic.png","legendary":"res://Art/Enemy sprites/fish_legendary.png"}
+var fish:Dictionary = {"common":2,"uncommon":1,"rare":0,"epic":3,"legendary":0}
 var selected_seed = "None"
 var selected_ammo = "None"
 var time = "day"
 var current_cycle = 0
+var damage_range = {"common":1.0,"uncommon":1.5,"rare":2.0,"epic":2.5,"legendary":3.0}
+var fire_range = {"common":1.0,"uncommon":1.25,"rare":1.5,"epic":1.75,"legendary":2.0}
 
 # Called when the node enters the scene tree for the first time.
 
 func addFish(catch,rarity):
 	if catch == "weapon":
-		weapons.append(rarity)
+		var pool = ["pistol","shotgun","sniper","automatic","machine gun"]
+		var rng = randi_range(0,len(pool)-1)
+		var type = pool[rng]
+		createNewGun(type,rarity)
 	else:
-		fish.append(rarity)
-		print(fish)
+		fish[rarity] += 1
 
 func addSeeds(type:String,number:int) -> bool:
 	if type not in seeds:
@@ -89,3 +95,19 @@ func spawnLoot():
 	rng = randi_range(0,3)
 	updateCoins(rng)
 		
+
+func createNewGun(type,rarity):
+	if type not in base_gun_stats:
+		return 
+	var base = base_gun_stats[type]
+	var gun = {}
+	gun["type"] = type
+	gun["rarity"] = rarity
+	gun["multishot"] = base["multishot"]
+	gun["precision"] = base["precision"]
+	gun["range"] = base["range"]
+	var damage_mult = randf_range(1,damage_range[rarity])
+	gun["damage"] = base["damage"] * damage_mult
+	var fire_mult = randf_range(1,fire_range[rarity])
+	gun["fire rate"] = base["fire rate"] * fire_mult
+	weapons.append(gun)

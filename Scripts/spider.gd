@@ -5,5 +5,3 @@ func _ready() -> void:
 	attack_cooldown = 2.0
 	projectile_scene = preload("res://Scenes/spider_projectile.tscn")
 	super()
-
-	

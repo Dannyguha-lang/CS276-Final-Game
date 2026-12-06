@@ -10,7 +10,8 @@ var max_enemies = 0
 func _ready() -> void:
 	spawn_timer.wait_time = spawn_time / Difficulty.mob_spawn_rate_multiplier
 	spawn_timer.timeout.connect(_on_spawn_timer_timeout)
-	max_enemies = base_enemies * Difficulty.maximum_mobs_multiplier * Inventory.current_cycle
+	max_enemies = base_enemies * Difficulty.maximum_mobs_multiplier * (Inventory.current_cycle+1)
+	
 	
 func startTimer():
 	spawn_timer.start()
