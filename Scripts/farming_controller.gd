@@ -18,8 +18,17 @@ const HARVEST_AMMO = {
 @onready var player: CharacterBody2D = $"../Player"
 @onready var prompt_bar: PanelContainer = $"../UI/PromptBar"
 @onready var prompt_label: Label = $"../UI/PromptBar/Prompt"
+@onready var planting_minigame: PlantingMinigame = $"../UI/Planting Minigame"
+@onready var inventory_panel: Control = $"../UI/UIRoot/Inventory"
+@onready var shop_panel: Control = $"../UI/UIRoot/Shop"
+@onready var fishing_panel: Control = $"../UI/UIRoot/FishingMinigame"
+@onready var sidebar: Control = $"../UI/SideBar"
+@onready var seed_buttons: Control = $"../UI/SideBar/SeedButtons"
 
 var selected_plot: FarmPlot = null
+var planting_plot: FarmPlot = null
+var planting_seed: String = ""
+var sidebar_was_visible: bool = true
 
 var status_time: float = 0.0
 var status_text: String = ""
@@ -30,13 +39,26 @@ func _ready() -> void:
 
 		if plot != null and plot.is_visible_in_tree():
 			plot.harvested.connect(_on_harvested)
-			
+
+	planting_minigame.finished.connect(_on_planting_finished)
+	planting_minigame.cancelled.connect(_on_planting_cancelled)
+	
 	restore_farm_state()
 
+
 func _process(delta: float) -> void:
+	if planting_minigame.minigame_active:
+		if shop_panel.visible or fishing_panel.visible:
+			planting_minigame.cancel()
+			return
+
+		prompt_label.text = "SPACE or F: stop | ESC: cancel"
+		return
+
 	update_selected_plot()
 	status_time = maxf(0.0, status_time - delta)
 	update_prompt()
+
 
 func update_selected_plot() -> void:
 	var nearest: FarmPlot = null
@@ -65,7 +87,11 @@ func update_selected_plot() -> void:
 	if is_instance_valid(selected_plot):
 		selected_plot.set_highlighted(true)
 
+
 func _unhandled_input(event: InputEvent) -> void:
+	if planting_minigame.minigame_active:
+		return
+
 	if event.is_action_pressed("farm_interact") and not event.is_echo():
 		if $"../UI/UIRoot/Inventory".visible:
 			return
@@ -75,7 +101,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
+
 func try_plant() -> void:
+	if planting_minigame.minigame_active:
+		return
+
+	if inventory_panel.visible or shop_panel.visible or fishing_panel.visible:
+		return
+
 	if not is_instance_valid(selected_plot):
 		return
 
@@ -92,12 +125,53 @@ func try_plant() -> void:
 		show_status("Not enough " + seed_name.capitalize() + " seeds")
 		return
 
-	if Inventory.useSeeds(seed_name, 1):
-		if selected_plot.plant(seed_name):
-			show_status("Planted " + seed_name.capitalize() + "!")
+	planting_plot = selected_plot
+	planting_seed = seed_name
+
+	_set_planting_lock(true)
+	planting_minigame.start(planting_seed)
+
+
+func _on_planting_finished(perfect: bool) -> void:
+	if not is_instance_valid(planting_plot):
+		_clear_planting_data()
+		return
+
+	if player.global_position.distance_to(planting_plot.global_position) > interaction_distance:
+		show_status("Move closer to a farm plot")
+		_clear_planting_data()
+		return
+
+	if not planting_plot.can_plant():
+		show_status("Planting failed!")
+		_clear_planting_data()
+		return
+
+	if Inventory.useSeeds(planting_seed, 1):
+		if planting_plot.plant(planting_seed, perfect):
+			if perfect:
+				show_status("Perfect Plant! " + planting_seed.capitalize())
+			else:
+				show_status("Good Plant! " + planting_seed.capitalize())
 		else:
-			Inventory.addSeeds(seed_name, 1)
+			Inventory.addSeeds(planting_seed, 1)
 			show_status("Planting failed!")
+	else:
+		show_status("Not enough seeds")
+
+	_clear_planting_data()
+
+
+func _on_planting_cancelled() -> void:
+	show_status("Planting cancelled")
+	_clear_planting_data()
+
+
+func _clear_planting_data() -> void:
+	planting_plot = null
+	planting_seed = ""
+	_set_planting_lock(false)
+
 
 func interact_with_plot() -> void:
 	if not is_instance_valid(selected_plot):
@@ -194,3 +268,16 @@ func restore_farm_state() -> void:
 			plot.load_save_data(FarmingState.plot_states[plot_id])
 
 	print("Farm state restored")
+
+func _set_planting_lock(locked: bool) -> void:
+	player.velocity = Vector2.ZERO
+	player.set_physics_process(not locked)
+
+	inventory_panel.set_process_input(not locked)
+	seed_buttons.set_process_input(not locked)
+
+	if locked:
+		sidebar_was_visible = sidebar.visible
+		sidebar.hide()
+	else:
+		sidebar.visible = sidebar_was_visible

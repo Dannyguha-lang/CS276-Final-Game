@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://b5rrsppvdd34g" path="res://Scripts/inventory.gd" id="4_3fw17"]
 [ext_resource type="Script" uid="uid://baavn13iukk6" path="res://Scripts/top_bar.gd" id="4_5m5cp"]
 [ext_resource type="Script" uid="uid://dxbm6qk22feaq" path="res://Scripts/inventory_item_view.gd" id="5_3fw17"]
+[ext_resource type="Script" uid="uid://id84byrnd7d2" path="res://Scripts/planting_minigame.gd" id="5_trb1n"]
 [ext_resource type="Script" uid="uid://bjwcmpmn1hjwl" path="res://Scripts/fisherman.gd" id="6_3fw17"]
 [ext_resource type="Script" uid="uid://do4yvhkau0res" path="res://Scripts/shopkeeper.gd" id="7_3fw17"]
 [ext_resource type="Script" uid="uid://dufkvihhk7sjo" path="res://Scripts/seed_buttons_day.gd" id="7_lvtp1"]
@@ -109,31 +110,59 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Planting Minigame" type="PanelContainer" parent="UI" unique_id=411542099]
-offset_right = 40.0
-offset_bottom = 40.0
+visible = false
+custom_minimum_size = Vector2(364, 115)
+offset_left = 586.0
+offset_top = 650.0
+offset_right = 950.0
+offset_bottom = 765.0
+script = ExtResource("5_trb1n")
 
 [node name="Contents" type="Control" parent="UI/Planting Minigame" unique_id=1916073817]
 layout_mode = 2
 
 [node name="Title" type="Label" parent="UI/Planting Minigame/Contents" unique_id=1273958112]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 10.0
+offset_top = 12.0
+offset_right = 350.0
+offset_bottom = 42.0
+theme_override_colors/font_color = Color(1, 0.94509804, 0.8, 1)
+theme_override_font_sizes/font_size = 14
+text = "PLANTING CORN"
+horizontal_alignment = 1
 
 [node name="Bar" type="ColorRect" parent="UI/Planting Minigame/Contents" unique_id=738572130]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 44.0
+offset_top = 53.0
+offset_right = 314.0
+offset_bottom = 71.0
+color = Color(0.45882353, 0.34901962, 0.2901961, 1)
 
 [node name="Target" type="ColorRect" parent="UI/Planting Minigame/Contents/Bar" unique_id=1168283198]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 107.0
+offset_right = 163.0
+offset_bottom = 18.0
+color = Color(0.9137255, 0.827451, 0.50980395, 1)
 
 [node name="Cursor" type="ColorRect" parent="UI/Planting Minigame/Contents/Bar" unique_id=1270124584]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_top = -4.0
+offset_right = 5.0
+offset_bottom = 22.0
+color = Color(0.99607843, 0.9764706, 0.8980392, 1)
+
+[node name="Hint" type="Label" parent="UI/Planting Minigame/Contents" unique_id=1914953392]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 80.0
+offset_right = 314.0
+offset_bottom = 105.0
+theme_override_colors/font_color = Color(0.8039216, 0.9019608, 0.7529412, 1)
+theme_override_font_sizes/font_size = 14
+text = "SPACE or F: stop     ESC: cancel"
 
 [node name="UIRoot" type="Control" parent="UI" unique_id=358371850]
 custom_minimum_size = Vector2(512, 512)

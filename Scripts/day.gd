@@ -1,6 +1,7 @@
 extends Node2D
 
 @onready var timer = $Timer
+@onready var planting_minigame: PlantingMinigame = $"UI/Planting Minigame"
 
 func _ready() -> void:
 	Inventory.time = "day"
@@ -10,6 +11,8 @@ func _ready() -> void:
 	timer.start()
 
 func turnNight():
+	if planting_minigame.minigame_active:
+		planting_minigame.cancel()
+
 	$FarmingController.save_farm_state()
 	get_tree().change_scene_to_file("res://Scenes/night.tscn")
-	
