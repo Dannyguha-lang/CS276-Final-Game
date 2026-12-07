@@ -7,7 +7,7 @@ var ammo_images: Dictionary = {"tomato":"res://Art/cozy_harvest_crops_pack_v1.1/
 var weapon_images:Dictionary = {"pistol":"res://Art/Weapons/Tiles/tile_0001.png","shotgun":"res://Art/Weapons/Tiles/tile_0007.png","sniper":"res://Art/Weapons/Tiles/tile_0003.png","automatic":"res://Art/Weapons/Tiles/tile_0005.png","machine gun":"res://Art/Weapons/Tiles/tile_0002.png"}
 var base_gun_stats:Dictionary = {"pistol":{"damage":10,"fire rate":1.0,"multishot":1,"range":100,"precision":1.0},"shotgun":{"damage":2,"fire rate":1.0,"multishot":5,"range":50,"precision":0.5},"sniper":{"damage":20,"fire rate":0.5,"multishot":1,"range":200,"precision":1.0},"automatic":{"damage":5,"fire rate":2.0,"multishot":1,"range":100,"precision":0.5},"machine gun":{"damage":2,"fire rate":5.0,"multishot":1,"range":100,"precision":0.2}}
 var sell_values: Dictionary = {"tomato":10,"cucumber":10,"corn":10,"pumpkin":10,"onion":10,"chilli":10,"radish":10,"potato":10,"carrot":10,"common":10,"uncommon":50,"rare":100,"epic":200,"legendary":500}
-var weapons:Array = [{ "type": "shotgun", "rarity": "common", "multishot": 5, "precision": 0.5, "range": 50, "damage": 2.0, "fire rate": 1.0 }]
+var weapons:Dictionary = {1:{"type": "pistol", "rarity": "common", "multishot": 1, "precision": 1.0, "range": 100, "damage": 10.0, "fire rate": 1.0 }}
 var fish_images = {"common":"res://Art/Enemy sprites/fish_common.png","uncommon":"res://Art/Enemy sprites/fish_uncommon.png","rare":"res://Art/Enemy sprites/fish_rare.png","epic":"res://Art/Enemy sprites/fish_epic.png","legendary":"res://Art/Enemy sprites/fish_legendary.png"}
 var fish:Dictionary = {"common":2,"uncommon":1,"rare":0,"epic":3,"legendary":0}
 var selected_seed = "None"
@@ -16,7 +16,8 @@ var time = "day"
 var current_cycle = 0
 var damage_range = {"common":1.0,"uncommon":1.5,"rare":2.0,"epic":2.5,"legendary":3.0}
 var fire_range = {"common":1.0,"uncommon":1.25,"rare":1.5,"epic":1.75,"legendary":2.0}
-
+var current_id = 0
+const rarity_colours := {"common":"#b9b4b0","uncommon":"#8bcb27","rare":"#3b9bf0","epic":"#b05cf0","legendary":"#f2c230"}
 # Called when the node enters the scene tree for the first time.
 
 func addFish(catch,rarity):
@@ -110,4 +111,5 @@ func createNewGun(type,rarity):
 	gun["damage"] = base["damage"] * damage_mult
 	var fire_mult = randf_range(1,fire_range[rarity])
 	gun["fire rate"] = base["fire rate"] * fire_mult
-	weapons.append(gun)
+	weapons[current_id] = gun
+	current_id += 1

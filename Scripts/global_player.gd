@@ -3,7 +3,7 @@ var battle_stats:Dictionary = {"Max Health":100,"Regen":0.5,"Speed":500,"Drop Ch
 var fishing_stats:Dictionary = {"Harvest Speed":1.0,"Harvest Luck":1.0}
 var farming_stats:Dictionary = {"Fishing Speed":1.0,"Fishing Luck":1.0,"Equipment Luck":0.05}
 var current_health: float = float(battle_stats["Max Health"])
-var equipped_weapon = "None"
+var equipped_weapon = -1
 var saved_position: Vector2 = Vector2.ZERO
 var has_saved_position: bool = false
 
@@ -23,6 +23,12 @@ func increaseBattleStat(stat:String,amount:int)-> bool:
 
 func _ready() -> void:
 	pass # Replace with function body.
+
+func setWeapon(id):
+	if id in Inventory.weapons:
+		equipped_weapon = id
+		return true
+	return false
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

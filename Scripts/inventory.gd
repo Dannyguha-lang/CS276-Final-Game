@@ -1,11 +1,12 @@
 extends PanelContainer
 
-@onready var itemView = $InventoryContainer/InventoryPanels/CenterContainer
-@onready var rows = $InventoryContainer/InventoryPanels/InventoryRows
-@onready var buttons = $InventoryContainer/InventoryButtons
+@onready var itemView = $InventoryContainer/CenterContainer
+@onready var rows = $InventoryContainer/MainInventory/InventoryRows
+@onready var buttons = $InventoryContainer/MainInventory/InventoryButtons
 
 @export var row_width = 4
 var currentItem = "None"
+const rarity_colours := {"common":"#b9b4b0","uncommon":"#8bcb27","rare":"#3b9bf0","epic":"#b05cf0","legendary":"#f2c230"}
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("inventory"):
 		buildInventory("seeds")
@@ -13,11 +14,13 @@ func _input(event: InputEvent) -> void:
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	hide()
-	itemView.changeItem("None","None","None","None")
+	itemView.changeItem("None","None","None","None",-2)
 	var types = ["seeds","ammo","weapons","fish"]
 	for t in types:
 		var button = Button.new()
+		
 		button.text = t
+		button.custom_minimum_size = Vector2(96, -1)
 		button.pressed.connect(func(): buildInventory(t))
 		buttons.add_child(button)
 
@@ -27,7 +30,7 @@ func toggleInventory():
 
 func buildInventory(type:String):
 	if itemView.visible:
-		itemView.changeItem("None","None","None","None")
+		itemView.changeItem("None","None","None","None",-2)
 	for row in rows.get_children():
 		row.queue_free()
 	var amounts
@@ -53,8 +56,8 @@ func buildInventory(type:String):
 	var row
 	var x = 0
 	if type == "weapons":
-		for k in amounts:
-			print(k)
+		for id in amounts:
+			var k = amounts[id]
 			if x % row_width == 0:
 				if row:
 					rows.add_child(row)
@@ -70,12 +73,14 @@ func buildInventory(type:String):
 			image.custom_minimum_size = Vector2(32, 32)
 			image.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 			
-			text.text = k["type"]
+			text.text = k["type"] + " ( #" + str(id) + ")"
+			text.autowrap_mode = TextServer.AUTOWRAP_WORD
 			text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			text.add_theme_color_override("font_color", Color(Inventory.rarity_colours[k["rarity"]]))
 			
 			box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 			box.alignment = BoxContainer.ALIGNMENT_CENTER
-			button.pressed.connect(func(): itemView.changeItem(text.text, image.texture, 1, Inventory.sell_values[k["rarity"]] * 5))
+			button.pressed.connect(func(): itemView.changeItem(text.text, image.texture, 1, Inventory.sell_values[k["rarity"]] * 5,id))
 			
 			box.add_child(image)
 			box.add_child(text)
@@ -113,7 +118,7 @@ func buildInventory(type:String):
 			box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 			box.alignment = BoxContainer.ALIGNMENT_CENTER
 
-			button.pressed.connect(func(): itemView.changeItem(text.text, image.texture, amount.text, Inventory.sell_values[k]))
+			button.pressed.connect(func(): itemView.changeItem(text.text, image.texture, amount.text, Inventory.sell_values[k],-2))
 			
 			box.add_child(image)
 			box.add_child(text)

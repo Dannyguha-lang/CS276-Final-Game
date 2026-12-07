@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://vffo5m0ipfie"]
 
-[ext_resource type="Theme" uid="uid://cx80qejhsmb8e" path="res://Themes/ui.tres" id="1_cfpff"]
+[ext_resource type="Theme" uid="uid://b1fn3begg7rul" path="res://Themes/ui.tres" id="1_cfpff"]
 [ext_resource type="Script" uid="uid://0uluvgbbjing" path="res://Scripts/night.gd" id="1_gkxo8"]
 [ext_resource type="Script" uid="uid://dbxl8aohtwsrp" path="res://Scripts/enemy_spawner.gd" id="1_hurcf"]
 [ext_resource type="Script" uid="uid://b5rrsppvdd34g" path="res://Scripts/inventory.gd" id="2_hndgf"]
@@ -103,71 +103,63 @@ offset_right = 1084.0
 offset_bottom = 704.0
 theme = ExtResource("1_cfpff")
 
-[node name="Inventory" type="PanelContainer" parent="UI/UIRoot" unique_id=785848908]
-custom_minimum_size = Vector2(320, 320)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -160.0
-offset_top = -160.0
-offset_right = 160.0
-offset_bottom = 160.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Inventory" type="PanelContainer" parent="UI/UIRoot" unique_id=1232738573]
+layout_mode = 0
+offset_right = 28.0
+offset_bottom = 24.0
 script = ExtResource("2_hndgf")
 
-[node name="InventoryContainer" type="VBoxContainer" parent="UI/UIRoot/Inventory" unique_id=1734079803]
+[node name="InventoryContainer" type="HBoxContainer" parent="UI/UIRoot/Inventory" unique_id=2059192679]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="UI/UIRoot/Inventory/InventoryContainer" unique_id=112397918]
-layout_mode = 2
-text = "Inventory"
-
-[node name="InventoryButtons" type="HBoxContainer" parent="UI/UIRoot/Inventory/InventoryContainer" unique_id=996017216]
+[node name="MainInventory" type="VBoxContainer" parent="UI/UIRoot/Inventory/InventoryContainer" unique_id=208962473]
 layout_mode = 2
 
-[node name="InventoryPanels" type="HBoxContainer" parent="UI/UIRoot/Inventory/InventoryContainer" unique_id=452453299]
+[node name="InventoryButtons" type="HBoxContainer" parent="UI/UIRoot/Inventory/InventoryContainer/MainInventory" unique_id=262474773]
 layout_mode = 2
 
-[node name="InventoryRows" type="VBoxContainer" parent="UI/UIRoot/Inventory/InventoryContainer/InventoryPanels" unique_id=1364396070]
+[node name="InventoryRows" type="VBoxContainer" parent="UI/UIRoot/Inventory/InventoryContainer/MainInventory" unique_id=277001827]
 layout_mode = 2
 
-[node name="CenterContainer" type="CenterContainer" parent="UI/UIRoot/Inventory/InventoryContainer/InventoryPanels" unique_id=161492965]
-custom_minimum_size = Vector2(200, 0)
+[node name="CenterContainer" type="CenterContainer" parent="UI/UIRoot/Inventory/InventoryContainer" unique_id=2052685328]
 layout_mode = 2
-size_flags_horizontal = 3
 script = ExtResource("3_jhpr2")
 
-[node name="InventoryItemView" type="VBoxContainer" parent="UI/UIRoot/Inventory/InventoryContainer/InventoryPanels/CenterContainer" unique_id=374175397]
+[node name="InventoryItemView" type="VBoxContainer" parent="UI/UIRoot/Inventory/InventoryContainer/CenterContainer" unique_id=1681628290]
 layout_mode = 2
 size_flags_horizontal = 3
 alignment = 1
 
-[node name="ItemImage" type="TextureRect" parent="UI/UIRoot/Inventory/InventoryContainer/InventoryPanels/CenterContainer/InventoryItemView" unique_id=854582135]
+[node name="ItemImage" type="TextureRect" parent="UI/UIRoot/Inventory/InventoryContainer/CenterContainer/InventoryItemView" unique_id=1238329542]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 expand_mode = 1
 stretch_mode = 4
 
-[node name="ItemName" type="Label" parent="UI/UIRoot/Inventory/InventoryContainer/InventoryPanels/CenterContainer/InventoryItemView" unique_id=2040814718]
+[node name="ItemName" type="Label" parent="UI/UIRoot/Inventory/InventoryContainer/CenterContainer/InventoryItemView" unique_id=718366674]
 layout_mode = 2
 text = "Name: "
 horizontal_alignment = 1
 
-[node name="ItemAmount" type="Label" parent="UI/UIRoot/Inventory/InventoryContainer/InventoryPanels/CenterContainer/InventoryItemView" unique_id=144360753]
+[node name="ItemAmount" type="Label" parent="UI/UIRoot/Inventory/InventoryContainer/CenterContainer/InventoryItemView" unique_id=13639008]
 layout_mode = 2
 text = "Amount:"
 horizontal_alignment = 1
 
-[node name="ItemValue" type="Label" parent="UI/UIRoot/Inventory/InventoryContainer/InventoryPanels/CenterContainer/InventoryItemView" unique_id=1656286262]
+[node name="ItemValue" type="Label" parent="UI/UIRoot/Inventory/InventoryContainer/CenterContainer/InventoryItemView" unique_id=1238088322]
 layout_mode = 2
 text = "Value:"
 horizontal_alignment = 1
 
-[node name="SellItem" type="Button" parent="UI/UIRoot/Inventory/InventoryContainer/InventoryPanels/CenterContainer/InventoryItemView" unique_id=1538339303]
+[node name="ItemDamage" type="Label" parent="UI/UIRoot/Inventory/InventoryContainer/CenterContainer/InventoryItemView" unique_id=1970124687]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="ItemFire" type="Label" parent="UI/UIRoot/Inventory/InventoryContainer/CenterContainer/InventoryItemView" unique_id=381563397]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="SellItem" type="Button" parent="UI/UIRoot/Inventory/InventoryContainer/CenterContainer/InventoryItemView" unique_id=2076919321]
 layout_mode = 2
 text = "Sell"
 
