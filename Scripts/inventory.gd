@@ -4,38 +4,42 @@ extends PanelContainer
 @onready var rows = $InventoryContainer/MainInventory/InventoryRows
 @onready var buttons = $InventoryContainer/MainInventory/InventoryButtons
 
-@export var row_width = 4
+var row_width: int = 4
 var currentItem = "None"
+var currentType = "seeds"
 const rarity_colours := {"common":"#b9b4b0","uncommon":"#8bcb27","rare":"#3b9bf0","epic":"#b05cf0","legendary":"#f2c230"}
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("inventory"):
-		buildInventory("seeds")
+		buildInventory(true)
 		toggleInventory()
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	hide()
-	itemView.changeItem("None","None","None","None",-2)
+	itemView.changeItem("None","None","None","None",-2,"None")
 	var types = ["seeds","ammo","weapons","fish"]
 	for t in types:
 		var button = Button.new()
 		
 		button.text = t
 		button.custom_minimum_size = Vector2(96, -1)
-		button.pressed.connect(func(): buildInventory(t))
+		button.pressed.connect(func(): changeType(t))
 		buttons.add_child(button)
 
 func toggleInventory():
 	visible = not visible
 
-
-func buildInventory(type:String):
-	if itemView.visible:
-		itemView.changeItem("None","None","None","None",-2)
+func changeType(type:String):
+	currentType = type
+	buildInventory(true)
+	
+func buildInventory(flag):
+	if itemView.visible and flag:
+		itemView.changeItem("None","None","None","None",-2,"None")
 	for row in rows.get_children():
 		row.queue_free()
 	var amounts
 	var images
-	match type:
+	match currentType:
 		"seeds":
 			amounts = Inventory.seeds
 			images = Inventory.seed_images
@@ -55,7 +59,7 @@ func buildInventory(type:String):
 		
 	var row
 	var x = 0
-	if type == "weapons":
+	if currentType == "weapons":
 		for id in amounts:
 			var k = amounts[id]
 			if x % row_width == 0:
@@ -80,7 +84,7 @@ func buildInventory(type:String):
 			
 			box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 			box.alignment = BoxContainer.ALIGNMENT_CENTER
-			button.pressed.connect(func(): itemView.changeItem(text.text, image.texture, 1, Inventory.sell_values[k["rarity"]] * 5,id))
+			button.pressed.connect(func(): itemView.changeItem(text.text, image.texture, 1, Inventory.sell_values[k["rarity"]] * 5,id,currentType))
 			
 			box.add_child(image)
 			box.add_child(text)
@@ -118,7 +122,7 @@ func buildInventory(type:String):
 			box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 			box.alignment = BoxContainer.ALIGNMENT_CENTER
 
-			button.pressed.connect(func(): itemView.changeItem(text.text, image.texture, amount.text, Inventory.sell_values[k],-2))
+			button.pressed.connect(func(): itemView.changeItem(text.text, image.texture, amount.text, Inventory.sell_values[k],-2,currentType))
 			
 			box.add_child(image)
 			box.add_child(text)

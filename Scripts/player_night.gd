@@ -14,7 +14,7 @@ var health: float:
 		return Player.current_health
 
 @export var bullet_scene: PackedScene = preload("res://scenes/bullet.tscn")
-@export var fire_rate: float = 0.20
+@export var fire_rate: float = 1.0
 
 var fire_cooldown: float = 0.0
 
@@ -28,7 +28,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	# Godot's arrow-key input actions.
 	var direction = Vector2.ZERO
-
+	
 	# Also allow the WASD keys.
 	var wasd = Vector2.ZERO
 	if Input.is_key_pressed(KEY_A):
@@ -61,10 +61,9 @@ func shoot() -> void:
 		if not Inventory.useAmmo(Inventory.selected_ammo, 1):
 			#get_tree().current_scene._notify("Out of %s ammo!" % Inventory.selected_ammo)
 			return
-
-	fire_cooldown = fire_rate
-
 	var gun = Player.getWeapon()
+	fire_rate = gun["fire rate"]
+	fire_cooldown = fire_rate
 	for i in range(gun["multishot"]):
 		var bullet = bullet_scene.instantiate()
 		_apply_ability_modifier(bullet)
@@ -81,6 +80,7 @@ func shoot() -> void:
 		bullet.global_position = global_position
 		bullet.direction = target_dir
 		bullet.rotation = target_dir.angle()
+		await get_tree().create_timer(0.05).timeout
 			
 func _apply_ability_modifier(bullet: Node2D) -> void:
 	bullet.element_type = "none"

@@ -28,6 +28,7 @@ func equipWeapon(id):
 	if id in Inventory.weapons:
 		equipped_weapon = id
 		return true
+	
 	return false
 
 func getWeapon():

@@ -6,10 +6,11 @@ var ammo: Dictionary = {"tomato":100,"cucumber":100,"corn":100,"pumpkin":0,"onio
 var ammo_images: Dictionary = {"tomato":"res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/01_tomato/tomato_produce_normal.png","cucumber":"res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/02_cucumber/cucumber_produce_normal.png","corn":"res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/04_corn/corn_produce_golden.png","pumpkin":"res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/05_pumpkin/pumpkin_produce_golden.png","onion":"res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/08_onion/onion_produce_normal.png","chilli":"res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/10_red_chili/red_chili_produce_normal.png","radish":"res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/13_purple_radish/purple_radish_produce_normal.png","potato":"res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/14_potato/potato_produce_normal.png","carrot":"res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/17_carrot/carrot_produce_normal.png"}
 var base_damage = 20
 var base_range = 300
+var base_fire = 0.2
 var weapon_images:Dictionary = {"pistol":"res://Art/Weapons/Tiles/tile_0001.png","shotgun":"res://Art/Weapons/Tiles/tile_0007.png","sniper":"res://Art/Weapons/Tiles/tile_0003.png","automatic":"res://Art/Weapons/Tiles/tile_0005.png","machine gun":"res://Art/Weapons/Tiles/tile_0002.png"}
-var base_gun_stats:Dictionary = {"pistol":{"damage":base_damage,"fire rate":1.0,"multishot":1,"range":base_range,"precision":1.0},"shotgun":{"damage":0.2 * base_damage,"fire rate":1.0,"multishot":5,"range":0.5 * base_range,"precision":0.5},"sniper":{"damage":2 * base_damage,"fire rate":0.5,"multishot":1,"range":2 * base_range,"precision":1.0},"automatic":{"damage":0.5 * base_damage,"fire rate":2.0,"multishot":1,"range":base_range,"precision":0.5},"machine gun":{"damage":0.2 * base_damage,"fire rate":5.0,"multishot":1,"range":base_range,"precision":0.2}}
+var base_gun_stats:Dictionary = {"pistol":{"damage":base_damage,"fire rate":base_fire,"multishot":1,"range":base_range,"precision":1.0},"shotgun":{"damage":0.2 * base_damage,"fire rate":base_fire,"multishot":5,"range":0.5 * base_range,"precision":0.5},"sniper":{"damage":2 * base_damage,"fire rate":base_fire * 2,"multishot":1,"range":2 * base_range,"precision":1.0},"automatic":{"damage":0.5 * base_damage,"fire rate":base_fire / 2,"multishot":1,"range":base_range,"precision":0.5},"machine gun":{"damage":0.2 * base_damage,"fire rate":base_fire / 5,"multishot":1,"range":base_range,"precision":0.2}}
 var sell_values: Dictionary = {"tomato":10,"cucumber":10,"corn":10,"pumpkin":10,"onion":10,"chilli":10,"radish":10,"potato":10,"carrot":10,"common":10,"uncommon":50,"rare":100,"epic":200,"legendary":500}
-var weapons:Dictionary = {-1:{"type": "pistol", "rarity": "common", "multishot": 1, "precision": 1.0, "range": 400, "damage": 10.0, "fire rate": 1.0 }}
+var weapons:Dictionary = {-1:{"type": "pistol", "rarity": "common", "multishot": 1, "precision": 1.0, "range": 400, "damage": 20.0, "fire rate": 0.2 }}
 var fish_images = {"common":"res://Art/Enemy sprites/fish_common.png","uncommon":"res://Art/Enemy sprites/fish_uncommon.png","rare":"res://Art/Enemy sprites/fish_rare.png","epic":"res://Art/Enemy sprites/fish_epic.png","legendary":"res://Art/Enemy sprites/fish_legendary.png"}
 var fish:Dictionary = {"common":2,"uncommon":1,"rare":0,"epic":3,"legendary":0}
 var selected_seed = "None"
@@ -67,6 +68,13 @@ func useAmmo(type:String,number:int) -> bool:
 		get_tree().current_scene.get_node("UI/SideBar/SeedButtons").updateType(type,ammo[type])
 	return true
 	
+func useFish(type:String,number:int) -> bool:
+	if type not in fish:
+		return false
+	if fish[type] < number:
+		return false
+	fish[type] -= number
+	return true
 func sellSeeds(type:String,number:int) -> bool:
 	if type not in sell_values:
 		return false
@@ -75,7 +83,28 @@ func sellSeeds(type:String,number:int) -> bool:
 		return true
 	return false
 
-
+func sellAmmo(type:String,number:int) -> bool:
+	if type not in sell_values:
+		return false
+	if useAmmo(type,number):
+		coins += sell_values[type] * 2
+		return true
+	return false
+	
+func sellFish(type:String,number:int) -> bool:
+	if type not in sell_values:
+		return false
+	if useFish(type,number):
+		coins += sell_values[type] 
+		return true
+	return false
+	
+func sellGun(id):
+	if id in weapons:
+		coins += sell_values[weapons[id]["rarity"]]
+		weapons.erase(id)
+		return true
+	return false
 func _ready() -> void:
 	pass # Replace with function body.
 
