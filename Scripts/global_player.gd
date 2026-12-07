@@ -24,12 +24,14 @@ func increaseBattleStat(stat:String,amount:int)-> bool:
 func _ready() -> void:
 	pass # Replace with function body.
 
-func setWeapon(id):
+func equipWeapon(id):
 	if id in Inventory.weapons:
 		equipped_weapon = id
 		return true
 	return false
 
+func getWeapon():
+	return Inventory.weapons[equipped_weapon]
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

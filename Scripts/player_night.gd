@@ -64,18 +64,24 @@ func shoot() -> void:
 
 	fire_cooldown = fire_rate
 
-	var bullet = bullet_scene.instantiate()
+	var gun = Player.getWeapon()
+	for i in range(gun["multishot"]):
+		var bullet = bullet_scene.instantiate()
+		_apply_ability_modifier(bullet)
+		bullet.damage += gun["damage"]
+		bullet.speed = gun["range"]
+		get_tree().current_scene.add_child(bullet)
+		var target_dir = (get_global_mouse_position() - global_position).normalized()
 
-	_apply_ability_modifier(bullet)
+		var max_spread = deg_to_rad(45.0) * (1.0 - gun["precision"])
+		var random_spread = randf_range(-max_spread, max_spread)
 
-	var target_dir = (get_global_mouse_position() - global_position).normalized()
+		target_dir = target_dir.rotated(random_spread)
 
-	get_tree().current_scene.add_child(bullet)
-
-	bullet.global_position = global_position
-	bullet.direction = target_dir
-	bullet.rotation = target_dir.angle()
-	
+		bullet.global_position = global_position
+		bullet.direction = target_dir
+		bullet.rotation = target_dir.angle()
+			
 func _apply_ability_modifier(bullet: Node2D) -> void:
 	bullet.element_type = "none"
 	bullet.knockback = false

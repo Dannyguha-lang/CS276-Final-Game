@@ -1,11 +1,11 @@
 extends Area2D
 
-@export var speed: float = 600.0
-@export var damage: float = 25.0
+@export var damage: float = 0.0
 @export var element_type: String = "none"
 @onready var sprite: Sprite2D = $Sprite2D
 
 # Different bullet effects
+var speed: float = 100.0
 var knockback: bool = false
 var piercing: bool = false
 var aoe: bool = false
