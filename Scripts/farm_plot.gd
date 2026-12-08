@@ -2,6 +2,12 @@
 extends Node2D
 class_name FarmPlot
 
+@export var max_health: float = 100.0
+
+var health: float
+
+var is_destroyed: bool = false
+
 # Signals sent to DayController.
 signal harvested(crop_type: String, bonus: int)
 signal weed_cleared
@@ -45,6 +51,7 @@ var current_stage: int = -1
 
 # Called when the scene starts.
 func _ready() -> void:
+	health = max_health * 0.5
 	soil_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	crop_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	crop_sprite.texture = null
@@ -102,7 +109,7 @@ func _show_crop_stage(stage_index: int) -> void:
 
 # Check whether this plot can be planted.
 func can_plant() -> bool:
-	return crop_type.is_empty() and not has_weed
+	return not is_destroyed and crop_type.is_empty() and not has_weed
 
 # Plant a new crop.
 func plant(seed_name: String, perfect: bool = false) -> bool:
@@ -171,6 +178,8 @@ func set_highlighted(value: bool) -> void:
 # Save the current crop information.
 func get_save_data() -> Dictionary:
 	return {
+		"health": health,
+		"is_destroyed": is_destroyed,
 		"crop_type": crop_type,
 		"growth_time": growth_time,
 		"is_grown": is_grown,
@@ -181,6 +190,17 @@ func get_save_data() -> Dictionary:
 
 # Restore the crop after changing scenes.
 func load_save_data(data: Dictionary) -> void:
+	# Restore health before restoring the crop.
+	health = clampf(
+		float(data.get("health", max_health)),
+		0.0,
+		max_health
+	)
+
+	if bool(data.get("is_destroyed", false)) or health <= 0.0:
+		destroy_plot()
+		return
+	
 	crop_type = str(data.get("crop_type", ""))
 	growth_time = float(data.get("growth_time", 0.0))
 	is_grown = bool(data.get("is_grown", false))
@@ -205,6 +225,8 @@ func load_save_data(data: Dictionary) -> void:
 
 # Draw the selection outline, weeds and growth bar.
 func _draw() -> void:
+	if is_destroyed:
+		return
 	if highlighted:
 		draw_rect(Rect2(-34, -34, 68, 68), Color("#f2df93"), false, 3.0)
 	if has_weed:
@@ -218,3 +240,74 @@ func _draw() -> void:
 	if is_grown and crop_sprite.texture != null:
 		var crop_top = crop_sprite.position.y - float(crop_sprite.texture.get_height()) * crop_sprite.scale.y / 2.0
 		draw_circle(Vector2(0, crop_top - 6), 3.0, Color("#fff0b0"))
+		# Show health when attacks are enabled or the plot is damaged.
+	if Difficulty.attack_plots or health < max_health:
+		var health_ratio: float = clampf(health / max_health, 0.0, 1.0)
+		var bar_color: Color = Color("#76c76b")
+
+		if health_ratio <= 0.25:
+			bar_color = Color("#d76565")
+		elif health_ratio <= 0.5:
+			bar_color = Color("#e3b852")
+
+		# Draw the background and remaining health.
+		draw_rect(
+			Rect2(-24, -40, 48, 8),
+			Color("#342c30")
+		)
+
+		draw_rect(
+			Rect2(-23, -39, 46.0 * health_ratio, 6),
+			bar_color
+		)
+
+# Receive damage through the existing enemy damage interface.
+func takeDamage(amount: float, _element: String = "none") -> void:
+	if is_destroyed or amount <= 0.0:
+		return
+
+	if not Difficulty.attack_plots:
+		return
+
+	health = maxf(0.0, health - amount)
+	queue_redraw()
+
+	if health <= 0.0:
+		destroy_plot()
+
+# Restore health without exceeding the maximum.
+func heal(amount: float) -> void:
+	if is_destroyed or amount <= 0.0:
+		return
+
+	if not Difficulty.repair_plots:
+		return
+
+	health = minf(max_health, health + amount)
+	queue_redraw()
+
+# Remove the plot and its crop from the current scene.
+func destroy_plot() -> void:
+	if is_destroyed:
+		return
+
+	is_destroyed = true
+	health = 0.0
+
+	FarmingState.remember_plot(self)
+
+	remove_from_group("farm_plots")
+	hide()
+	queue_free()
+
+# Identify the plot by its path inside the shared map.
+func get_plot_id() -> String:
+	var map_node: Node = get_parent()
+
+	while map_node != null:
+		if map_node.scene_file_path == "res://Scenes/day_map.tscn":
+			return str(map_node.get_path_to(self))
+
+		map_node = map_node.get_parent()
+
+	return str(get_tree().current_scene.get_path_to(self))

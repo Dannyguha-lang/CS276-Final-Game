@@ -3,14 +3,18 @@ extends Node2D
 @onready var timer = $Timer
 
 func _ready() -> void:
+	FarmingState.restore_farm_state()
+	
 	Inventory.time = "night"
 	timer.one_shot = true
-	timer.wait_time = 60
+	timer.wait_time = 10
 	timer.timeout.connect(turnDay)
 	$EnemySpawner.startTimer()
 	timer.start()
 
 func turnDay():
+	FarmingState.save_farm_state()
+	
 	Inventory.addCycle()
 	print(Inventory.current_cycle)
 	$EnemySpawner.stopTimer()

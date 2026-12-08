@@ -19,6 +19,7 @@ func _input(event: InputEvent) -> void:
 		toggleMenu()
 		
 func _on_start_pressed() -> void:
+	FarmingState.reset()
 	Inventory.resetInventory()
 	Player.resetPlayer()
 	get_tree().change_scene_to_packed(day)

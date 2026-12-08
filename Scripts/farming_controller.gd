@@ -3,6 +3,9 @@ extends Node
 
 @export var interaction_distance: float = 85.0
 
+# Health restored per second while holding the repair action.
+@export var heal_per_second: float = 20.0
+
 const HARVEST_AMMO = {
 	"tomato": 10,
 	"cucumber": 10,
@@ -55,6 +58,7 @@ func _process(delta: float) -> void:
 		return
 
 	update_selected_plot()
+	update_plot_healing(delta)
 	status_time = maxf(0.0, status_time - delta)
 	update_prompt()
 
@@ -239,34 +243,11 @@ func update_prompt() -> void:
 	prompt_label.text = "Press %s to plant %s (%d seeds)" % [InputMap.action_get_events("farm_interact")[0].as_text_physical_keycode(),seed_name.capitalize(), amount]
 
 func save_farm_state() -> void:
-	var states: Dictionary = {}
+	FarmingState.save_farm_state()
 
-	for node in get_tree().get_nodes_in_group("farm_plots"):
-		var plot := node as FarmPlot
-
-		if plot == null or not plot.is_visible_in_tree():
-			continue
-
-		var plot_id: String = str(get_parent().get_path_to(plot))
-		states[plot_id] = plot.get_save_data()
-
-	FarmingState.plot_states = states
-
-	print("Saved ", states.size(), " farm plots")
 
 func restore_farm_state() -> void:
-	for node in get_tree().get_nodes_in_group("farm_plots"):
-		var plot := node as FarmPlot
-
-		if plot == null or not plot.is_visible_in_tree():
-			continue
-
-		var plot_id: String = str(get_parent().get_path_to(plot))
-
-		if FarmingState.plot_states.has(plot_id):
-			plot.load_save_data(FarmingState.plot_states[plot_id])
-
-	print("Farm state restored")
+	FarmingState.restore_farm_state()
 
 func _set_planting_lock(locked: bool) -> void:
 	player.velocity = Vector2.ZERO
@@ -280,3 +261,38 @@ func _set_planting_lock(locked: bool) -> void:
 		sidebar.hide()
 	else:
 		sidebar.visible = sidebar_was_visible
+
+func update_plot_healing(delta: float) -> void:
+	# Block healing while another interface is open.
+	if inventory_panel.is_visible_in_tree():
+		return
+
+	if shop_panel.is_visible_in_tree():
+		return
+
+	if fishing_panel.is_visible_in_tree():
+		return
+
+	if planting_minigame.minigame_active:
+		return
+
+	var settings_panel := get_parent().get_node_or_null(
+		"UI/UIRoot/Settings"
+	) as Control
+
+	if settings_panel != null and settings_panel.is_visible_in_tree():
+		return
+
+	# Require a valid nearby plot.
+	if not is_instance_valid(selected_plot):
+		return
+
+	if selected_plot.is_destroyed:
+		return
+
+	if selected_plot.health >= selected_plot.max_health:
+		return
+
+	# Restore health continuously while the action is held.
+	if Input.is_action_pressed("farm_heal"):
+		selected_plot.heal(heal_per_second * delta)
