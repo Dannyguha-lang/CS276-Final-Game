@@ -21,6 +21,7 @@ func _ready() -> void:
 	equip_item.pressed.connect(equipItem)
 func sellItem():
 	print(current_item)
+	
 	match current_type:
 		"seeds":
 			if Inventory.sellSeeds(current_item,1):
@@ -44,6 +45,7 @@ func sellItem():
 
 func equipItem():
 	Player.equipWeapon(current_id)
+	equip_item.disabled = true
 func changeItem(item,image,iamount,value, id,type):
 	current_type = type
 	current_image = image
@@ -63,35 +65,29 @@ func changeItem(item,image,iamount,value, id,type):
 	item_amount.text = "Amount: " + str(iamount)
 	item_value.text = "Value: " + str(value)
 	
-	if id == -1:
-		var gun = Inventory.weapons[id]
-		item_name.add_theme_color_override("font_color", Color(Inventory.rarity_colours[gun["rarity"]]))
-		item_sell.hide()
-		item_amount.hide()
-		item_damage.show()
-		item_fire.show()
-		equip_item.show()
-		item_fire.text = "Fire Rate: " + str(gun["fire rate"])
-		item_damage.text = "Damage: " + str(gun["damage"])
-		current_id = id
-	elif id != -2:
+	if id != -2:
 		var gun = Inventory.weapons[id]
 		item_name.add_theme_color_override("font_color", Color(Inventory.rarity_colours[gun["rarity"]]))
 		item_amount.hide()
 		item_damage.show()
-		item_sell.show()
+		item_sell.disabled = false
 		item_fire.show()
 		equip_item.show()
-		item_fire.text = "Fire Rate: " + str(gun["fire rate"])
-		item_damage.text = "Damage: " + str(gun["damage"])
+		item_fire.text = "Fire Rate: " + str(snapped(gun["fire rate"],0.01))
+		item_damage.text = "Damage: " + str(snapped(gun["damage"],0.01))
 		current_id = id
+		equip_item.disabled = false
 	else:
 		item_name.remove_theme_color_override("font_color")
 		item_amount.show()
-		item_sell.show()
+		item_sell.disabled = false
 		item_damage.hide()
 		item_fire.hide()
 		equip_item.hide()
 		current_id = -1
-		
+		equip_item.disabled = false
+	if id == -1:
+		item_sell.disabled = true
+	if id == Player.equipped_weapon:
+		equip_item.disabled = true
 	show()

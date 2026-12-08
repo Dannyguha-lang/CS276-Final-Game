@@ -16,7 +16,7 @@ func chooseSeed(type):
 	
 func ExpandCollapse():
 	if collapsed:
-		for type in Inventory.ammo:
+		for type in Inventory.seeds:
 			var node = get_node(type)
 			node.get_child(0).get_child(1).text = str(Inventory.seeds[type])
 			if Inventory.seeds[type] <= 0:
@@ -30,7 +30,7 @@ func ExpandCollapse():
 				node.show()
 				node.button_pressed = true
 	else:
-		for type in Inventory.ammo:
+		for type in Inventory.seeds:
 			var node = get_node(type)
 			node.get_child(0).get_child(1).text = str(Inventory.seeds[type])
 			if Inventory.seeds[type] <= 0:

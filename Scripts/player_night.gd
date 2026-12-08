@@ -17,6 +17,8 @@ var health: float:
 @export var fire_rate: float = 1.0
 
 var fire_cooldown: float = 0.0
+var heal_cooldown: float = 0.0
+var heal_rate = 2.0
 
 func _ready() -> void:
 	add_to_group("player")
@@ -31,13 +33,13 @@ func _physics_process(delta: float) -> void:
 	
 	# Also allow the WASD keys.
 	var wasd = Vector2.ZERO
-	if Input.is_key_pressed(KEY_A):
+	if Input.is_action_pressed("left"):
 		wasd.x -= 1
-	if Input.is_key_pressed(KEY_D):
+	if Input.is_action_pressed("right"):
 		wasd.x += 1
-	if Input.is_key_pressed(KEY_W):
+	if Input.is_action_pressed("forward"):
 		wasd.y -= 1
-	if Input.is_key_pressed(KEY_S):
+	if Input.is_action_pressed("backwards"):
 		wasd.y += 1
 	if wasd != Vector2.ZERO:
 		direction = wasd.normalized()
@@ -48,10 +50,15 @@ func _physics_process(delta: float) -> void:
 	
 	if fire_cooldown > 0:
 		fire_cooldown -= delta
+		
+	if heal_cooldown > 0:
+		heal_cooldown -= delta
 
 	if Input.is_action_pressed("shoot") and fire_cooldown <= 0:
 		shoot()
-		
+	if Input.is_action_pressed("heal") and heal_cooldown <= 0:
+		Inventory.heal()
+		heal_cooldown = heal_rate 
 		
 func shoot() -> void:
 	if bullet_scene == null:

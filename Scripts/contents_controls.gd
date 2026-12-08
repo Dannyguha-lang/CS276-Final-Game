@@ -11,7 +11,7 @@ func _input(event: InputEvent) -> void:
 	if current_pressed == "None":
 		return
 	if event is InputEventKey and event.pressed:
-		if event.keycode == KEY_ESCAPE:       # cancel
+		if event.keycode == KEY_ESCAPE:      
 			current_pressed = "None"
 			updateButtons()
 		else:
@@ -35,13 +35,14 @@ func changeAction(action) -> void:
 		current_pressed = "None"
 	else:
 		current_pressed = action
-		updateButtons()
+	updateButtons()
 
 func updateButtons() -> void:
 	for i in InputMap.get_actions():
 		var node := get_node_or_null(NodePath(i))
 		if node:
 			var text = InputMap.action_get_events(i)[0].as_text_physical_keycode()
+			text = text.substr(0, 3).to_upper()
 			if current_pressed == i:
 				text = "<" + text + ">"
 			node.get_child(1).text = text

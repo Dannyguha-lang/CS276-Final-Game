@@ -40,18 +40,21 @@ func start() -> void:
 func _process(delta: float) -> void:
 	match state:
 		State.WATCH:
+			prompt.show_status("Play for Fish and New Weapons")
 			t += delta
 			shadow.show()
 			shadow.position = centre + pattern(t)
 			if t >= period * cycles_visible:
 				state = State.HIDDEN
 		State.HIDDEN:
+			prompt.show_status("When the Bobber appears, use %s to guess where the fish is" % [InputMap.action_get_events("cast")[0].as_text_physical_keycode()])
 			t += delta
 			shadow.hide()
 			if t >= period * cycles_visible + hidden_time:
 				state = State.GUESS
 				bobber.show()
 		State.GUESS:
+			prompt.show_status("Use %s to guess where the fish is" % [InputMap.action_get_events("cast")[0].as_text_physical_keycode()])
 			t+=delta
 			bobber.position = get_local_mouse_position()
 
@@ -87,7 +90,10 @@ func calculateRarity(dist):
 func calculateCatch():
 	var rand = randf()
 	if rand < weapon_chance:
-		return "weapon"
+		var pool = ["pistol","shotgun","sniper","automatic","machine gun"]
+		var rng = randi_range(0,len(pool)-1)
+		return pool[rng]
+		
 	return "fish"
 	
 func guess() -> void:

@@ -13,15 +13,21 @@ func _ready() -> void:
 	select_difficulty.item_selected.connect(setDifficulty)
 	credits_button.pressed.connect(_on_credits_pressed)
 	credits.hide()
-
+	
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("settings"):
+		toggleMenu()
+		
 func _on_start_pressed() -> void:
-	if Player.current_health <= 0:
-		Player.current_health = float(Player.battle_stats["Max Health"])
+	Inventory.resetInventory()
+	Player.resetPlayer()
 	get_tree().change_scene_to_packed(day)
 
 func _on_credits_pressed() -> void:
 	credits.visible = not credits.visible
-
+func toggleMenu():
+	visible = not visible
+	
 func _on_quit_pressed() -> void:
 	get_tree().quit()
 	

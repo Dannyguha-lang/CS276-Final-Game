@@ -1,0 +1,157 @@
+[gd_scene format=3 uid="uid://drooph4q0kxfw"]
+
+[ext_resource type="Script" uid="uid://dyp21vsk2s6f5" path="res://Scripts/contents_controls.gd" id="1_sl868"]
+
+[node name="ContentsControls" type="VBoxContainer" unique_id=1471452341]
+theme_override_constants/separation = 10
+script = ExtResource("1_sl868")
+
+[node name="Title" type="Label" parent="." unique_id=289560019]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Controls"
+horizontal_alignment = 1
+
+[node name="forward" type="HBoxContainer" parent="." unique_id=326200861]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="forward" unique_id=715862556]
+custom_minimum_size = Vector2(125, 0)
+layout_mode = 2
+text = "Forward"
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="forward" unique_id=1949654426]
+custom_minimum_size = Vector2(96, 40)
+custom_maximum_size = Vector2(96, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Rebind"
+icon_alignment = 1
+
+[node name="backwards" type="HBoxContainer" parent="." unique_id=1479247780]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="backwards" unique_id=1387376787]
+custom_minimum_size = Vector2(125, 0)
+layout_mode = 2
+text = "Backwards"
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="backwards" unique_id=1860894577]
+custom_minimum_size = Vector2(96, 40)
+custom_maximum_size = Vector2(96, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Rebind"
+icon_alignment = 1
+
+[node name="left" type="HBoxContainer" parent="." unique_id=1962223211]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="left" unique_id=757846401]
+custom_minimum_size = Vector2(125, 0)
+layout_mode = 2
+text = "Left"
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="left" unique_id=1259727215]
+custom_minimum_size = Vector2(96, 40)
+custom_maximum_size = Vector2(96, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Rebind"
+icon_alignment = 1
+
+[node name="right" type="HBoxContainer" parent="." unique_id=42853745]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="right" unique_id=75926261]
+custom_minimum_size = Vector2(125, 0)
+layout_mode = 2
+text = "Right"
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="right" unique_id=453765492]
+custom_minimum_size = Vector2(96, 40)
+custom_maximum_size = Vector2(96, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Rebind"
+icon_alignment = 1
+
+[node name="cast" type="HBoxContainer" parent="." unique_id=87764419]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="cast" unique_id=825048868]
+custom_minimum_size = Vector2(125, 0)
+layout_mode = 2
+text = "Cast"
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="cast" unique_id=1619646241]
+custom_minimum_size = Vector2(96, 40)
+custom_maximum_size = Vector2(96, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Rebind"
+icon_alignment = 1
+
+[node name="inventory" type="HBoxContainer" parent="." unique_id=952639500]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="inventory" unique_id=760136662]
+custom_minimum_size = Vector2(125, 0)
+layout_mode = 2
+text = "Inventory"
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="inventory" unique_id=31103324]
+custom_minimum_size = Vector2(96, 40)
+custom_maximum_size = Vector2(96, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Rebind"
+icon_alignment = 1
+
+[node name="farm_interact" type="HBoxContainer" parent="." unique_id=554345589]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="farm_interact" unique_id=1241928875]
+custom_minimum_size = Vector2(125, 0)
+layout_mode = 2
+text = "Harvest"
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="farm_interact" unique_id=1852527228]
+custom_minimum_size = Vector2(96, 40)
+custom_maximum_size = Vector2(96, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Rebind"
+icon_alignment = 1
+
+[node name="settings" type="HBoxContainer" parent="." unique_id=1084885570]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="settings" unique_id=2008731164]
+custom_minimum_size = Vector2(125, 0)
+layout_mode = 2
+text = "Settings"
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="settings" unique_id=302618031]
+custom_minimum_size = Vector2(96, 40)
+custom_maximum_size = Vector2(96, 40)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Rebind"
+icon_alignment = 1

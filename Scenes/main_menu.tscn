@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://cy4myb65rp3ek"]
 
 [ext_resource type="PackedScene" uid="uid://h17rjoh23tc8" path="res://Scenes/night_map.tscn" id="1_1ehe0"]
-[ext_resource type="Theme" uid="uid://cx80qejhsmb8e" path="res://Themes/ui.tres" id="1_28flt"]
+[ext_resource type="Theme" uid="uid://b1fn3begg7rul" path="res://Themes/ui.tres" id="1_28flt"]
 [ext_resource type="Script" uid="uid://bqaua8ecgq7gw" path="res://Scripts/menu.gd" id="3_1ehe0"]
-[ext_resource type="Script" uid="uid://dyp21vsk2s6f5" path="res://Scenes/contents_controls.gd" id="4_ce3w2"]
+[ext_resource type="Script" uid="uid://oai7k0w5oanp" path="res://Scripts/settings.gd" id="4_n45e2"]
 [ext_resource type="Texture2D" uid="uid://c5fnj5oynfplo" path="res://Art/Enemy sprites/fish_epic.png" id="5_n45e2"]
+[ext_resource type="PackedScene" uid="uid://drooph4q0kxfw" path="res://Scenes/contents_controls.tscn" id="5_opfnp"]
 
 [sub_resource type="Gradient" id="Gradient_lamp"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -124,12 +125,61 @@ energy = 1.1
 blend_mode = 1
 texture = SubResource("GradientTexture2D_ce3w2")
 
+[node name="UIRoot" type="Control" parent="." unique_id=314089152]
+custom_minimum_size = Vector2(640, 512)
+propagate_maximum_size = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1534.0
+offset_bottom = 862.0
+theme = ExtResource("1_28flt")
+
+[node name="Settings" type="PanelContainer" parent="UIRoot" unique_id=393687996]
+layout_mode = 0
+offset_left = 536.0
+offset_top = 299.0
+offset_right = 829.0
+offset_bottom = 539.0
+theme = ExtResource("1_28flt")
+script = ExtResource("4_n45e2")
+controls_scene = ExtResource("5_opfnp")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UIRoot/Settings" unique_id=1482886331]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="Buttons" type="VBoxContainer" parent="UIRoot/Settings/HBoxContainer" unique_id=1729382955]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Controls" type="Button" parent="UIRoot/Settings/HBoxContainer/Buttons" unique_id=657082732]
+layout_mode = 2
+text = "Controls
+"
+
+[node name="Display" type="Button" parent="UIRoot/Settings/HBoxContainer/Buttons" unique_id=478755206]
+layout_mode = 2
+text = "Display"
+
+[node name="Sound&Effects" type="Button" parent="UIRoot/Settings/HBoxContainer/Buttons" unique_id=1291181069]
+layout_mode = 2
+text = "Sounds And Effects"
+
+[node name="Main" type="Button" parent="UIRoot/Settings/HBoxContainer/Buttons" unique_id=232908873]
+layout_mode = 2
+disabled = true
+text = "Main Menu"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="UIRoot/Settings/HBoxContainer" unique_id=1558982762]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
 [node name="Menu" type="PanelContainer" parent="." unique_id=283551056]
 custom_minimum_size = Vector2(200, 200)
 offset_left = 664.0
 offset_top = 287.0
-offset_right = 864.0
-offset_bottom = 509.0
+offset_right = 874.0
+offset_bottom = 562.0
 theme = ExtResource("1_28flt")
 script = ExtResource("3_1ehe0")
 
@@ -225,101 +275,6 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "Sound Effects:"
 autowrap_mode = 2
-
-[node name="Settings" type="PanelContainer" parent="." unique_id=1923106401]
-offset_left = 19.0
-offset_top = 2.0
-offset_right = 312.0
-offset_bottom = 226.0
-theme = ExtResource("1_28flt")
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Settings" unique_id=1987732598]
-layout_mode = 2
-theme_override_constants/separation = 50
-
-[node name="Buttons" type="VBoxContainer" parent="Settings/HBoxContainer" unique_id=2038700393]
-layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="Controls" type="Button" parent="Settings/HBoxContainer/Buttons" unique_id=1910409701]
-layout_mode = 2
-text = "Controls
-"
-
-[node name="Display" type="Button" parent="Settings/HBoxContainer/Buttons" unique_id=528662176]
-layout_mode = 2
-text = "Display"
-
-[node name="Sound&Effects" type="Button" parent="Settings/HBoxContainer/Buttons" unique_id=1168895325]
-layout_mode = 2
-text = "Sounds And Effects"
-
-[node name="Main" type="Button" parent="Settings/HBoxContainer/Buttons" unique_id=133724846]
-layout_mode = 2
-text = "Main Menu"
-
-[node name="ContentsControls" type="VBoxContainer" parent="Settings/HBoxContainer" unique_id=1187472807]
-layout_mode = 2
-theme_override_constants/separation = 10
-script = ExtResource("4_ce3w2")
-
-[node name="Title" type="Label" parent="Settings/HBoxContainer/ContentsControls" unique_id=948030918]
-layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "Controls"
-horizontal_alignment = 1
-
-[node name="forward" type="HBoxContainer" parent="Settings/HBoxContainer/ContentsControls" unique_id=854563758]
-layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="Label" type="Label" parent="Settings/HBoxContainer/ContentsControls/forward" unique_id=2008350823]
-custom_minimum_size = Vector2(125, 0)
-layout_mode = 2
-text = "Forward"
-
-[node name="Button" type="Button" parent="Settings/HBoxContainer/ContentsControls/forward" unique_id=1016105962]
-layout_mode = 2
-text = "Rebind"
-
-[node name="backwards" type="HBoxContainer" parent="Settings/HBoxContainer/ContentsControls" unique_id=751774311]
-layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="Label" type="Label" parent="Settings/HBoxContainer/ContentsControls/backwards" unique_id=261961732]
-custom_minimum_size = Vector2(125, 0)
-layout_mode = 2
-text = "Backwards"
-
-[node name="Button" type="Button" parent="Settings/HBoxContainer/ContentsControls/backwards" unique_id=260783520]
-layout_mode = 2
-text = "Rebind"
-
-[node name="left" type="HBoxContainer" parent="Settings/HBoxContainer/ContentsControls" unique_id=1807120964]
-layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="Label" type="Label" parent="Settings/HBoxContainer/ContentsControls/left" unique_id=613319228]
-custom_minimum_size = Vector2(125, 0)
-layout_mode = 2
-text = "Left"
-
-[node name="Button" type="Button" parent="Settings/HBoxContainer/ContentsControls/left" unique_id=91051796]
-layout_mode = 2
-text = "Rebind"
-
-[node name="right" type="HBoxContainer" parent="Settings/HBoxContainer/ContentsControls" unique_id=1548108453]
-layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="Label" type="Label" parent="Settings/HBoxContainer/ContentsControls/right" unique_id=1964307465]
-custom_minimum_size = Vector2(125, 0)
-layout_mode = 2
-text = "Right"
-
-[node name="Button" type="Button" parent="Settings/HBoxContainer/ContentsControls/right" unique_id=1878640175]
-layout_mode = 2
-text = "Rebind"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1141729272]
 texture = ExtResource("5_n45e2")

@@ -51,8 +51,7 @@ func _process(delta: float) -> void:
 		if shop_panel.visible or fishing_panel.visible:
 			planting_minigame.cancel()
 			return
-
-		prompt_label.text = "SPACE or F: stop | ESC: cancel"
+		prompt_label.text = "SPACE or %s: stop | ESC: cancel" % [InputMap.action_get_events("farm_interact")[0].as_text_physical_keycode()]
 		return
 
 	update_selected_plot()
@@ -213,11 +212,11 @@ func update_prompt() -> void:
 		return
 
 	if selected_plot.has_weed:
-		prompt_label.text = "Press F to clear weeds"
+		prompt_label.text = "Press %s to clear weeds" % [InputMap.action_get_events("farm_interact")[0].as_text_physical_keycode()]
 		return
 
 	if selected_plot.is_grown:
-		prompt_label.text = "Press F to harvest " + selected_plot.crop_type.capitalize()
+		prompt_label.text = "Press %s to harvest " % [InputMap.action_get_events("farm_interact")[0].as_text_physical_keycode()] + selected_plot.crop_type.capitalize()
 		return
 
 	if not selected_plot.crop_type.is_empty():
@@ -237,7 +236,7 @@ func update_prompt() -> void:
 		prompt_label.text = "Not enough " + seed_name.capitalize() + " seeds"
 		return
 
-	prompt_label.text = "Press F to plant %s (%d seeds)" % [seed_name.capitalize(), amount]
+	prompt_label.text = "Press %s to plant %s (%d seeds)" % [InputMap.action_get_events("farm_interact")[0].as_text_physical_keycode(),seed_name.capitalize(), amount]
 
 func save_farm_state() -> void:
 	var states: Dictionary = {}

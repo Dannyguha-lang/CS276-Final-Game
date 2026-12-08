@@ -15,22 +15,43 @@ var fish_images = {"common":"res://Art/Enemy sprites/fish_common.png","uncommon"
 var fish:Dictionary = {"common":2,"uncommon":1,"rare":0,"epic":3,"legendary":0}
 var selected_seed = "None"
 var selected_ammo = "None"
+var selected_fish = "None"
 var time = "day"
 var current_cycle = 0
 var damage_range = {"common":1.0,"uncommon":1.5,"rare":2.0,"epic":2.5,"legendary":3.0}
 var fire_range = {"common":1.0,"uncommon":1.25,"rare":1.5,"epic":1.75,"legendary":2.0}
 var current_id = 0
 const rarity_colours := {"common":"#b9b4b0","uncommon":"#8bcb27","rare":"#3b9bf0","epic":"#b05cf0","legendary":"#f2c230"}
+var heal_values = {"common":1,"uncommon":2,"rare":5,"epic":10,"legendary":20}
 # Called when the node enters the scene tree for the first time.
+func resetInventory():
+	seeds = {"tomato":100,"cucumber":100,"corn":100,"pumpkin":100,"onion":100,"chilli":100,"radish":100,"potato":100,"carrot":100}
+	ammo = {"tomato":100,"cucumber":100,"corn":100,"pumpkin":0,"onion":0,"chilli":0,"radish":0,"potato":0,"carrot":0}
+	weapons = {-1:{"type": "pistol", "rarity": "common", "multishot": 1, "precision": 1.0, "range": 400, "damage": 20.0, "fire rate": 0.2 }}
+	fish = {"common":2,"uncommon":1,"rare":0,"epic":3,"legendary":0}
+	selected_seed = "None"
+	selected_ammo = "None"
+	selected_fish = "None"
+	current_id = 0
+	coins = 0
+	current_cycle = 0
 
-func addFish(catch,rarity):
-	if catch == "weapon":
-		var pool = ["pistol","shotgun","sniper","automatic","machine gun"]
-		var rng = randi_range(0,len(pool)-1)
-		var type = pool[rng]
-		createNewGun(type,rarity)
+func heal():
+	if useFish(selected_fish,1):
+		Player.heal(heal_values[selected_fish])
+		return true
 	else:
+		for f in fish:
+			if useFish(f,1):
+				Player.heal(heal_values[f])
+				return true
+	return false
+		
+func addFish(catch,rarity):
+	if catch == "fish":
 		fish[rarity] += 1
+	else:
+		createNewGun(catch,rarity)
 
 func addSeeds(type:String,number:int) -> bool:
 	if type not in seeds:
@@ -74,6 +95,7 @@ func useFish(type:String,number:int) -> bool:
 	if fish[type] < number:
 		return false
 	fish[type] -= number
+	get_tree().current_scene.get_node("UI/SideBar2/FishButtons").updateType(type,fish[type])
 	return true
 func sellSeeds(type:String,number:int) -> bool:
 	if type not in sell_values:
@@ -105,8 +127,6 @@ func sellGun(id):
 		weapons.erase(id)
 		return true
 	return false
-func _ready() -> void:
-	pass # Replace with function body.
 
 func getCoins():
 	return coins
@@ -144,3 +164,4 @@ func createNewGun(type,rarity):
 	gun["fire rate"] = base["fire rate"] * fire_mult
 	weapons[current_id] = gun
 	current_id += 1
+	

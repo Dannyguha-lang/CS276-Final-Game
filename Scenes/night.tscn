@@ -18,13 +18,23 @@
 [ext_resource type="Texture2D" uid="uid://c4snqh5worwrd" path="res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/08_onion/onion_produce_normal.png" id="9_fur6u"]
 [ext_resource type="Texture2D" uid="uid://b7loimo5grd7o" path="res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/10_red_chili/red_chili_produce_normal.png" id="10_7g1oc"]
 [ext_resource type="Texture2D" uid="uid://c03adaljx38eu" path="res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/13_purple_radish/purple_radish_produce_normal.png" id="11_ayv6d"]
+[ext_resource type="Script" uid="uid://oai7k0w5oanp" path="res://Scripts/settings.gd" id="11_kyc5m"]
+[ext_resource type="PackedScene" uid="uid://drooph4q0kxfw" path="res://Scenes/contents_controls.tscn" id="12_e4seg"]
 [ext_resource type="Texture2D" uid="uid://wotedkwcnb1p" path="res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/14_potato/potato_produce_normal.png" id="12_kp0df"]
 [ext_resource type="Texture2D" uid="uid://wf10r5ln6qef" path="res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/17_carrot/carrot_produce_normal.png" id="13_kyc5m"]
+[ext_resource type="Script" uid="uid://bkj8e1ep8f2h5" path="res://Scenes/fish_buttons.gd" id="23_gunrn"]
+[ext_resource type="Texture2D" uid="uid://utxramogif8h" path="res://Art/Enemy sprites/fish_common.png" id="24_o5b3w"]
+[ext_resource type="Texture2D" uid="uid://bgrxv7u24ta5p" path="res://Art/Enemy sprites/fish_uncommon.png" id="25_akuer"]
+[ext_resource type="Texture2D" uid="uid://7jh012u3bnuo" path="res://Art/Enemy sprites/fish_rare.png" id="26_gtuhl"]
+[ext_resource type="Texture2D" uid="uid://c5fnj5oynfplo" path="res://Art/Enemy sprites/fish_epic.png" id="27_t1olt"]
+[ext_resource type="Texture2D" uid="uid://dfhuhnltp2nqx" path="res://Art/Enemy sprites/fish_legendary.png" id="28_fkbat"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ig4sm"]
 size = Vector2(18, 25)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_loplb"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_514hl"]
 
 [node name="Night" type="Node2D" unique_id=96747280]
 script = ExtResource("1_gkxo8")
@@ -167,6 +177,45 @@ text = "Sell"
 layout_mode = 2
 text = "Equip"
 
+[node name="Settings" type="PanelContainer" parent="UI/UIRoot" unique_id=458892661]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 2.0
+offset_right = 312.0
+offset_bottom = 226.0
+theme = ExtResource("1_cfpff")
+script = ExtResource("11_kyc5m")
+controls_scene = ExtResource("12_e4seg")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/UIRoot/Settings" unique_id=121303999]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="Buttons" type="VBoxContainer" parent="UI/UIRoot/Settings/HBoxContainer" unique_id=421369832]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Controls" type="Button" parent="UI/UIRoot/Settings/HBoxContainer/Buttons" unique_id=672755032]
+layout_mode = 2
+text = "Controls
+"
+
+[node name="Display" type="Button" parent="UI/UIRoot/Settings/HBoxContainer/Buttons" unique_id=135139503]
+layout_mode = 2
+text = "Display"
+
+[node name="Sound&Effects" type="Button" parent="UI/UIRoot/Settings/HBoxContainer/Buttons" unique_id=305633436]
+layout_mode = 2
+text = "Sounds And Effects"
+
+[node name="Main" type="Button" parent="UI/UIRoot/Settings/HBoxContainer/Buttons" unique_id=1444085150]
+layout_mode = 2
+text = "Main Menu"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="UI/UIRoot/Settings/HBoxContainer" unique_id=1286733330]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
 [node name="SideBar" type="PanelContainer" parent="UI" unique_id=138084858]
 offset_left = 1400.0
 offset_top = 100.0
@@ -197,7 +246,7 @@ horizontal_alignment = 1
 [node name="ExpandCollapse" type="Button" parent="UI/SideBar/SeedButtons/Panel/VBox" unique_id=634869203]
 custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 12
 text = "↑"
 
 [node name="tomato" type="Button" parent="UI/SideBar/SeedButtons" unique_id=2129646908]
@@ -402,6 +451,162 @@ texture = ExtResource("13_kyc5m")
 stretch_mode = 5
 
 [node name="Label" type="Label" parent="UI/SideBar/SeedButtons/carrot/ButtonContents" unique_id=401230813]
+layout_mode = 2
+text = "0
+"
+horizontal_alignment = 1
+
+[node name="SideBar2" type="PanelContainer" parent="UI" unique_id=1122893388]
+custom_minimum_size = Vector2(88, 600)
+custom_maximum_size = Vector2(88, -1)
+offset_left = 1470.0
+offset_top = 100.0
+offset_right = 1558.0
+offset_bottom = 819.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_514hl")
+
+[node name="FishButtons" type="VBoxContainer" parent="UI/SideBar2" unique_id=1227868590]
+custom_minimum_size = Vector2(64, 0)
+custom_maximum_size = Vector2(64, -1)
+layout_mode = 2
+theme = ExtResource("1_cfpff")
+script = ExtResource("23_gunrn")
+
+[node name="Panel" type="PanelContainer" parent="UI/SideBar2/FishButtons" unique_id=512263462]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="UI/SideBar2/FishButtons/Panel" unique_id=788382404]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/SideBar2/FishButtons/Panel/VBox" unique_id=74030754]
+custom_maximum_size = Vector2(-1, 32)
+layout_mode = 2
+text = "Fish
+
+"
+horizontal_alignment = 1
+
+[node name="ExpandCollapse" type="Button" parent="UI/SideBar2/FishButtons/Panel/VBox" unique_id=1623838277]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "↑"
+
+[node name="common" type="Button" parent="UI/SideBar2/FishButtons" unique_id=1834606491]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+toggle_mode = true
+
+[node name="ButtonContents" type="VBoxContainer" parent="UI/SideBar2/FishButtons/common" unique_id=360171532]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="UI/SideBar2/FishButtons/common/ButtonContents" unique_id=749729058]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+texture = ExtResource("24_o5b3w")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="UI/SideBar2/FishButtons/common/ButtonContents" unique_id=1408417054]
+layout_mode = 2
+text = "0
+"
+horizontal_alignment = 1
+
+[node name="uncommon" type="Button" parent="UI/SideBar2/FishButtons" unique_id=1179848772]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+toggle_mode = true
+
+[node name="ButtonContents" type="VBoxContainer" parent="UI/SideBar2/FishButtons/uncommon" unique_id=1789860478]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="UI/SideBar2/FishButtons/uncommon/ButtonContents" unique_id=668788191]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+texture = ExtResource("25_akuer")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="UI/SideBar2/FishButtons/uncommon/ButtonContents" unique_id=1788607248]
+layout_mode = 2
+text = "0
+"
+horizontal_alignment = 1
+
+[node name="rare" type="Button" parent="UI/SideBar2/FishButtons" unique_id=1886771340]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+toggle_mode = true
+
+[node name="ButtonContents" type="VBoxContainer" parent="UI/SideBar2/FishButtons/rare" unique_id=2050673147]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="UI/SideBar2/FishButtons/rare/ButtonContents" unique_id=1443632897]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+texture = ExtResource("26_gtuhl")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="UI/SideBar2/FishButtons/rare/ButtonContents" unique_id=1464952566]
+layout_mode = 2
+text = "0
+"
+horizontal_alignment = 1
+
+[node name="epic" type="Button" parent="UI/SideBar2/FishButtons" unique_id=1003246108]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+toggle_mode = true
+
+[node name="ButtonContents" type="VBoxContainer" parent="UI/SideBar2/FishButtons/epic" unique_id=1177940651]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="UI/SideBar2/FishButtons/epic/ButtonContents" unique_id=641131727]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+texture = ExtResource("27_t1olt")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="UI/SideBar2/FishButtons/epic/ButtonContents" unique_id=1061273314]
+layout_mode = 2
+text = "0
+"
+horizontal_alignment = 1
+
+[node name="legendary" type="Button" parent="UI/SideBar2/FishButtons" unique_id=1342434161]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+toggle_mode = true
+
+[node name="ButtonContents" type="VBoxContainer" parent="UI/SideBar2/FishButtons/legendary" unique_id=1973570567]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="UI/SideBar2/FishButtons/legendary/ButtonContents" unique_id=631607053]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+texture = ExtResource("28_fkbat")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="UI/SideBar2/FishButtons/legendary/ButtonContents" unique_id=1704384534]
 layout_mode = 2
 text = "0
 "

@@ -24,8 +24,19 @@ var nav_ready := false
 func _ready() -> void:
 	addDifficulty(true,true,true)
 	health = max_health
-	add_to_group("enemies")     
-	target = get_tree().get_first_node_in_group("player")
+	add_to_group("enemies")
+	if Difficulty.difficulty == "Easy" or Difficulty.difficulty == "Normal":
+		target = get_tree().get_first_node_in_group("player")
+	else:
+		var rng = randf()
+		if rng <= 0.1:
+			var pool = get_tree().get_nodes_in_group("farm_plots")
+			var ran = randi_range(0,len(pool)-1)
+			target = pool[ran]
+			print(target)
+		else:
+			target = get_tree().get_first_node_in_group("player")
+		
 	
 	attack_timer.one_shot = true
 	attack_timer.wait_time = attack_cooldown
