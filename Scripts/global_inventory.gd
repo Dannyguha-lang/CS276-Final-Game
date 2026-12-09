@@ -24,9 +24,9 @@ var current_id = 0
 const rarity_colours := {"common":"#b9b4b0","uncommon":"#8bcb27","rare":"#3b9bf0","epic":"#b05cf0","legendary":"#f2c230"}
 var heal_values = {"common":1,"uncommon":2,"rare":5,"epic":10,"legendary":20}
 
-var hoes = {-1:{"rarity":"common","type":"hoe","Harvest Speed":0.25,"Harvest Luck":0.25}}
+var hoes = {}
 var hoe_id = 0
-var rods = {-1:{"rarity":"common","type":"rod","Fishing Speed":0.25,"Fishing Luck":0.25}}
+var rods = {}
 var rod_id = 0
 var base_rod = {"Fishing Speed":0.25,"Fishing Luck":0.25}
 var base_hoe = {"Harvest Speed":0.25,"Harvest Luck":0.25}
@@ -40,6 +40,10 @@ func resetInventory():
 	selected_ammo = "None"
 	selected_fish = "None"
 	current_id = 0
+	hoe_id = 0
+	rod_id = 0
+	rods = {}
+	hoes = {}
 	coins = 0
 	current_cycle = 0
 
