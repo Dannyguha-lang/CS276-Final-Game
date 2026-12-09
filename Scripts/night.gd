@@ -7,7 +7,7 @@ func _ready() -> void:
 	
 	Inventory.time = "night"
 	timer.one_shot = true
-	timer.wait_time = 15
+	timer.wait_time = 50
 	timer.timeout.connect(turnDay)
 	$EnemySpawner.startTimer()
 	timer.start()

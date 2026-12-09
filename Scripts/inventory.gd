@@ -4,7 +4,7 @@ extends PanelContainer
 @onready var rows = $InventoryContainer/MainInventory/InventoryRows
 @onready var buttons = $InventoryContainer/MainInventory/InventoryButtons
 
-var row_width: int = 4
+var row_width: int = 6
 var currentItem = "None"
 var currentType = "seeds"
 const rarity_colours := {"common":"#b9b4b0","uncommon":"#8bcb27","rare":"#3b9bf0","epic":"#b05cf0","legendary":"#f2c230"}
@@ -16,7 +16,7 @@ func _input(event: InputEvent) -> void:
 func _ready() -> void:
 	hide()
 	itemView.changeItem("None","None","None","None",-2,"None")
-	var types = ["seeds","ammo","weapons","fish"]
+	var types = ["seeds","ammo","fish","weapons","hoes","rods"]
 	for t in types:
 		var button = Button.new()
 		
@@ -43,23 +43,25 @@ func buildInventory(flag):
 		"seeds":
 			amounts = Inventory.seeds
 			images = Inventory.seed_images
-			pass
 		"ammo":
 			amounts = Inventory.ammo
 			images = Inventory.ammo_images
-			pass
 		"weapons":
 			amounts = Inventory.weapons
 			images = Inventory.weapon_images
-			pass	
 		"fish":
 			amounts = Inventory.fish
 			images = Inventory.fish_images
-			pass	
+		"hoes":
+			amounts = Inventory.hoes
+			images = Inventory.weapon_images
+		"rods":
+			amounts = Inventory.rods
+			images = Inventory.weapon_images
 		
 	var row
 	var x = 0
-	if currentType == "weapons":
+	if currentType in ["weapons","rods","hoes"]:
 		for id in amounts:
 			var k = amounts[id]
 			if x % row_width == 0:

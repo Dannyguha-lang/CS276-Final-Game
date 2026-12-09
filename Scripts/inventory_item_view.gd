@@ -44,8 +44,16 @@ func sellItem():
 	
 
 func equipItem():
-	Player.equipWeapon(current_id)
-	equip_item.disabled = true
+	match current_type:
+		"weapons":
+			if Player.equipWeapon(current_id):
+				equip_item.disabled = true
+		"rods":
+			if Player.equipRod(current_id):
+				equip_item.disabled = true
+		"hoes":
+			if Player.equipHoe(current_id):
+				equip_item.disabled = true
 func changeItem(item,image,iamount,value, id,type):
 	current_type = type
 	current_image = image
@@ -65,7 +73,7 @@ func changeItem(item,image,iamount,value, id,type):
 	item_amount.text = "Amount: " + str(iamount)
 	item_value.text = "Value: " + str(value)
 	
-	if id != -2:
+	if type == "weapons":
 		var gun = Inventory.weapons[id]
 		item_name.add_theme_color_override("font_color", Color(Inventory.rarity_colours[gun["rarity"]]))
 		item_amount.hide()
@@ -75,6 +83,30 @@ func changeItem(item,image,iamount,value, id,type):
 		equip_item.show()
 		item_fire.text = "Fire Rate: " + str(snapped(gun["fire rate"],0.01))
 		item_damage.text = "Damage: " + str(snapped(gun["damage"],0.01))
+		current_id = id
+		equip_item.disabled = false
+	elif type == "hoes":
+		var hoe = Inventory.hoes[id]
+		item_name.add_theme_color_override("font_color", Color(Inventory.rarity_colours[hoe["rarity"]]))
+		item_amount.hide()
+		item_damage.show()
+		item_sell.disabled = false
+		item_fire.show()
+		equip_item.show()
+		item_fire.text = "Harvest Speed: +" + str(snapped(hoe["Harvest Speed"],0.01))
+		item_damage.text = "Harvest Luck: +" + str(snapped(hoe["Harvest Luck"],0.01))
+		current_id = id
+		equip_item.disabled = false
+	elif type == "rods":
+		var rod = Inventory.rods[id]
+		item_name.add_theme_color_override("font_color", Color(Inventory.rarity_colours[rod["rarity"]]))
+		item_amount.hide()
+		item_damage.show()
+		item_sell.disabled = false
+		item_fire.show()
+		equip_item.show()
+		item_fire.text = "Fishing Speed: +" + str(snapped(rod["Fishing Speed"],0.01))
+		item_damage.text = "Fishing Luck: +" + str(snapped(rod["Fishing Luck"],0.01))
 		current_id = id
 		equip_item.disabled = false
 	else:
@@ -89,5 +121,9 @@ func changeItem(item,image,iamount,value, id,type):
 	if id == -1:
 		item_sell.disabled = true
 	if id == Player.equipped_weapon:
+		equip_item.disabled = true
+	if id == Player.equipped_hoe:
+		equip_item.disabled = true
+	if id == Player.equipped_rod:
 		equip_item.disabled = true
 	show()

@@ -7,7 +7,7 @@ var ammo_images: Dictionary = {"tomato":"res://Art/cozy_harvest_crops_pack_v1.1/
 var base_damage = 20
 var base_range = 300
 var base_fire = 0.2
-var weapon_images:Dictionary = {"pistol":"res://Art/Weapons/Tiles/tile_0001.png","shotgun":"res://Art/Weapons/Tiles/tile_0007.png","sniper":"res://Art/Weapons/Tiles/tile_0003.png","automatic":"res://Art/Weapons/Tiles/tile_0005.png","machine gun":"res://Art/Weapons/Tiles/tile_0002.png"}
+var weapon_images:Dictionary = {"pistol":"res://Art/Weapons/Tiles/tile_0001.png","shotgun":"res://Art/Weapons/Tiles/tile_0007.png","sniper":"res://Art/Weapons/Tiles/tile_0003.png","automatic":"res://Art/Weapons/Tiles/tile_0005.png","machine gun":"res://Art/Weapons/Tiles/tile_0002.png","rod":"/Users/DannyG/cs-276-final-game/Art/Weapons/fishing_icons_32x32_8.png","hoe":"/Users/DannyG/cs-276-final-game/Art/Weapons/tile_0087.png"}
 var base_gun_stats:Dictionary = {"pistol":{"damage":base_damage,"fire rate":base_fire,"multishot":1,"range":base_range,"precision":1.0},"shotgun":{"damage":0.8 * base_damage,"fire rate":base_fire * 4,"multishot":5,"range":0.5 * base_range,"precision":0.5},"sniper":{"damage":2 * base_damage,"fire rate":base_fire * 2,"multishot":1,"range":2 * base_range,"precision":1.0},"automatic":{"damage":0.5 * base_damage,"fire rate":base_fire / 2,"multishot":1,"range":base_range,"precision":0.5},"machine gun":{"damage":0.2 * base_damage,"fire rate":base_fire / 5,"multishot":1,"range":base_range,"precision":0.2}}
 var sell_values: Dictionary = {"tomato":10,"cucumber":10,"corn":10,"pumpkin":10,"onion":10,"chilli":10,"radish":10,"potato":10,"carrot":10,"common":10,"uncommon":50,"rare":100,"epic":200,"legendary":500}
 var weapons:Dictionary = {-1:{"type": "pistol", "rarity": "common", "multishot": 1, "precision": 1.0, "range": 400, "damage": 20.0, "fire rate": 0.2 }}
@@ -23,7 +23,14 @@ var fire_range = {"common":1.0,"uncommon":1.25,"rare":1.5,"epic":1.75,"legendary
 var current_id = 0
 const rarity_colours := {"common":"#b9b4b0","uncommon":"#8bcb27","rare":"#3b9bf0","epic":"#b05cf0","legendary":"#f2c230"}
 var heal_values = {"common":1,"uncommon":2,"rare":5,"epic":10,"legendary":20}
-# Called when the node enters the scene tree for the first time.
+
+var hoes = {-1:{"rarity":"common","type":"hoe","Harvest Speed":0.25,"Harvest Luck":0.25}}
+var hoe_id = 0
+var rods = {-1:{"rarity":"common","type":"rod","Fishing Speed":0.25,"Fishing Luck":0.25}}
+var rod_id = 0
+var base_rod = {"Fishing Speed":0.25,"Fishing Luck":0.25}
+var base_hoe = {"Harvest Speed":0.25,"Harvest Luck":0.25}
+
 func resetInventory():
 	seeds = {"tomato":10,"cucumber":10,"corn":10,"pumpkin":10,"onion":10,"chilli":10,"radish":10,"potato":10,"carrot":10}
 	ammo = {"tomato":0,"cucumber":0,"corn":0,"pumpkin":0,"onion":0,"chilli":0,"radish":0,"potato":0,"carrot":0}
@@ -139,7 +146,16 @@ func addCycle():
 	
 func spawnLoot():
 	var rng = randf()
-	if rng < 0.25:
+	var chance = Player.battle_stats["Drop Chance"]
+	if rng < 2 * chance:
+		var rarity = calculateRarity()
+		rng = randi_range(0,1)
+		if rng == 1:
+			createNewHoe(rarity)
+		else:
+			createNewRod(rarity)
+	rng = randf()	
+	if rng < 5 * chance:
 		var pool = ["tomato","cucumber","corn","pumpkin","onion","chilli","radish","potato","carrot"]
 		rng = randi_range(0,len(pool)-1)
 		var loot = pool[rng]
@@ -158,10 +174,44 @@ func createNewGun(type,rarity):
 	gun["multishot"] = base["multishot"]
 	gun["precision"] = base["precision"]
 	gun["range"] = base["range"]
-	var damage_mult = randf_range(1,damage_range[rarity])
+	var damage_mult = randf_range(max(1,damage_range[rarity] - 0.5),damage_range[rarity])
 	gun["damage"] = base["damage"] * damage_mult
-	var fire_mult = randf_range(1,fire_range[rarity])
+	var fire_mult = randf_range(max(1,fire_range[rarity] - 0.25),fire_range[rarity])
 	gun["fire rate"] = base["fire rate"] * fire_mult
 	weapons[current_id] = gun
 	current_id += 1
 	
+func createNewHoe(rarity):
+	var hoe = {}
+	hoe["rarity"] = rarity
+	hoe["type"] = "hoe"
+	var speed_mult = randf_range(max(1,damage_range[rarity] - 0.5),damage_range[rarity])
+	hoe["Harvest Speed"] = base_hoe["Harvest Speed"] * speed_mult
+	var luck_mult = randf_range(max(1,damage_range[rarity] - 0.5),damage_range[rarity])
+	hoe["Harvest Luck"] = base_hoe["Harvest Luck"] * luck_mult
+	hoes[hoe_id] = hoe
+	hoe_id += 1
+	
+func createNewRod(rarity):
+	var rod = {}
+	var speed_mult = randf_range(max(1,damage_range[rarity] - 0.5),damage_range[rarity])
+	rod["rarity"] = rarity
+	rod["type"] = "hoe"
+	rod["Fishing Speed"] = base_rod["Fishing Speed"] * speed_mult
+	var luck_mult = randf_range(max(1,damage_range[rarity] - 0.5),damage_range[rarity])
+	rod["Fishing Luck"] = base_rod["Fishing Luck"] * luck_mult
+	rods[rod_id] = rod
+	rod_id += 1
+
+func calculateRarity():
+	var chance = Player.battle_stats["Drop Chance"]
+	var rand = randf()
+	if rand <= chance:
+		return "legendary"
+	if rand <= chance * 3:
+		return "epic"
+	if rand <= chance * 6:
+		return "rare"
+	if rand <= chance * 10:
+		return "uncommon"
+	return "common"
