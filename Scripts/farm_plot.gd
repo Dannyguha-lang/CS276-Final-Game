@@ -51,7 +51,7 @@ var current_stage: int = -1
 
 # Called when the scene starts.
 func _ready() -> void:
-	health = max_health * 0.5
+	health = max_health 
 	soil_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	crop_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	crop_sprite.texture = null

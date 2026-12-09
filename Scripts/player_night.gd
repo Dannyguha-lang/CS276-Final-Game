@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 # Player movement speed and the area the player can walk in.
-@export var SPEED = 220.0
+@export var SPEED = 300.0
 const MIN_POS = Vector2(54, 95)
 const MAX_POS = Vector2(1460, 860)
 
@@ -105,18 +105,18 @@ func _apply_ability_modifier(bullet: Node2D) -> void:
 				bullet.knockback = true
 		"carrot":
 			bullet.element_type = "none"
-			bullet.damage = 15.0
+			bullet.damage = 10.0
 			if "piercing" in bullet:
 				bullet.piercing = true
 		"cucumber":
 			bullet.element_type = "water"
-			bullet.damage = 25.0
+			bullet.damage = 20.0
 		"radish":
 			bullet.element_type = "poison"
-			bullet.damage = 25.0
+			bullet.damage = 20.0
 		"tomato":
 			bullet.element_type = "none"
-			bullet.damage = 10.0
+			bullet.damage = 12.5
 			if "aoe" in bullet:
 				bullet.aoe = true
 		"corn":
@@ -126,7 +126,7 @@ func _apply_ability_modifier(bullet: Node2D) -> void:
 				bullet.splits = true
 		"chilli":
 			bullet.element_type = "fire"
-			bullet.damage = 25.0
+			bullet.damage = 20.0
 		"onion":
 			bullet.element_type = "none"
 			bullet.damage = 15.0
@@ -134,10 +134,10 @@ func _apply_ability_modifier(bullet: Node2D) -> void:
 				bullet.stun_chance = 0.5
 		"potato":
 			bullet.element_type = "earth"
-			bullet.damage = 25.0
+			bullet.damage = 20.0
 		"None", _:
 			bullet.element_type = "none"
-			bullet.damage = 25.0
+			bullet.damage = 20.0
 
 func takeDamage(amount: float,element:String) -> void:
 	Player.takeDamage(amount)

@@ -35,8 +35,8 @@ func setDifficulty(new_dif):
 			difficulty = "Hard"
 			attack_plots = true
 			repair_plots = true
-			maximum_mobs_multiplier = 1.5
-			mob_health_multiplier = 1.5
+			maximum_mobs_multiplier = 1.4
+			mob_health_multiplier = 1.4
 			mob_damage_multiplier = 1.5
 			mob_speed_multiplier = 1.5
 			mob_spawn_rate_multiplier = 1.5
@@ -45,8 +45,8 @@ func setDifficulty(new_dif):
 			difficulty = "Hardcore"
 			attack_plots = true
 			repair_plots = false
-			maximum_mobs_multiplier = 2.0
-			mob_health_multiplier = 2.0
+			maximum_mobs_multiplier = 1.6
+			mob_health_multiplier = 1.6
 			mob_damage_multiplier = 2.0
 			mob_speed_multiplier = 2.0
 			mob_spawn_rate_multiplier = 2.0

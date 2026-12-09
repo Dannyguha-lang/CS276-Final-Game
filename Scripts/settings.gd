@@ -4,7 +4,6 @@ extends PanelContainer
 @onready var sound = $"HBoxContainer/Buttons/Sound&Effects"
 @onready var main = $HBoxContainer/Buttons/Main
 @onready var contents = $HBoxContainer/ScrollContainer
-
 @export var controls_scene:PackedScene
 
 var currentType = "None"

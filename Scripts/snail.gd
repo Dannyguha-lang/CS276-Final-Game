@@ -3,5 +3,6 @@ extends EnemyBase
 
 
 func _ready() -> void: 
+	speed = 40
 	element = "ground"
 	super()  

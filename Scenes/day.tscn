@@ -46,7 +46,7 @@ region = Rect2(144, 16, 16, 16)
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lvtp1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5m5cp"]
-size = Vector2(23, 29)
+size = Vector2(21, 27)
 
 [node name="Day" type="Node2D" unique_id=419098203]
 script = ExtResource("1_kfifp")
@@ -90,18 +90,25 @@ script = ExtResource("4_5m5cp")
 
 [node name="Bar List" type="HBoxContainer" parent="UI/Top Bar" unique_id=937368691]
 layout_mode = 2
+theme_override_constants/separation = 325
 
 [node name="Money Label" type="Label" parent="UI/Top Bar/Bar List" unique_id=883348987]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.63529414, 0.63529414, 0, 1)
+theme_override_font_sizes/font_size = 26
 
 [node name="Time Label" type="Label" parent="UI/Top Bar/Bar List" unique_id=1150704628]
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 
 [node name="Phase Label" type="Label" parent="UI/Top Bar/Bar List" unique_id=1005616671]
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 
 [node name="Health Bar" type="Label" parent="UI/Top Bar/Bar List" unique_id=1954459105]
 layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.5764706, 0, 1)
+theme_override_font_sizes/font_size = 26
 
 [node name="PromptBar" type="PanelContainer" parent="UI" unique_id=1247134983]
 custom_minimum_size = Vector2(520, 48)

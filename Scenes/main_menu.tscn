@@ -167,7 +167,6 @@ text = "Sounds And Effects"
 
 [node name="Main" type="Button" parent="UIRoot/Settings/HBoxContainer/Buttons" unique_id=232908873]
 layout_mode = 2
-disabled = true
 text = "Main Menu"
 
 [node name="ScrollContainer" type="ScrollContainer" parent="UIRoot/Settings/HBoxContainer" unique_id=1558982762]
@@ -214,6 +213,12 @@ popup/item_2/id = 2
 popup/item_3/text = "Hardcore"
 popup/item_3/id = 3
 
+[node name="Settings" type="Button" parent="Menu/MarginContainer/VBoxContainer" unique_id=616237338]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Settings
+"
+
 [node name="Quit" type="Button" parent="Menu/MarginContainer/VBoxContainer" unique_id=270881799]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
@@ -225,6 +230,7 @@ layout_mode = 2
 text = "Credits"
 
 [node name="Credits" type="PanelContainer" parent="." unique_id=1483751231]
+visible = false
 custom_minimum_size = Vector2(200, 210)
 offset_left = 664.0
 offset_top = 287.0

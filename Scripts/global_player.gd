@@ -1,5 +1,5 @@
 extends Node
-var battle_stats:Dictionary = {"Max Health":100,"Regen":0.5,"Speed":500,"Drop Chance":0.05}
+var battle_stats:Dictionary = {"Max Health":100,"Regen":0.5,"Speed":300,"Drop Chance":0.05}
 var fishing_stats:Dictionary = {"Harvest Speed":1.0,"Harvest Luck":1.0}
 var farming_stats:Dictionary = {"Fishing Speed":1.0,"Fishing Luck":1.0,"Equipment Luck":0.05}
 var current_health: float = float(battle_stats["Max Health"])
@@ -8,7 +8,7 @@ var saved_position: Vector2 = Vector2.ZERO
 var has_saved_position: bool = false
 
 func resetPlayer():
-	battle_stats = {"Max Health":100,"Regen":0.5,"Speed":500,"Drop Chance":0.05}
+	battle_stats = {"Max Health":100,"Regen":0.5,"Speed":300,"Drop Chance":0.05}
 	fishing_stats= {"Harvest Speed":1.0,"Harvest Luck":1.0}
 	farming_stats = {"Fishing Speed":1.0,"Fishing Luck":1.0,"Equipment Luck":0.05}
 	saved_position = Vector2.ZERO
