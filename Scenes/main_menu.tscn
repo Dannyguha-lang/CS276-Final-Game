@@ -4,7 +4,6 @@
 [ext_resource type="Theme" uid="uid://b1fn3begg7rul" path="res://Themes/ui.tres" id="1_28flt"]
 [ext_resource type="Script" uid="uid://bqaua8ecgq7gw" path="res://Scripts/menu.gd" id="3_1ehe0"]
 [ext_resource type="Script" uid="uid://oai7k0w5oanp" path="res://Scripts/settings.gd" id="4_n45e2"]
-[ext_resource type="Texture2D" uid="uid://c5fnj5oynfplo" path="res://Art/Enemy sprites/fish_epic.png" id="5_n45e2"]
 [ext_resource type="PackedScene" uid="uid://drooph4q0kxfw" path="res://Scenes/contents_controls.tscn" id="5_opfnp"]
 
 [sub_resource type="Gradient" id="Gradient_lamp"]
@@ -275,6 +274,3 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "Sound Effects:"
 autowrap_mode = 2
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1141729272]
-texture = ExtResource("5_n45e2")

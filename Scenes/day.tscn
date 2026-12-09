@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://o1twd1ma4jni" path="res://Scripts/day.gd" id="1_kfifp"]
 [ext_resource type="PackedScene" uid="uid://comuv1wa5r6li" path="res://Scenes/day_map.tscn" id="1_mfjfk"]
 [ext_resource type="Script" uid="uid://bs6shsuvm5hrw" path="res://Scripts/shop.gd" id="2_3fw17"]
-[ext_resource type="PackedScene" uid="uid://c5ko81i4sw3dx" path="res://Scenes/farm_plot.tscn" id="2_ouyqe"]
 [ext_resource type="Script" uid="uid://dyl8hln4wrh5i" path="res://Scripts/fishing_minigame.gd" id="3_3fw17"]
 [ext_resource type="Script" uid="uid://b5rrsppvdd34g" path="res://Scripts/inventory.gd" id="4_3fw17"]
 [ext_resource type="Script" uid="uid://baavn13iukk6" path="res://Scripts/top_bar.gd" id="4_5m5cp"]
@@ -52,33 +51,6 @@ size = Vector2(23, 29)
 script = ExtResource("1_kfifp")
 
 [node name="DayMap" parent="." unique_id=2027626945 instance=ExtResource("1_mfjfk")]
-
-[node name="Map" type="Node2D" parent="." unique_id=1468528695]
-visible = false
-
-[node name="Background" type="TileMapLayer" parent="Map" unique_id=2136143107]
-
-[node name="Decorations" type="TileMapLayer" parent="Map" unique_id=978849645]
-
-[node name="Farm Plots" type="Node2D" parent="Map" unique_id=1216957631]
-
-[node name="Plot 1" parent="Map/Farm Plots" unique_id=1730238798 instance=ExtResource("2_ouyqe")]
-position = Vector2(180, 150)
-
-[node name="Plot 2" parent="Map/Farm Plots" unique_id=385953557 instance=ExtResource("2_ouyqe")]
-position = Vector2(280, 150)
-
-[node name="Plot 3" parent="Map/Farm Plots" unique_id=395209728 instance=ExtResource("2_ouyqe")]
-position = Vector2(380, 150)
-
-[node name="Plot 4" parent="Map/Farm Plots" unique_id=1830085111 instance=ExtResource("2_ouyqe")]
-position = Vector2(180, 250)
-
-[node name="Plot 5" parent="Map/Farm Plots" unique_id=1561955485 instance=ExtResource("2_ouyqe")]
-position = Vector2(280, 250)
-
-[node name="Plot 6" parent="Map/Farm Plots" unique_id=149185865 instance=ExtResource("2_ouyqe")]
-position = Vector2(380, 250)
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1201372838]
 

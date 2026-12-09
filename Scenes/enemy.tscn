@@ -17,6 +17,8 @@ texture = ExtResource("2_4gyqm")
 shape = SubResource("RectangleShape2D_ayv6d")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=711429472]
+path_max_distance = 500.0
+debug_enabled = true
 
 [node name="AttackTimer" type="Timer" parent="." unique_id=1647011737]
 
