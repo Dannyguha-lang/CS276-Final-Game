@@ -4,6 +4,8 @@ var mode = "flight"
 
 
 func _ready() -> void:
+	damage = 10
+	speed = 60
 	attack_range = 100
 	attack_cooldown = 0
 	super()   
@@ -12,7 +14,7 @@ func _ready() -> void:
 func attack():
 	if target and mode == "flight":
 		speed *= 3
-		attack_range = 10
+		attack_range = 25
 		mode = "attack"
 		nav.target_desired_distance = attack_range
 	elif target and mode == "attack":

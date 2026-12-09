@@ -2,15 +2,15 @@ class_name EnemyBase
 extends CharacterBody2D
 signal died(enemy: EnemyBase)
 
-@export var max_health := 30.0
-@export var speed := 60.0
+@export var max_health := 75.0
+@export var speed := 70.0
 @export var damage := 5.0
 @export var element := "none"
 @export var attack_cooldown := 0.5
 @export var attack_range := 25
 @export var repath_cooldown := 0.5
 @export var projectile_scene: PackedScene
-@export var projectile_speed = 300
+@export var projectile_speed = 200
 var health: float
 var target: Node2D
 var stun_time: float = 0.0
@@ -23,20 +23,9 @@ var nav_ready := false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	addDifficulty(true,true,true)
-	health = max_health
+	health = max_health * Difficulty.mob_health_multiplier
 	add_to_group("enemies")
-	if Difficulty.difficulty == "Easy" or Difficulty.difficulty == "Normal":
-		target = get_tree().get_first_node_in_group("player")
-	else:
-		var rng = randf()
-		if rng <= 0.1:
-			var pool = get_tree().get_nodes_in_group("farm_plots")
-			var ran = randi_range(0,len(pool)-1)
-			target = pool[ran]
-			print(target)
-		else:
-			target = get_tree().get_first_node_in_group("player")
-		
+	choose_target()
 	
 	attack_timer.one_shot = true
 	attack_timer.wait_time = attack_cooldown
@@ -80,8 +69,14 @@ func _physics_process(delta: float) -> void:
 			modulate = Color.WHITE
 		return
 		
-	if not nav_ready or not is_instance_valid(target):
-		pass
+	if not nav_ready:
+		return
+		
+	if not is_instance_valid(target):
+		choose_target()
+		if not is_instance_valid(target):
+			return
+			
 	behave()
 	
 func move_toward_target() -> void:
@@ -110,6 +105,13 @@ func takeDamage(amount: float, attack_element := "none") -> void:
 	health -= amount * Elements.attackMultiplier(attack_element, element) 
 	if health <= 0.0:
 		die()
+	modulate = Color.RED
+	await get_tree().create_timer(0.15).timeout
+
+	if not is_inside_tree():
+		return
+
+	modulate = Color.WHITE
 		
 func apply_knockback(force: Vector2) -> void:
 	print("knocked back", force)
@@ -131,6 +133,15 @@ func addDifficulty(d,s,h):
 	if d:
 		damage *= Difficulty.mob_damage_multiplier
 	if s:
-		speed *= Difficulty.mob_speed_multiplier
+		speed = speed
 	if h:
 		max_health *= Difficulty.mob_health_multiplier
+		
+func choose_target() -> void:
+	if Difficulty.attack_plots and projectile_scene == null:
+		var pool = get_tree().get_nodes_in_group("farm_plots")
+		if not pool.is_empty() and randf() <= 0.3:
+			target = pool.pick_random()
+			return
+		
+	target = get_tree().get_first_node_in_group("player")

@@ -55,7 +55,8 @@ func _on_body_entered(body: Node2D) -> void:
 	
 	# Makes it so the children of a split bullet don't continue to split
 	if splits and not is_split_child:
-		_trigger_seed_split()		
+		if body.is_in_group("enemies"):
+			_trigger_seed_split()
 	queue_free()
 
 # Tomato ability
@@ -77,7 +78,7 @@ func _trigger_aoe_explosion() -> void:
 	for hit in results:
 		var target = hit.collider
 		if target.is_in_group("enemies") and target.has_method("takeDamage"):
-			target.takeDamage(damage * 0.5, element_type) 
+			target.takeDamage(damage * 0.2, element_type) 
 
 # Corn ability
 func _trigger_seed_split() -> void:
@@ -89,7 +90,7 @@ func _trigger_seed_split() -> void:
 		shrapnel.global_position = global_position + (direction.rotated(angle) * 30)
 		shrapnel.direction = direction.rotated(angle)
 		shrapnel.rotation = shrapnel.direction.angle()
-		shrapnel.damage = damage * 0.4
+		shrapnel.damage = damage * 0.25
 		shrapnel.speed = speed * 0.8
 		# So that it doesn't split again
 		shrapnel.is_split_child = true 

@@ -769,17 +769,26 @@ texture = ExtResource("1_ed4q5")
 0:8/size_in_atlas = Vector2i(2, 3)
 0:8/0 = 0
 0:8/0/texture_origin = Vector2i(-8, 16)
+<<<<<<< HEAD
 0:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, -8, 16, -8, 16, 8, 0, 8)
 0:8/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_k55qb")
+=======
+0:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(0.15421677, -15.575943, 15.267509, -15.575943, 15.267509, -2.3132591, 0.15421677, -2.9301262)
+0:8/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_bu5k6")
+>>>>>>> refs/remotes/origin/main
 2:9/size_in_atlas = Vector2i(2, 2)
 2:9/0 = 0
 2:9/0/texture_origin = Vector2i(-8, 8)
-2:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-2, -12, 18, -12, 18, 2, -2, 2)
+2:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-2.1762905, -12.622485, 18.019688, -12.796588, 17.845581, -1.4798775, -1.828083, -1.6539803)
 0:11/0 = 0
-0:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-7, -5, 7, -5, 7, 8, -7, 8)
+0:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.6583557, -5.1360455, 5.8324585, -5.1360455, 6.0065613, 6.006563, -5.6583557, 6.006563)
 1:11/0 = 0
+<<<<<<< HEAD
 1:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6, -4, 6, -4, 6, 7, -6, 7)
 1:11/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_pg1xj")
+=======
+1:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4.668145, -4.275038, 4.8646984, -4.275038, 4.7909923, 4.24083, -4.6992984, 4.10329)
+>>>>>>> refs/remotes/origin/main
 2:11/0 = 0
 2:11/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_fna7j")
 3:11/0 = 0
@@ -791,8 +800,12 @@ texture = ExtResource("1_ed4q5")
 2:12/0 = 0
 2:12/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_etojy")
 3:12/0 = 0
+<<<<<<< HEAD
 3:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6, -2, 6, -2, 6, 7, -6, 7)
 3:12/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_nv4m5")
+=======
+3:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.3101482, -2.3503933, 5.6583557, -2.3503933, 5.6583557, 5.6583557, -5.484253, 5.6583557)
+>>>>>>> refs/remotes/origin/main
 0:15/size_in_atlas = Vector2i(2, 3)
 0:15/0 = 0
 0:15/0/texture_origin = Vector2i(-8, 16)
@@ -800,6 +813,7 @@ texture = ExtResource("1_ed4q5")
 2:16/size_in_atlas = Vector2i(1, 2)
 2:16/0 = 0
 2:16/0/texture_origin = Vector2i(0, 8)
+<<<<<<< HEAD
 2:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-3.057602, -1.4388657, 3.2374573, -1.6187286, 3, 7, -3, 7)
 2:16/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_n818a")
 3:16/size_in_atlas = Vector2i(2, 2)
@@ -807,6 +821,13 @@ texture = ExtResource("1_ed4q5")
 3:16/0/texture_origin = Vector2i(-8, 8)
 3:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-7, -12, 23, -12, 23, 2, -7, 2)
 3:16/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_x3nrt")
+=======
+2:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-2.8727036, -5.8324585, 3.3950138, -5.484251, 3.3950138, 3.917324, -2.8727036, 4.2655296)
+3:16/size_in_atlas = Vector2i(2, 2)
+3:16/0 = 0
+3:16/0/texture_origin = Vector2i(-8, 8)
+3:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.484253, -12.448381, 23, -12, 22.198162, -0.08705139, -5.484253, -0.26115417)
+>>>>>>> refs/remotes/origin/main
 5:16/0 = 0
 5:16/0/physics_layer_0/polygon_0/points = PackedVector2Array(-7, -6, 7, -6, 7, 8, -7, 8)
 6:16/0 = 0

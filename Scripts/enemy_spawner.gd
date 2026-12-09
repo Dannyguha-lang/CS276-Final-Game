@@ -4,6 +4,7 @@ extends Node2D
 @export var enemy_base:PackedScene
 var enemy_unlocks = {"ladybird":0,"rat":0,"bee":3,"fish":4,"snail":1,"bat":2,"spider":0}
 var max_enemies = 0
+var max_fish = 0
 @onready var spawn_timer: Timer = $SpawnerTimer
 
 # Called when the node enters the scene tree for the first time.
@@ -11,7 +12,9 @@ func _ready() -> void:
 	spawn_timer.wait_time = spawn_time / Difficulty.mob_spawn_rate_multiplier
 	spawn_timer.timeout.connect(_on_spawn_timer_timeout)
 	max_enemies = base_enemies * Difficulty.maximum_mobs_multiplier * (Inventory.current_cycle+1)
-	
+	max_fish = 3 * Difficulty.maximum_mobs_multiplier * (Inventory.current_cycle - 4)
+	if max_fish > 20:
+		max_fish = 20
 	
 func startTimer():
 	spawn_timer.start()
@@ -31,6 +34,10 @@ func _on_spawn_timer_timeout() -> void:
 		push_error("No script for enemy type: " + enemy_type)
 	else:
 		enemy.set_script(load(path))
+	
+	if enemy_type == "fish":
+		enemy.add_to_group("fish")
+		
 	enemy.get_child(0).texture = load("res://Art/enemies/" + enemy_type + ".png")
 	enemy.global_position = randomEdge(enemy_type)
 	add_child(enemy)
@@ -39,6 +46,8 @@ func getRandomEnemy():
 	var pool = []
 	for type in enemy_unlocks:
 		if enemy_unlocks[type] <= Inventory.current_cycle:
+			if type == "fish" and get_tree().get_nodes_in_group("fish").size() >= max_fish:
+				continue
 			pool.append(type)
 	var ran = randi_range(0,len(pool) - 1)
 	return pool[ran]
