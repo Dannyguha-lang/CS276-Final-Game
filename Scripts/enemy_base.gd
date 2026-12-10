@@ -122,7 +122,13 @@ func apply_knockback(force: Vector2) -> void:
 func apply_stun(duration: float) -> void:
 	stun_time = duration
 	velocity = Vector2.ZERO
-	modulate = Color(1.0, 0.9, 0.3) 
+	modulate = Color.YELLOW
+	await get_tree().create_timer(0.15).timeout
+
+	if not is_inside_tree():
+		return
+
+	modulate = Color.WHITE
 	
 func die() -> void:
 	died.emit(self)

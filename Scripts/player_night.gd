@@ -66,14 +66,16 @@ func shoot() -> void:
 	
 	if Inventory.selected_ammo != "None":
 		if not Inventory.useAmmo(Inventory.selected_ammo, 1):
-			#get_tree().current_scene._notify("Out of %s ammo!" % Inventory.selected_ammo)
 			return
+			
 	var gun = Player.getWeapon()
 	fire_rate = gun["fire rate"]
 	fire_cooldown = fire_rate
 	for i in range(gun["multishot"]):
 		var bullet = bullet_scene.instantiate()
 		_apply_ability_modifier(bullet)
+		if gun["type"] == "sniper":
+			bullet.piercing = true
 		bullet.damage += gun["damage"]
 		bullet.speed = gun["range"]
 		get_tree().current_scene.add_child(bullet)
@@ -87,7 +89,6 @@ func shoot() -> void:
 		bullet.global_position = global_position
 		bullet.direction = target_dir
 		bullet.rotation = target_dir.angle()
-		await get_tree().create_timer(0.05).timeout
 			
 func _apply_ability_modifier(bullet: Node2D) -> void:
 	bullet.element_type = "none"
@@ -105,18 +106,18 @@ func _apply_ability_modifier(bullet: Node2D) -> void:
 				bullet.knockback = true
 		"carrot":
 			bullet.element_type = "none"
-			bullet.damage = 10.0
+			bullet.damage = 12.5
 			if "piercing" in bullet:
 				bullet.piercing = true
 		"cucumber":
 			bullet.element_type = "water"
-			bullet.damage = 20.0
+			bullet.damage = 35.0
 		"radish":
 			bullet.element_type = "poison"
-			bullet.damage = 20.0
+			bullet.damage = 35.0
 		"tomato":
 			bullet.element_type = "none"
-			bullet.damage = 12.5
+			bullet.damage = 10.0
 			if "aoe" in bullet:
 				bullet.aoe = true
 		"corn":
@@ -126,29 +127,21 @@ func _apply_ability_modifier(bullet: Node2D) -> void:
 				bullet.splits = true
 		"chilli":
 			bullet.element_type = "fire"
-			bullet.damage = 20.0
+			bullet.damage = 35.0
 		"onion":
 			bullet.element_type = "none"
-			bullet.damage = 15.0
+			bullet.damage = 17.5
 			if "stun_chance" in bullet:
 				bullet.stun_chance = 0.5
 		"potato":
 			bullet.element_type = "earth"
-			bullet.damage = 20.0
+			bullet.damage = 35.0
 		"None", _:
 			bullet.element_type = "none"
-			bullet.damage = 20.0
+			bullet.damage = 17.5
 
 func takeDamage(amount: float,element:String) -> void:
 	Player.takeDamage(amount)
-
-	var message = "OUCH! -%d HP  |  HP: %d/%d" % [
-		int(amount),
-		int(health),
-		int(max_health)
-	]
-
-	#get_tree().current_scene._notify(message)
 
 	modulate = Color.RED
 	await get_tree().create_timer(0.15).timeout
@@ -162,7 +155,6 @@ func takeDamage(amount: float,element:String) -> void:
 		die()
 
 func die() -> void:
-	#get_tree().current_scene._notify("GAME OVER! Player died!")
 	set_physics_process(false)
 	get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
 	

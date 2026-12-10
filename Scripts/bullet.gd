@@ -42,6 +42,14 @@ func _on_body_entered(body: Node2D) -> void:
 		if knockback and body.has_method("apply_knockback"):
 			body.apply_knockback(direction * 300)
 		
+		if piercing and stun_chance > 0 and randf() < stun_chance:
+			if body.has_method("apply_stun"):
+				body.apply_stun(2.0)
+			return
+		
+		if piercing and splits:
+			_trigger_seed_split()
+			return
 		# This makes it so that the bullet isn't removed from the queue on hit
 		if piercing:
 			return
@@ -50,13 +58,13 @@ func _on_body_entered(body: Node2D) -> void:
 			if body.has_method("apply_stun"):
 				body.apply_stun(1.0)
 	
-	if aoe:
-		_trigger_aoe_explosion()
-	
-	# Makes it so the children of a split bullet don't continue to split
-	if splits and not is_split_child:
-		if body.is_in_group("enemies"):
-			_trigger_seed_split()
+		if aoe:
+			_trigger_aoe_explosion()
+		
+		# Makes it so the children of a split bullet don't continue to split
+		if splits and not is_split_child:
+				_trigger_seed_split()
+				
 	queue_free()
 
 # Tomato ability
