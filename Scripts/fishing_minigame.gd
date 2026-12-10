@@ -1,8 +1,8 @@
 extends PanelContainer
 
 enum State { IDLE, WATCH, HIDDEN, GUESS, REVEAL }
-@export var cycles_visible := 2.0
-@export var hidden_time := 1.7
+var cycles_visible := 2.0
+var hidden_time := 1.5;
 
 
 var state := State.IDLE
@@ -17,8 +17,10 @@ const weapon_chance = 0.5
 @onready var bobber: Sprite2D = $Background/Bobber
 @onready var water: TextureRect = $Background
 @onready var prompt = $"../../../FarmingController"
+
 var current_pattern;
 var offset;
+var patterns = ["circle","ellipse","line","lissa"]
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	hide()
@@ -32,18 +34,32 @@ func start() -> void:
 	centre = water.size / 2.0
 	t = 0.0
 	cycles_visible = randf_range(1.5,2.5)
+	hidden_time = 1.5 / Player.skill_stats["Fishing Speed"]
 	target = Vector2.ZERO
 	state = State.WATCH
 	shadow.show()
 	bobber.hide()
+	var rng = randi_range(0,len(patterns) - 1)
+	rng = patterns[rng]
+	match rng:
+		"circle":
+			current_pattern = FishPatterns.Circle.new()
+		"ellipse":
+			current_pattern = FishPatterns.Ellipse.new()
+		"line":
+			current_pattern = FishPatterns.Line.new()
+		"lissa":
+			current_pattern = FishPatterns.Lissajous.new()
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	match state:
 		State.WATCH:
-			prompt.show_status("Play for Fish and New Weapons")
+			prompt.show_status("Follow the pattern of the fish until it disappears")
 			t += delta
 			shadow.show()
-			shadow.position = centre + pattern(t)
+			#shadow.position = centre + pattern(t)
+			shadow.position = centre + current_pattern.get_position(t)
 			if t >= period * cycles_visible:
 				state = State.HIDDEN
 		State.HIDDEN:
@@ -60,7 +76,7 @@ func _process(delta: float) -> void:
 
 
 func calculateRarity(dist):
-	var chance = 0.03
+	var chance = 0.03 * Player.skill_stats["Fishing Luck"]
 	if dist <= 50:
 		chance += 0.03
 	elif dist <= 100:
@@ -98,7 +114,8 @@ func calculateCatch():
 	
 func guess() -> void:
 	state = State.REVEAL
-	target = centre + pattern(t)
+	#target = centre + pattern(t)
+	target = centre + current_pattern.get_position(t)
 	bobber.position = get_local_mouse_position()
 	var dist := bobber.position.distance_to(target)
 	shadow.position = target

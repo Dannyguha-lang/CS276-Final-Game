@@ -1,10 +1,14 @@
 [gd_scene format=3 uid="uid://cy4myb65rp3ek"]
 
 [ext_resource type="PackedScene" uid="uid://h17rjoh23tc8" path="res://Scenes/night_map.tscn" id="1_1ehe0"]
-[ext_resource type="Theme" uid="uid://b1fn3begg7rul" path="res://Themes/ui.tres" id="1_28flt"]
+[ext_resource type="Theme" uid="uid://c0qo3xv6d38qo" path="res://Art/wood_ui/wood_theme.tres" id="1_wood"]
 [ext_resource type="Script" uid="uid://bqaua8ecgq7gw" path="res://Scripts/menu.gd" id="3_1ehe0"]
 [ext_resource type="Script" uid="uid://oai7k0w5oanp" path="res://Scripts/settings.gd" id="4_n45e2"]
 [ext_resource type="PackedScene" uid="uid://drooph4q0kxfw" path="res://Scenes/contents_controls.tscn" id="5_opfnp"]
+[ext_resource type="Texture2D" uid="uid://xbs85lntq4p2" path="res://Art/wood_ui/textures/rope.png" id="6_rope"]
+[ext_resource type="Texture2D" uid="uid://b88n8pb8f5bn4" path="res://Art/wood_ui/textures/icon_play.png" id="7_play"]
+[ext_resource type="Texture2D" uid="uid://cv67of7c0oe7c" path="res://Art/wood_ui/textures/arrow_left.png" id="8_left"]
+[ext_resource type="Texture2D" uid="uid://c3tcdcco73cko" path="res://Art/wood_ui/textures/arrow_right.png" id="9_right"]
 
 [sub_resource type="Gradient" id="Gradient_lamp"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -27,6 +31,8 @@ height = 128
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_menu"]
 
 [node name="Main Menu" type="Node2D" unique_id=1206387288]
 
@@ -124,159 +130,288 @@ energy = 1.1
 blend_mode = 1
 texture = SubResource("GradientTexture2D_ce3w2")
 
-[node name="UIRoot" type="Control" parent="." unique_id=314089152]
+[node name="UI" type="CanvasLayer" parent="." unique_id=1299934965]
+
+[node name="UIRoot" type="Control" parent="UI" unique_id=314089152]
+texture_filter = 1
 custom_minimum_size = Vector2(640, 512)
 propagate_maximum_size = true
 layout_mode = 3
 anchors_preset = 0
 offset_right = 1534.0
 offset_bottom = 862.0
-theme = ExtResource("1_28flt")
+theme = ExtResource("1_wood")
 
-[node name="Settings" type="PanelContainer" parent="UIRoot" unique_id=393687996]
+[node name="Hints" type="Label" parent="UI/UIRoot" unique_id=2039903318]
 layout_mode = 0
-offset_left = 536.0
-offset_top = 299.0
-offset_right = 829.0
-offset_bottom = 539.0
-theme = ExtResource("1_28flt")
+offset_left = 900.0
+offset_top = 812.0
+offset_right = 1508.0
+offset_bottom = 842.0
+theme_override_font_sizes/font_size = 15
+text = "Arrow keys  Navigate   ·   Enter  Select   ·   Esc  Settings"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Settings" type="PanelContainer" parent="UI/UIRoot" unique_id=393687996]
+layout_mode = 0
+offset_left = 408.0
+offset_top = 180.0
+offset_right = 1128.0
+offset_bottom = 640.0
 script = ExtResource("4_n45e2")
 controls_scene = ExtResource("5_opfnp")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="UIRoot/Settings" unique_id=1482886331]
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/UIRoot/Settings" unique_id=1482886331]
 layout_mode = 2
-theme_override_constants/separation = 50
+theme_override_constants/separation = 40
 
-[node name="Buttons" type="VBoxContainer" parent="UIRoot/Settings/HBoxContainer" unique_id=1729382955]
+[node name="Buttons" type="VBoxContainer" parent="UI/UIRoot/Settings/HBoxContainer" unique_id=1729382955]
+custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 14
 
-[node name="Controls" type="Button" parent="UIRoot/Settings/HBoxContainer/Buttons" unique_id=657082732]
+[node name="Header" type="Label" parent="UI/UIRoot/Settings/HBoxContainer/Buttons" unique_id=1363151576]
 layout_mode = 2
-text = "Controls
-"
+theme_type_variation = &"HeaderLabel"
+text = "Settings"
+horizontal_alignment = 1
 
-[node name="Display" type="Button" parent="UIRoot/Settings/HBoxContainer/Buttons" unique_id=478755206]
+[node name="Controls" type="Button" parent="UI/UIRoot/Settings/HBoxContainer/Buttons" unique_id=657082732]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+text = "Controls"
+
+[node name="Display" type="Button" parent="UI/UIRoot/Settings/HBoxContainer/Buttons" unique_id=478755206]
+custom_minimum_size = Vector2(0, 62)
 layout_mode = 2
 text = "Display"
 
-[node name="Sound&Effects" type="Button" parent="UIRoot/Settings/HBoxContainer/Buttons" unique_id=1291181069]
+[node name="Sound&Effects" type="Button" parent="UI/UIRoot/Settings/HBoxContainer/Buttons" unique_id=1291181069]
+custom_minimum_size = Vector2(0, 62)
 layout_mode = 2
 text = "Sounds And Effects"
 
-[node name="Main" type="Button" parent="UIRoot/Settings/HBoxContainer/Buttons" unique_id=232908873]
+[node name="Main" type="Button" parent="UI/UIRoot/Settings/HBoxContainer/Buttons" unique_id=232908873]
+custom_minimum_size = Vector2(0, 62)
 layout_mode = 2
+theme_type_variation = &"PlankMuted"
 text = "Main Menu"
 
-[node name="ScrollContainer" type="ScrollContainer" parent="UIRoot/Settings/HBoxContainer" unique_id=1558982762]
+[node name="ScrollContainer" type="ScrollContainer" parent="UI/UIRoot/Settings/HBoxContainer" unique_id=1558982762]
+custom_minimum_size = Vector2(320, 0)
 layout_mode = 2
 horizontal_scroll_mode = 0
 
-[node name="Menu" type="PanelContainer" parent="." unique_id=283551056]
-custom_minimum_size = Vector2(200, 200)
-offset_left = 664.0
-offset_top = 287.0
-offset_right = 874.0
-offset_bottom = 562.0
-theme = ExtResource("1_28flt")
+[node name="Menu" type="PanelContainer" parent="UI" unique_id=283551056]
+texture_filter = 1
+custom_minimum_size = Vector2(440, 0)
+offset_left = 548.0
+offset_right = 988.0
+offset_bottom = 640.0
+theme = ExtResource("1_wood")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_menu")
 script = ExtResource("3_1ehe0")
 
-[node name="MarginContainer" type="MarginContainer" parent="Menu" unique_id=619387722]
+[node name="MarginContainer" type="MarginContainer" parent="UI/Menu" unique_id=619387722]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Menu/MarginContainer" unique_id=478038491]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Menu/MarginContainer" unique_id=478038491]
 layout_mode = 2
+theme_override_constants/separation = 14
 
-[node name="Title" type="Label" parent="Menu/MarginContainer/VBoxContainer" unique_id=882370404]
+[node name="Header" type="VBoxContainer" parent="UI/Menu/MarginContainer/VBoxContainer" unique_id=1889596928]
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
+theme_override_constants/separation = 0
+
+[node name="Ropes" type="MarginContainer" parent="UI/Menu/MarginContainer/VBoxContainer/Header" unique_id=1266659844]
+layout_mode = 2
+theme_override_constants/margin_left = 70
+theme_override_constants/margin_right = 70
+
+[node name="Row" type="HBoxContainer" parent="UI/Menu/MarginContainer/VBoxContainer/Header/Ropes" unique_id=628107805]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Rope1" type="TextureRect" parent="UI/Menu/MarginContainer/VBoxContainer/Header/Ropes/Row" unique_id=147346949]
+custom_minimum_size = Vector2(6, 90)
+layout_mode = 2
+texture = ExtResource("6_rope")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Gap" type="Control" parent="UI/Menu/MarginContainer/VBoxContainer/Header/Ropes/Row" unique_id=321015611]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Rope2" type="TextureRect" parent="UI/Menu/MarginContainer/VBoxContainer/Header/Ropes/Row" unique_id=57471043]
+custom_minimum_size = Vector2(6, 90)
+layout_mode = 2
+texture = ExtResource("6_rope")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="TitleSign" type="PanelContainer" parent="UI/Menu/MarginContainer/VBoxContainer/Header" unique_id=1879822058]
+layout_mode = 2
+theme_type_variation = &"SignPanel"
+
+[node name="Text" type="VBoxContainer" parent="UI/Menu/MarginContainer/VBoxContainer/Header/TitleSign" unique_id=1905049251]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Title" type="Label" parent="UI/Menu/MarginContainer/VBoxContainer/Header/TitleSign/Text" unique_id=882370404]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
 text = "Game Title"
 horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Start" type="Button" parent="Menu/MarginContainer/VBoxContainer" unique_id=493806084]
-custom_minimum_size = Vector2(0, 40)
+[node name="Subtitle" type="Label" parent="UI/Menu/MarginContainer/VBoxContainer/Header/TitleSign/Text" unique_id=1212258413]
 layout_mode = 2
+theme_type_variation = &"SubtitleLabel"
+text = "A LITTLE VILLAGE ADVENTURE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Spacer" type="Control" parent="UI/Menu/MarginContainer/VBoxContainer" unique_id=71573135]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Start" type="Button" parent="UI/Menu/MarginContainer/VBoxContainer" unique_id=493806084]
+custom_minimum_size = Vector2(360, 62)
+layout_mode = 2
+size_flags_horizontal = 4
 text = "Start"
+icon = ExtResource("7_play")
 
-[node name="Difficulty" type="OptionButton" parent="Menu/MarginContainer/VBoxContainer" unique_id=1453451742]
+[node name="Difficulty" type="Button" parent="UI/Menu/MarginContainer/VBoxContainer" unique_id=1453451742]
+custom_minimum_size = Vector2(360, 62)
 layout_mode = 2
-selected = 0
-allow_reselect = true
-item_count = 4
-popup/item_0/text = "Easy"
-popup/item_0/id = 0
-popup/item_1/text = "Normal"
-popup/item_1/id = 1
-popup/item_2/text = "Hard"
-popup/item_2/id = 2
-popup/item_3/text = "Hardcore"
-popup/item_3/id = 3
+size_flags_horizontal = 4
+tooltip_text = "Left/right to change"
 
-[node name="Settings" type="Button" parent="Menu/MarginContainer/VBoxContainer" unique_id=616237338]
-custom_minimum_size = Vector2(0, 40)
-layout_mode = 2
-text = "Settings
-"
+[node name="Row" type="HBoxContainer" parent="UI/Menu/MarginContainer/VBoxContainer/Difficulty" unique_id=1505992944]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_right = -10.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
 
-[node name="Quit" type="Button" parent="Menu/MarginContainer/VBoxContainer" unique_id=270881799]
-custom_minimum_size = Vector2(0, 40)
+[node name="Prev" type="Button" parent="UI/Menu/MarginContainer/VBoxContainer/Difficulty/Row" unique_id=807411155]
 layout_mode = 2
-text = "Quit
-"
+size_flags_vertical = 4
+focus_mode = 0
+theme_type_variation = &"ArrowButton"
+icon = ExtResource("8_left")
 
-[node name="Credits" type="Button" parent="Menu/MarginContainer/VBoxContainer" unique_id=1206697761]
+[node name="Value" type="VBoxContainer" parent="UI/Menu/MarginContainer/VBoxContainer/Difficulty/Row" unique_id=851440488]
 layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = -4
+alignment = 1
+
+[node name="Caption" type="Label" parent="UI/Menu/MarginContainer/VBoxContainer/Difficulty/Row/Value" unique_id=1095584480]
+layout_mode = 2
+theme_type_variation = &"SubtitleLabel"
+theme_override_font_sizes/font_size = 12
+text = "DIFFICULTY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DifficultyValue" type="Label" parent="UI/Menu/MarginContainer/VBoxContainer/Difficulty/Row/Value" unique_id=951290296]
+layout_mode = 2
+text = "Easy"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Next" type="Button" parent="UI/Menu/MarginContainer/VBoxContainer/Difficulty/Row" unique_id=750171817]
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_type_variation = &"ArrowButton"
+icon = ExtResource("9_right")
+
+[node name="Settings" type="Button" parent="UI/Menu/MarginContainer/VBoxContainer" unique_id=616237338]
+custom_minimum_size = Vector2(360, 62)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Settings"
+
+[node name="Credits" type="Button" parent="UI/Menu/MarginContainer/VBoxContainer" unique_id=1206697761]
+custom_minimum_size = Vector2(360, 62)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"PlankMuted"
 text = "Credits"
 
-[node name="Credits" type="PanelContainer" parent="." unique_id=1483751231]
+[node name="Quit" type="Button" parent="UI/Menu/MarginContainer/VBoxContainer" unique_id=270881799]
+custom_minimum_size = Vector2(360, 62)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"PlankMuted"
+text = "Quit"
+
+[node name="Credits" type="PanelContainer" parent="UI" unique_id=1483751231]
 visible = false
-custom_minimum_size = Vector2(200, 210)
-offset_left = 664.0
-offset_top = 287.0
-offset_right = 864.0
-offset_bottom = 497.0
-theme = ExtResource("1_28flt")
+texture_filter = 1
+custom_minimum_size = Vector2(380, 0)
+offset_left = 1020.0
+offset_top = 230.0
+offset_right = 1400.0
+offset_bottom = 560.0
+theme = ExtResource("1_wood")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Credits" unique_id=1600608848]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Credits" unique_id=1600608848]
 layout_mode = 2
+theme_override_constants/separation = 8
 
-[node name="Title" type="Label" parent="Credits/VBoxContainer" unique_id=30700461]
+[node name="Title" type="Label" parent="UI/Credits/VBoxContainer" unique_id=30700461]
 layout_mode = 2
+theme_type_variation = &"HeaderLabel"
 text = "Credits"
 horizontal_alignment = 1
 
-[node name="credit1" type="Label" parent="Credits/VBoxContainer" unique_id=930051770]
+[node name="credit1" type="Label" parent="UI/Credits/VBoxContainer" unique_id=930051770]
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Background Assets:"
+theme_override_font_sizes/font_size = 16
+text = "Background Assets: Tiny Realm Asset Pack, https://wrabitart.itch.io/tiny-realm-asset-pack"
 autowrap_mode = 2
 
-[node name="credit2" type="Label" parent="Credits/VBoxContainer" unique_id=1497939510]
+[node name="credit2" type="Label" parent="UI/Credits/VBoxContainer" unique_id=1497939510]
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 16
 text = "Farming Assets:"
 autowrap_mode = 2
 
-[node name="credit3" type="Label" parent="Credits/VBoxContainer" unique_id=482642151]
+[node name="credit3" type="Label" parent="UI/Credits/VBoxContainer" unique_id=482642151]
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 16
 text = "Fishing Assets:"
 autowrap_mode = 2
 
-[node name="credit4" type="Label" parent="Credits/VBoxContainer" unique_id=754055]
+[node name="credit4" type="Label" parent="UI/Credits/VBoxContainer" unique_id=754055]
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 16
 text = "Weapon Assets:"
 autowrap_mode = 2
 
-[node name="credit5" type="Label" parent="Credits/VBoxContainer" unique_id=1244407209]
+[node name="credit5" type="Label" parent="UI/Credits/VBoxContainer" unique_id=1244407209]
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 16
 text = "Music:"
 autowrap_mode = 2
 
-[node name="credit6" type="Label" parent="Credits/VBoxContainer" unique_id=398670884]
+[node name="credit6" type="Label" parent="UI/Credits/VBoxContainer" unique_id=398670884]
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 16
 text = "Sound Effects:"
 autowrap_mode = 2

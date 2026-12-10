@@ -41,7 +41,6 @@ func _on_spawn_timer_timeout() -> void:
 	enemy.get_child(0).texture = load("res://Art/enemies/" + enemy_type + ".png")
 	add_child(enemy)
 	enemy.global_position = randomEdge(enemy_type)
-	print(enemy.global_position)
 
 func getRandomEnemy():
 	var pool = []

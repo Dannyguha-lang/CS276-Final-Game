@@ -49,9 +49,9 @@ func ExpandCollapsePress():
 	collapsed = not collapsed
 	ExpandCollapse()
 	if collapsed:
-		$Panel/VBox/ExpandCollapse.text = "↓"
+		$VBox/ExpandCollapse.text = "↓"
 	else:
-		$Panel/VBox/ExpandCollapse.text = "↑"
+		$VBox/ExpandCollapse.text = "↑"
 		
 func _ready() -> void:
 	$tomato.pressed.connect(chooseAmmo.bind("tomato"))
@@ -63,7 +63,7 @@ func _ready() -> void:
 	$radish.pressed.connect(chooseAmmo.bind("radish"))
 	$potato.pressed.connect(chooseAmmo.bind("potato"))
 	$carrot.pressed.connect(chooseAmmo.bind("carrot"))
-	$Panel/VBox/ExpandCollapse.pressed.connect(ExpandCollapsePress)
+	$VBox/ExpandCollapse.pressed.connect(ExpandCollapsePress)
 	ExpandCollapse()
 	
 func _input(event: InputEvent) -> void:

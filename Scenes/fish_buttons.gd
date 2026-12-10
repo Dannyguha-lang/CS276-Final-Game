@@ -49,9 +49,9 @@ func ExpandCollapsePress():
 	collapsed = not collapsed
 	ExpandCollapse()
 	if collapsed:
-		$Panel/VBox/ExpandCollapse.text = "↓"
+		$VBox/ExpandCollapse.text = "↓"
 	else:
-		$Panel/VBox/ExpandCollapse.text = "↑"
+		$VBox/ExpandCollapse.text = "↑"
 		
 func _ready() -> void:
 	$common.pressed.connect(chooseFish.bind("common"))
@@ -59,7 +59,7 @@ func _ready() -> void:
 	$rare.pressed.connect(chooseFish.bind("rare"))
 	$epic.pressed.connect(chooseFish.bind("epic"))
 	$legendary.pressed.connect(chooseFish.bind("legendary"))
-	$Panel/VBox/ExpandCollapse.pressed.connect(ExpandCollapsePress)
+	$VBox/ExpandCollapse.pressed.connect(ExpandCollapsePress)
 	ExpandCollapse()
 	
 func _input(event: InputEvent) -> void:

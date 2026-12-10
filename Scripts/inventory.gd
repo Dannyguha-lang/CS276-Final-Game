@@ -3,13 +3,24 @@ extends PanelContainer
 @onready var itemView = $InventoryContainer/CenterContainer
 @onready var rows = $InventoryContainer/MainInventory/InventoryRows
 @onready var buttons = $InventoryContainer/MainInventory/InventoryButtons
-
+@onready var fishing = $"../FishingMinigame"
+@onready var shop = $"../Shop"
+@onready var settings = $"../Settings"
+@onready var status = $"../Status"
 var row_width: int = 6
 var currentItem = "None"
 var currentType = "seeds"
 const rarity_colours := {"common":"#b9b4b0","uncommon":"#8bcb27","rare":"#3b9bf0","epic":"#b05cf0","legendary":"#f2c230"}
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("inventory"):
+		if fishing.visible:
+			return
+		if shop.visible:
+			return
+		if status.visible:
+			return
+		if settings.visible:
+			settings.toggleSettings()
 		buildInventory(true)
 		toggleInventory()
 # Called when the node enters the scene tree for the first time.
@@ -83,6 +94,7 @@ func buildInventory(flag):
 			text.autowrap_mode = TextServer.AUTOWRAP_WORD
 			text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			text.add_theme_color_override("font_color", Color(Inventory.rarity_colours[k["rarity"]]))
+			text.add_theme_font_size_override("font_size",14)
 			
 			box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 			box.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -120,10 +132,13 @@ func buildInventory(flag):
 			amount.text = str(amounts[k])
 			text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			amount.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			text.add_theme_font_size_override("font_size",14)
+			amount.add_theme_font_size_override("font_size",14)
 			
 			box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 			box.alignment = BoxContainer.ALIGNMENT_CENTER
-
+			box.add_theme_constant_override("separation", 0)
+			
 			button.pressed.connect(func(): itemView.changeItem(text.text, image.texture, amount.text, Inventory.sell_values[k],-2,currentType))
 			
 			box.add_child(image)
