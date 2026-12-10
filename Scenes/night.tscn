@@ -9,7 +9,6 @@
 [ext_resource type="Script" uid="uid://da613uryf2tct" path="res://Scripts/player_night.gd" id="3_fur6u"]
 [ext_resource type="Script" uid="uid://dxbm6qk22feaq" path="res://Scripts/inventory_item_view.gd" id="3_jhpr2"]
 [ext_resource type="Texture2D" uid="uid://d23h68fu14opa" path="res://Art/farmer.png" id="4_7g1oc"]
-[ext_resource type="Script" uid="uid://d1ef1q5u5s5pd" path="res://Scripts/seed_buttons_night.gd" id="4_loplb"]
 [ext_resource type="Texture2D" uid="uid://gflfcelfj2xu" path="res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/01_tomato/tomato_produce_normal.png" id="5_hurcf"]
 [ext_resource type="Texture2D" uid="uid://dmdvspiwqcm3g" path="res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/02_cucumber/cucumber_produce_normal.png" id="6_gkxo8"]
 [ext_resource type="Script" uid="uid://baavn13iukk6" path="res://Scripts/top_bar.gd" id="7_ayv6d"]
@@ -22,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://drooph4q0kxfw" path="res://Scenes/contents_controls.tscn" id="12_e4seg"]
 [ext_resource type="Texture2D" uid="uid://wotedkwcnb1p" path="res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/14_potato/potato_produce_normal.png" id="12_kp0df"]
 [ext_resource type="Texture2D" uid="uid://wf10r5ln6qef" path="res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/17_carrot/carrot_produce_normal.png" id="13_kyc5m"]
+[ext_resource type="Theme" uid="uid://c0qo3xv6d38qo" path="res://Art/wood_ui/wood_theme.tres" id="15_gtuhl"]
 [ext_resource type="Script" uid="uid://bkj8e1ep8f2h5" path="res://Scenes/fish_buttons.gd" id="23_gunrn"]
 [ext_resource type="Texture2D" uid="uid://utxramogif8h" path="res://Art/Enemy sprites/fish_common.png" id="24_o5b3w"]
 [ext_resource type="Texture2D" uid="uid://bgrxv7u24ta5p" path="res://Art/Enemy sprites/fish_uncommon.png" id="25_akuer"]
@@ -35,9 +35,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ig4sm"]
 size = Vector2(18, 25)
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_loplb"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_514hl"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_t1olt"]
 
 [node name="Night" type="Node2D" unique_id=96747280]
 script = ExtResource("1_gkxo8")
@@ -391,269 +389,283 @@ theme_override_font_sizes/font_size = 12
 text = "Fishing Luck: 10"
 horizontal_alignment = 1
 
-[node name="SideBar" type="PanelContainer" parent="UI" unique_id=138084858]
+[node name="SideBar" type="PanelContainer" parent="." unique_id=589787249]
+custom_minimum_size = Vector2(88, 600)
+custom_maximum_size = Vector2(88, -1)
 offset_left = 1400.0
 offset_top = 100.0
-offset_right = 1464.0
-offset_bottom = 826.0
-theme_override_styles/panel = SubResource("StyleBoxEmpty_loplb")
+offset_right = 1488.0
+offset_bottom = 819.0
+theme = ExtResource("15_gtuhl")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_t1olt")
 
-[node name="SeedButtons" type="VBoxContainer" parent="UI/SideBar" unique_id=1291186198]
+[node name="SeedButtons" type="VBoxContainer" parent="SideBar" unique_id=768624079]
 custom_minimum_size = Vector2(64, 0)
 custom_maximum_size = Vector2(64, -1)
 layout_mode = 2
-theme = ExtResource("1_cfpff")
-script = ExtResource("4_loplb")
 
-[node name="Panel" type="PanelContainer" parent="UI/SideBar/SeedButtons" unique_id=1657758808]
+[node name="VBox" type="VBoxContainer" parent="SideBar/SeedButtons" unique_id=996779354]
 layout_mode = 2
 
-[node name="VBox" type="VBoxContainer" parent="UI/SideBar/SeedButtons/Panel" unique_id=1103049122]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="UI/SideBar/SeedButtons/Panel/VBox" unique_id=1699834487]
+[node name="Label" type="Label" parent="SideBar/SeedButtons/VBox" unique_id=253031961]
 custom_maximum_size = Vector2(-1, 32)
 layout_mode = 2
-text = "Ammo
+text = "Seeds
+
 "
 horizontal_alignment = 1
 
-[node name="ExpandCollapse" type="Button" parent="UI/SideBar/SeedButtons/Panel/VBox" unique_id=634869203]
+[node name="ExpandCollapse" type="Button" parent="SideBar/SeedButtons/VBox" unique_id=2043863750]
 custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "↑"
 
-[node name="tomato" type="Button" parent="UI/SideBar/SeedButtons" unique_id=2129646908]
+[node name="tomato" type="Button" parent="SideBar/SeedButtons" unique_id=941828514]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 toggle_mode = true
 
-[node name="ButtonContents" type="VBoxContainer" parent="UI/SideBar/SeedButtons/tomato" unique_id=8608619]
-custom_minimum_size = Vector2(64, 0)
+[node name="ButtonContents" type="VBoxContainer" parent="SideBar/SeedButtons/tomato" unique_id=1086830265]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = -1.0
+offset_top = 6.0
+offset_right = 63.0
+offset_bottom = 73.0
 
-[node name="TextureRect" type="TextureRect" parent="UI/SideBar/SeedButtons/tomato/ButtonContents" unique_id=1477526978]
-custom_minimum_size = Vector2(0, 32)
+[node name="TextureRect" type="TextureRect" parent="SideBar/SeedButtons/tomato/ButtonContents" unique_id=1761463803]
+custom_minimum_size = Vector2(0, 24)
+custom_maximum_size = Vector2(-1, 24)
 layout_mode = 2
 texture = ExtResource("5_hurcf")
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="UI/SideBar/SeedButtons/tomato/ButtonContents" unique_id=1409342883]
+[node name="Label" type="Label" parent="SideBar/SeedButtons/tomato/ButtonContents" unique_id=1226310645]
 layout_mode = 2
+theme_override_font_sizes/font_size = 14
 text = "0
 "
 horizontal_alignment = 1
 
-[node name="cucumber" type="Button" parent="UI/SideBar/SeedButtons" unique_id=408211449]
+[node name="cucumber" type="Button" parent="SideBar/SeedButtons" unique_id=889605442]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 toggle_mode = true
 
-[node name="ButtonContents" type="VBoxContainer" parent="UI/SideBar/SeedButtons/cucumber" unique_id=2066563763]
-custom_minimum_size = Vector2(64, 0)
+[node name="ButtonContents" type="VBoxContainer" parent="SideBar/SeedButtons/cucumber" unique_id=286112940]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_top = 5.0
+offset_right = 64.0
+offset_bottom = 72.0
 
-[node name="TextureRect" type="TextureRect" parent="UI/SideBar/SeedButtons/cucumber/ButtonContents" unique_id=721266846]
-custom_minimum_size = Vector2(0, 32)
+[node name="TextureRect" type="TextureRect" parent="SideBar/SeedButtons/cucumber/ButtonContents" unique_id=1313187073]
+custom_minimum_size = Vector2(0, 24)
+custom_maximum_size = Vector2(-1, 24)
 layout_mode = 2
 texture = ExtResource("6_gkxo8")
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="UI/SideBar/SeedButtons/cucumber/ButtonContents" unique_id=1108998145]
+[node name="Label" type="Label" parent="SideBar/SeedButtons/cucumber/ButtonContents" unique_id=1462179620]
 layout_mode = 2
+theme_override_font_sizes/font_size = 14
 text = "0
 "
 horizontal_alignment = 1
 
-[node name="corn" type="Button" parent="UI/SideBar/SeedButtons" unique_id=1498275946]
+[node name="corn" type="Button" parent="SideBar/SeedButtons" unique_id=1796602854]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 toggle_mode = true
 
-[node name="ButtonContents" type="VBoxContainer" parent="UI/SideBar/SeedButtons/corn" unique_id=2040370447]
-custom_minimum_size = Vector2(64, 0)
+[node name="ButtonContents" type="VBoxContainer" parent="SideBar/SeedButtons/corn" unique_id=1885686883]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_top = 5.0
+offset_right = 64.0
+offset_bottom = 72.0
 
-[node name="TextureRect" type="TextureRect" parent="UI/SideBar/SeedButtons/corn/ButtonContents" unique_id=1594360506]
-custom_minimum_size = Vector2(0, 32)
+[node name="TextureRect" type="TextureRect" parent="SideBar/SeedButtons/corn/ButtonContents" unique_id=891106867]
+custom_minimum_size = Vector2(0, 24)
+custom_maximum_size = Vector2(-1, 24)
 layout_mode = 2
 texture = ExtResource("7_ckpq3")
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="UI/SideBar/SeedButtons/corn/ButtonContents" unique_id=1003349977]
+[node name="Label" type="Label" parent="SideBar/SeedButtons/corn/ButtonContents" unique_id=2118136695]
 layout_mode = 2
+theme_override_font_sizes/font_size = 14
 text = "0
 "
 horizontal_alignment = 1
 
-[node name="pumpkin" type="Button" parent="UI/SideBar/SeedButtons" unique_id=1820011487]
+[node name="pumpkin" type="Button" parent="SideBar/SeedButtons" unique_id=1282635237]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 toggle_mode = true
 
-[node name="ButtonContents" type="VBoxContainer" parent="UI/SideBar/SeedButtons/pumpkin" unique_id=790403709]
-custom_minimum_size = Vector2(64, 0)
+[node name="ButtonContents" type="VBoxContainer" parent="SideBar/SeedButtons/pumpkin" unique_id=1267662221]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_top = 5.0
+offset_right = 64.0
+offset_bottom = 72.0
 
-[node name="TextureRect" type="TextureRect" parent="UI/SideBar/SeedButtons/pumpkin/ButtonContents" unique_id=773073500]
-custom_minimum_size = Vector2(0, 32)
+[node name="TextureRect" type="TextureRect" parent="SideBar/SeedButtons/pumpkin/ButtonContents" unique_id=1921000178]
+custom_minimum_size = Vector2(0, 24)
+custom_maximum_size = Vector2(-1, 24)
 layout_mode = 2
 texture = ExtResource("8_udoo7")
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="UI/SideBar/SeedButtons/pumpkin/ButtonContents" unique_id=300051674]
+[node name="Label" type="Label" parent="SideBar/SeedButtons/pumpkin/ButtonContents" unique_id=1622489443]
 layout_mode = 2
+theme_override_font_sizes/font_size = 14
 text = "0
 "
 horizontal_alignment = 1
 
-[node name="onion" type="Button" parent="UI/SideBar/SeedButtons" unique_id=361038860]
+[node name="onion" type="Button" parent="SideBar/SeedButtons" unique_id=1785464224]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 toggle_mode = true
 
-[node name="ButtonContents" type="VBoxContainer" parent="UI/SideBar/SeedButtons/onion" unique_id=922547517]
-custom_minimum_size = Vector2(64, 0)
+[node name="ButtonContents" type="VBoxContainer" parent="SideBar/SeedButtons/onion" unique_id=321109745]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_top = 5.0
+offset_right = 64.0
+offset_bottom = 72.0
 
-[node name="TextureRect" type="TextureRect" parent="UI/SideBar/SeedButtons/onion/ButtonContents" unique_id=1490439367]
-custom_minimum_size = Vector2(0, 32)
+[node name="TextureRect" type="TextureRect" parent="SideBar/SeedButtons/onion/ButtonContents" unique_id=646852291]
+custom_minimum_size = Vector2(0, 24)
+custom_maximum_size = Vector2(-1, 24)
 layout_mode = 2
 texture = ExtResource("9_fur6u")
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="UI/SideBar/SeedButtons/onion/ButtonContents" unique_id=1092004521]
+[node name="Label" type="Label" parent="SideBar/SeedButtons/onion/ButtonContents" unique_id=1983263925]
 layout_mode = 2
+theme_override_font_sizes/font_size = 14
 text = "0
 "
 horizontal_alignment = 1
 
-[node name="chilli" type="Button" parent="UI/SideBar/SeedButtons" unique_id=1016517229]
+[node name="chilli" type="Button" parent="SideBar/SeedButtons" unique_id=1941003006]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 toggle_mode = true
 
-[node name="ButtonContents" type="VBoxContainer" parent="UI/SideBar/SeedButtons/chilli" unique_id=1488920993]
-custom_minimum_size = Vector2(64, 0)
+[node name="ButtonContents" type="VBoxContainer" parent="SideBar/SeedButtons/chilli" unique_id=1346647357]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_top = 5.0
+offset_right = 64.0
+offset_bottom = 72.0
 
-[node name="TextureRect" type="TextureRect" parent="UI/SideBar/SeedButtons/chilli/ButtonContents" unique_id=1453274720]
-custom_minimum_size = Vector2(0, 32)
+[node name="TextureRect" type="TextureRect" parent="SideBar/SeedButtons/chilli/ButtonContents" unique_id=1907999420]
+custom_minimum_size = Vector2(0, 24)
+custom_maximum_size = Vector2(-1, 24)
 layout_mode = 2
 texture = ExtResource("10_7g1oc")
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="UI/SideBar/SeedButtons/chilli/ButtonContents" unique_id=1786308911]
+[node name="Label" type="Label" parent="SideBar/SeedButtons/chilli/ButtonContents" unique_id=1660246154]
 layout_mode = 2
+theme_override_font_sizes/font_size = 14
 text = "0
 "
 horizontal_alignment = 1
 
-[node name="radish" type="Button" parent="UI/SideBar/SeedButtons" unique_id=432139285]
+[node name="radish" type="Button" parent="SideBar/SeedButtons" unique_id=481845088]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 toggle_mode = true
 
-[node name="ButtonContents" type="VBoxContainer" parent="UI/SideBar/SeedButtons/radish" unique_id=1791991493]
-custom_minimum_size = Vector2(64, 0)
+[node name="ButtonContents" type="VBoxContainer" parent="SideBar/SeedButtons/radish" unique_id=1422660787]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_top = 5.0
+offset_right = 64.0
+offset_bottom = 72.0
 
-[node name="TextureRect" type="TextureRect" parent="UI/SideBar/SeedButtons/radish/ButtonContents" unique_id=175963227]
-custom_minimum_size = Vector2(0, 32)
+[node name="TextureRect" type="TextureRect" parent="SideBar/SeedButtons/radish/ButtonContents" unique_id=418740427]
+custom_minimum_size = Vector2(0, 24)
+custom_maximum_size = Vector2(-1, 24)
 layout_mode = 2
 texture = ExtResource("11_ayv6d")
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="UI/SideBar/SeedButtons/radish/ButtonContents" unique_id=652070198]
+[node name="Label" type="Label" parent="SideBar/SeedButtons/radish/ButtonContents" unique_id=1327270221]
 layout_mode = 2
+theme_override_font_sizes/font_size = 14
 text = "0
 "
 horizontal_alignment = 1
 
-[node name="potato" type="Button" parent="UI/SideBar/SeedButtons" unique_id=387160448]
+[node name="potato" type="Button" parent="SideBar/SeedButtons" unique_id=179557256]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 toggle_mode = true
 
-[node name="ButtonContents" type="VBoxContainer" parent="UI/SideBar/SeedButtons/potato" unique_id=1277763968]
-custom_minimum_size = Vector2(64, 0)
+[node name="ButtonContents" type="VBoxContainer" parent="SideBar/SeedButtons/potato" unique_id=889063425]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_top = 5.0
+offset_right = 64.0
+offset_bottom = 72.0
 
-[node name="TextureRect" type="TextureRect" parent="UI/SideBar/SeedButtons/potato/ButtonContents" unique_id=681643143]
-custom_minimum_size = Vector2(0, 32)
+[node name="TextureRect" type="TextureRect" parent="SideBar/SeedButtons/potato/ButtonContents" unique_id=969958322]
+custom_minimum_size = Vector2(0, 24)
+custom_maximum_size = Vector2(-1, 24)
 layout_mode = 2
 texture = ExtResource("12_kp0df")
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="UI/SideBar/SeedButtons/potato/ButtonContents" unique_id=284075350]
+[node name="Label" type="Label" parent="SideBar/SeedButtons/potato/ButtonContents" unique_id=1143619744]
 layout_mode = 2
+theme_override_font_sizes/font_size = 14
 text = "0
 "
 horizontal_alignment = 1
 
-[node name="carrot" type="Button" parent="UI/SideBar/SeedButtons" unique_id=1366972379]
+[node name="carrot" type="Button" parent="SideBar/SeedButtons" unique_id=463962980]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 toggle_mode = true
 
-[node name="ButtonContents" type="VBoxContainer" parent="UI/SideBar/SeedButtons/carrot" unique_id=19993852]
-custom_minimum_size = Vector2(64, 0)
+[node name="ButtonContents" type="VBoxContainer" parent="SideBar/SeedButtons/carrot" unique_id=1694578759]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_top = 5.0
+offset_right = 64.0
+offset_bottom = 80.0
 
-[node name="TextureRect" type="TextureRect" parent="UI/SideBar/SeedButtons/carrot/ButtonContents" unique_id=485166497]
+[node name="TextureRect" type="TextureRect" parent="SideBar/SeedButtons/carrot/ButtonContents" unique_id=2127294238]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 texture = ExtResource("13_kyc5m")
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="UI/SideBar/SeedButtons/carrot/ButtonContents" unique_id=401230813]
+[node name="Label" type="Label" parent="SideBar/SeedButtons/carrot/ButtonContents" unique_id=1130191150]
 layout_mode = 2
+theme_override_font_sizes/font_size = 14
 text = "0
 "
 horizontal_alignment = 1
 
-[node name="SideBar2" type="PanelContainer" parent="UI" unique_id=1122893388]
+[node name="SideBar2" type="PanelContainer" parent="." unique_id=1915249146]
 custom_minimum_size = Vector2(88, 600)
 custom_maximum_size = Vector2(88, -1)
 offset_left = 1470.0
 offset_top = 100.0
 offset_right = 1558.0
 offset_bottom = 819.0
-theme_override_styles/panel = SubResource("StyleBoxEmpty_514hl")
+theme = ExtResource("15_gtuhl")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_t1olt")
 
-[node name="FishButtons" type="VBoxContainer" parent="UI/SideBar2" unique_id=1227868590]
+[node name="FishButtons" type="VBoxContainer" parent="SideBar2" unique_id=1651034185]
 custom_minimum_size = Vector2(64, 0)
 custom_maximum_size = Vector2(64, -1)
 layout_mode = 2
-theme = ExtResource("1_cfpff")
 script = ExtResource("23_gunrn")
 
-[node name="Panel" type="PanelContainer" parent="UI/SideBar2/FishButtons" unique_id=512263462]
+[node name="VBox" type="VBoxContainer" parent="SideBar2/FishButtons" unique_id=516545950]
 layout_mode = 2
 
-[node name="VBox" type="VBoxContainer" parent="UI/SideBar2/FishButtons/Panel" unique_id=788382404]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="UI/SideBar2/FishButtons/Panel/VBox" unique_id=74030754]
+[node name="Label" type="Label" parent="SideBar2/FishButtons/VBox" unique_id=1923895045]
 custom_maximum_size = Vector2(-1, 32)
 layout_mode = 2
 text = "Fish
@@ -661,128 +673,138 @@ text = "Fish
 "
 horizontal_alignment = 1
 
-[node name="ExpandCollapse" type="Button" parent="UI/SideBar2/FishButtons/Panel/VBox" unique_id=1623838277]
+[node name="ExpandCollapse" type="Button" parent="SideBar2/FishButtons/VBox" unique_id=1846695900]
 custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "↑"
 
-[node name="common" type="Button" parent="UI/SideBar2/FishButtons" unique_id=1834606491]
+[node name="common" type="Button" parent="SideBar2/FishButtons" unique_id=412935849]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 toggle_mode = true
 
-[node name="ButtonContents" type="VBoxContainer" parent="UI/SideBar2/FishButtons/common" unique_id=360171532]
-custom_minimum_size = Vector2(64, 0)
+[node name="ButtonContents" type="VBoxContainer" parent="SideBar2/FishButtons/common" unique_id=875222661]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_top = 9.0
+offset_right = 64.0
+offset_bottom = 76.0
 
-[node name="TextureRect" type="TextureRect" parent="UI/SideBar2/FishButtons/common/ButtonContents" unique_id=749729058]
-custom_minimum_size = Vector2(0, 32)
+[node name="TextureRect" type="TextureRect" parent="SideBar2/FishButtons/common/ButtonContents" unique_id=1616410274]
+custom_minimum_size = Vector2(0, 24)
+custom_maximum_size = Vector2(-1, 24)
 layout_mode = 2
 texture = ExtResource("24_o5b3w")
 expand_mode = 3
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="UI/SideBar2/FishButtons/common/ButtonContents" unique_id=1408417054]
+[node name="Label" type="Label" parent="SideBar2/FishButtons/common/ButtonContents" unique_id=192572381]
 layout_mode = 2
+theme_override_font_sizes/font_size = 14
 text = "0
 "
 horizontal_alignment = 1
 
-[node name="uncommon" type="Button" parent="UI/SideBar2/FishButtons" unique_id=1179848772]
+[node name="uncommon" type="Button" parent="SideBar2/FishButtons" unique_id=371623735]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 toggle_mode = true
 
-[node name="ButtonContents" type="VBoxContainer" parent="UI/SideBar2/FishButtons/uncommon" unique_id=1789860478]
-custom_minimum_size = Vector2(64, 0)
+[node name="ButtonContents" type="VBoxContainer" parent="SideBar2/FishButtons/uncommon" unique_id=1794007865]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_top = 5.0
+offset_right = 64.0
+offset_bottom = 72.0
 
-[node name="TextureRect" type="TextureRect" parent="UI/SideBar2/FishButtons/uncommon/ButtonContents" unique_id=668788191]
-custom_minimum_size = Vector2(0, 32)
+[node name="TextureRect" type="TextureRect" parent="SideBar2/FishButtons/uncommon/ButtonContents" unique_id=1215686426]
+custom_minimum_size = Vector2(0, 24)
+custom_maximum_size = Vector2(-1, 24)
 layout_mode = 2
 texture = ExtResource("25_akuer")
 expand_mode = 3
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="UI/SideBar2/FishButtons/uncommon/ButtonContents" unique_id=1788607248]
+[node name="Label" type="Label" parent="SideBar2/FishButtons/uncommon/ButtonContents" unique_id=1934698737]
 layout_mode = 2
+theme_override_font_sizes/font_size = 14
 text = "0
 "
 horizontal_alignment = 1
 
-[node name="rare" type="Button" parent="UI/SideBar2/FishButtons" unique_id=1886771340]
+[node name="rare" type="Button" parent="SideBar2/FishButtons" unique_id=198786485]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 toggle_mode = true
 
-[node name="ButtonContents" type="VBoxContainer" parent="UI/SideBar2/FishButtons/rare" unique_id=2050673147]
-custom_minimum_size = Vector2(64, 0)
+[node name="ButtonContents" type="VBoxContainer" parent="SideBar2/FishButtons/rare" unique_id=1448835828]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_top = 5.0
+offset_right = 64.0
+offset_bottom = 72.0
 
-[node name="TextureRect" type="TextureRect" parent="UI/SideBar2/FishButtons/rare/ButtonContents" unique_id=1443632897]
-custom_minimum_size = Vector2(0, 32)
+[node name="TextureRect" type="TextureRect" parent="SideBar2/FishButtons/rare/ButtonContents" unique_id=945699394]
+custom_minimum_size = Vector2(0, 24)
+custom_maximum_size = Vector2(-1, 24)
 layout_mode = 2
 texture = ExtResource("26_gtuhl")
 expand_mode = 3
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="UI/SideBar2/FishButtons/rare/ButtonContents" unique_id=1464952566]
+[node name="Label" type="Label" parent="SideBar2/FishButtons/rare/ButtonContents" unique_id=1936378108]
 layout_mode = 2
+theme_override_font_sizes/font_size = 14
 text = "0
 "
 horizontal_alignment = 1
 
-[node name="epic" type="Button" parent="UI/SideBar2/FishButtons" unique_id=1003246108]
+[node name="epic" type="Button" parent="SideBar2/FishButtons" unique_id=1282475229]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 toggle_mode = true
 
-[node name="ButtonContents" type="VBoxContainer" parent="UI/SideBar2/FishButtons/epic" unique_id=1177940651]
-custom_minimum_size = Vector2(64, 0)
+[node name="ButtonContents" type="VBoxContainer" parent="SideBar2/FishButtons/epic" unique_id=113642439]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_top = 5.0
+offset_right = 64.0
+offset_bottom = 72.0
 
-[node name="TextureRect" type="TextureRect" parent="UI/SideBar2/FishButtons/epic/ButtonContents" unique_id=641131727]
-custom_minimum_size = Vector2(0, 32)
+[node name="TextureRect" type="TextureRect" parent="SideBar2/FishButtons/epic/ButtonContents" unique_id=503417504]
+custom_minimum_size = Vector2(0, 24)
+custom_maximum_size = Vector2(-1, 24)
 layout_mode = 2
 texture = ExtResource("27_t1olt")
 expand_mode = 3
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="UI/SideBar2/FishButtons/epic/ButtonContents" unique_id=1061273314]
+[node name="Label" type="Label" parent="SideBar2/FishButtons/epic/ButtonContents" unique_id=1033384018]
 layout_mode = 2
+theme_override_font_sizes/font_size = 14
 text = "0
 "
 horizontal_alignment = 1
 
-[node name="legendary" type="Button" parent="UI/SideBar2/FishButtons" unique_id=1342434161]
+[node name="legendary" type="Button" parent="SideBar2/FishButtons" unique_id=1306779931]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 toggle_mode = true
 
-[node name="ButtonContents" type="VBoxContainer" parent="UI/SideBar2/FishButtons/legendary" unique_id=1973570567]
-custom_minimum_size = Vector2(64, 0)
+[node name="ButtonContents" type="VBoxContainer" parent="SideBar2/FishButtons/legendary" unique_id=2043800089]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_top = 5.0
+offset_right = 64.0
+offset_bottom = 72.0
 
-[node name="TextureRect" type="TextureRect" parent="UI/SideBar2/FishButtons/legendary/ButtonContents" unique_id=631607053]
-custom_minimum_size = Vector2(0, 32)
+[node name="TextureRect" type="TextureRect" parent="SideBar2/FishButtons/legendary/ButtonContents" unique_id=463287522]
+custom_minimum_size = Vector2(0, 24)
+custom_maximum_size = Vector2(-1, 24)
 layout_mode = 2
 texture = ExtResource("28_fkbat")
 expand_mode = 3
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="UI/SideBar2/FishButtons/legendary/ButtonContents" unique_id=1704384534]
+[node name="Label" type="Label" parent="SideBar2/FishButtons/legendary/ButtonContents" unique_id=827412511]
 layout_mode = 2
+theme_override_font_sizes/font_size = 14
 text = "0
 "
 horizontal_alignment = 1

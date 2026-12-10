@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cy4myb65rp3ek"]
 
 [ext_resource type="PackedScene" uid="uid://h17rjoh23tc8" path="res://Scenes/night_map.tscn" id="1_1ehe0"]
-[ext_resource type="Theme" path="res://Art/wood_ui/wood_theme.tres" id="1_wood"]
+[ext_resource type="Theme" uid="uid://c0qo3xv6d38qo" path="res://Art/wood_ui/wood_theme.tres" id="1_wood"]
 [ext_resource type="Script" uid="uid://bqaua8ecgq7gw" path="res://Scripts/menu.gd" id="3_1ehe0"]
 [ext_resource type="Script" uid="uid://oai7k0w5oanp" path="res://Scripts/settings.gd" id="4_n45e2"]
 [ext_resource type="PackedScene" uid="uid://drooph4q0kxfw" path="res://Scenes/contents_controls.tscn" id="5_opfnp"]

@@ -94,6 +94,7 @@ func buildInventory(flag):
 			text.autowrap_mode = TextServer.AUTOWRAP_WORD
 			text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			text.add_theme_color_override("font_color", Color(Inventory.rarity_colours[k["rarity"]]))
+			text.add_theme_font_size_override("font_size",14)
 			
 			box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 			box.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -131,10 +132,13 @@ func buildInventory(flag):
 			amount.text = str(amounts[k])
 			text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			amount.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			text.add_theme_font_size_override("font_size",14)
+			amount.add_theme_font_size_override("font_size",14)
 			
 			box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 			box.alignment = BoxContainer.ALIGNMENT_CENTER
-
+			box.add_theme_constant_override("separation", 0)
+			
 			button.pressed.connect(func(): itemView.changeItem(text.text, image.texture, amount.text, Inventory.sell_values[k],-2,currentType))
 			
 			box.add_child(image)

@@ -43,6 +43,7 @@ func _on_start_pressed() -> void:
 
 func _on_credits_pressed() -> void:
 	credits.visible = not credits.visible
+	
 func toggleMenu():
 	visible = not visible
 	if visible:
@@ -54,6 +55,8 @@ func _on_quit_pressed() -> void:
 func _on_settings_pressed() -> void:
 	toggleMenu()
 	settings.toggleSettings()
+	if credits.visible:
+		credits.hide()
 
 func _on_difficulty_gui_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_left"):
