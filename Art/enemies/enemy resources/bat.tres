@@ -1,0 +1,26 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dn38ft3algavs"]
+
+[ext_resource type="Texture2D" uid="uid://cpq1admai6agb" path="res://Art/enemies/bat.png" id="1_71hhg"]
+[ext_resource type="Texture2D" uid="uid://dl7u34uy3kook" path="res://Art/enemies/bat_fly.png" id="2_fiwkc"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_71hhg")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_71hhg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_fiwkc")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]

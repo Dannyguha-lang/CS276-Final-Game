@@ -1,0 +1,14 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://ir1vjmo6gws4"]
+
+[ext_resource type="Texture2D" uid="uid://mot4yh2rkaoq" path="res://Art/enemies/fish.png" id="1_03wvv"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_03wvv")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]

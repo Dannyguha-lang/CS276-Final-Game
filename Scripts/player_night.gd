@@ -148,7 +148,10 @@ func _apply_ability_modifier(bullet: Node2D) -> void:
 
 func takeDamage(amount: float,element:String) -> void:
 	Player.takeDamage(amount)
-
+	
+	if element != "none" and status_effects:
+		status_effects.apply_effect(element)
+		
 	modulate = Color.RED
 	await get_tree().create_timer(0.15).timeout
 

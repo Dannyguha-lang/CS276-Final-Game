@@ -23,7 +23,7 @@ func apply_effect(element) -> void:
 			speed_mult = 0.5
 		"earth":
 			earth_time = 2.5
-			atk_speed_mult = 1.25
+			atk_speed_mult = 100000000
 		
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

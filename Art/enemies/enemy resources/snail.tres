@@ -1,0 +1,26 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bdxtlpgf184m1"]
+
+[ext_resource type="Texture2D" uid="uid://b6ajwj6mo2smr" path="res://Art/enemies/snail.png" id="1_pnclj"]
+[ext_resource type="Texture2D" uid="uid://dbsccojexsn6l" path="res://Art/enemies/snail_walk.png" id="2_he0w7"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_pnclj")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_pnclj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_he0w7")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]

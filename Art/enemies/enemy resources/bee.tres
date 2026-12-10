@@ -1,0 +1,26 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://fepmdwmlhxc0"]
+
+[ext_resource type="Texture2D" uid="uid://g43bvmqvdj1p" path="res://Art/enemies/bee.png" id="1_ts6uu"]
+[ext_resource type="Texture2D" uid="uid://dcbr3nh6usuk7" path="res://Art/enemies/bee_fly.png" id="2_n1xyc"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ts6uu")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ts6uu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_n1xyc")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]

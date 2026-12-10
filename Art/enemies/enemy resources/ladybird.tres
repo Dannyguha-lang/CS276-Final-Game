@@ -1,0 +1,26 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://b34k485ry27fj"]
+
+[ext_resource type="Texture2D" uid="uid://dc8v16ko7cqt4" path="res://Art/enemies/ladybird.png" id="1_lhb8d"]
+[ext_resource type="Texture2D" uid="uid://db01urimy8ber" path="res://Art/enemies/ladybird_walk.png" id="2_h50fr"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_lhb8d")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_lhb8d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_h50fr")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]

@@ -38,7 +38,9 @@ func _on_spawn_timer_timeout() -> void:
 	if enemy_type == "fish":
 		enemy.add_to_group("fish")
 		
-	enemy.get_child(0).texture = load("res://Art/enemies/" + enemy_type + ".png")
+	var sprite: AnimatedSprite2D = enemy.get_node("AnimatedSprite2D")
+	sprite.sprite_frames = load("res://Art/enemies/enemy resources/" + enemy_type + ".tres")
+	sprite.play("walk")
 	add_child(enemy)
 	enemy.global_position = randomEdge(enemy_type)
 

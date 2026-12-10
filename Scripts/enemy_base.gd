@@ -15,6 +15,7 @@ var health: float
 var target: Node2D
 var stun_time: float = 0.0
 
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var nav: NavigationAgent2D = $NavigationAgent2D
 @onready var attack_timer: Timer = $AttackTimer
 @onready var repath_timer: Timer = $RepathTimer
@@ -47,13 +48,14 @@ func _ready() -> void:
 	
 func setAttackTimer():
 	attack_timer.one_shot = true
-	attack_timer.wait_time = attack_cooldown * status_effects.atk_speed_mult
+	attack_timer.wait_time = attack_cooldown
 func attack():
 	if target and attack_timer.is_stopped():
 		if projectile_scene:
 			shoot()
 		else:
 			target.takeDamage(damage,element)
+		attack_timer.wait_time = attack_cooldown * status_effects.atk_speed_mult
 		attack_timer.start()
 		
 func shoot():
@@ -85,6 +87,7 @@ func _physics_process(delta: float) -> void:
 			return
 			
 	behave()
+	update_animation()
 	
 func move_toward_target() -> void:
 	if repath_timer.is_stopped():
@@ -110,6 +113,8 @@ func behave() -> void:
 		
 func takeDamage(amount: float, attack_element := "none") -> void:
 	health -= amount * Elements.attackMultiplier(attack_element, element) 
+	if attack_element != "none" and status_effects:
+		status_effects.apply_effect(attack_element)
 	if health <= 0.0:
 		die()
 	modulate = Color.RED
@@ -130,12 +135,6 @@ func apply_stun(duration: float) -> void:
 	stun_time = duration
 	velocity = Vector2.ZERO
 	modulate = Color.YELLOW
-	await get_tree().create_timer(0.15).timeout
-
-	if not is_inside_tree():
-		return
-
-	modulate = Color.WHITE
 	
 func die() -> void:
 	died.emit(self)
@@ -153,8 +152,23 @@ func addDifficulty(d,s,h):
 func choose_target() -> void:
 	if Difficulty.attack_plots and projectile_scene == null:
 		var pool = get_tree().get_nodes_in_group("farm_plots")
-		if not pool.is_empty() and randf() <= 0.3:
+		if not pool.is_empty() and randf() <= 0.4:
 			target = pool.pick_random()
 			return
 		
 	target = get_tree().get_first_node_in_group("player")
+	
+func update_animation():
+	if not is_instance_valid(sprite) or sprite.sprite_frames == null:
+		return
+	
+	if velocity.length() > 1.0:
+		if sprite.animation != "walk" and sprite.sprite_frames.has_animation("walk"):
+			sprite.play("walk")
+		if velocity.x != 0:
+			sprite.flip_h = velocity.x > 0
+	else:
+		if sprite.animation != "default" and sprite.sprite_frames.has_animation("default"):
+			sprite.play("default")
+			
+		
