@@ -20,12 +20,18 @@ var fire_cooldown: float = 0.0
 var heal_cooldown: float = 0.0
 var heal_rate = 2.0
 
+var status_effects: StatusEffects
+
 func _ready() -> void:
+	status_effects = StatusEffects.new()
+	add_child(status_effects)
+	
 	add_to_group("player")
 	if Player.has_saved_position:
 		global_position = Player.saved_position
 		
 		SPEED = Player.battle_stats["Speed"]
+		
 
 func _physics_process(delta: float) -> void:
 	# Godot's arrow-key input actions.
@@ -44,7 +50,7 @@ func _physics_process(delta: float) -> void:
 	if wasd != Vector2.ZERO:
 		direction = wasd.normalized()
 
-	velocity = direction * SPEED
+	velocity = direction * SPEED * status_effects.speed_mult
 	move_and_slide()
 	global_position = global_position.clamp(MIN_POS, MAX_POS)
 	
@@ -70,7 +76,7 @@ func shoot() -> void:
 			
 	var gun = Player.getWeapon()
 	fire_rate = gun["fire rate"]
-	fire_cooldown = fire_rate
+	fire_cooldown = fire_rate * status_effects.atk_speed_mult
 	for i in range(gun["multishot"]):
 		var bullet = bullet_scene.instantiate()
 		_apply_ability_modifier(bullet)

@@ -20,8 +20,14 @@ var stun_time: float = 0.0
 @onready var repath_timer: Timer = $RepathTimer
 
 var nav_ready := false
+
+var status_effects: StatusEffects
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	status_effects = StatusEffects.new()
+	add_child(status_effects)
+	
 	addDifficulty(true,true,true)
 	health = max_health * Difficulty.mob_health_multiplier
 	add_to_group("enemies")
@@ -38,9 +44,10 @@ func _ready() -> void:
 	
 	
 	nav_ready = true
+	
 func setAttackTimer():
 	attack_timer.one_shot = true
-	attack_timer.wait_time = attack_cooldown
+	attack_timer.wait_time = attack_cooldown * status_effects.atk_speed_mult
 func attack():
 	if target and attack_timer.is_stopped():
 		if projectile_scene:
@@ -89,7 +96,7 @@ func move_toward_target() -> void:
 		return
  
 	var next_pos := nav.get_next_path_position()
-	velocity = global_position.direction_to(next_pos) * speed
+	velocity = global_position.direction_to(next_pos) * speed * status_effects.speed_mult
 	move_and_slide()
 
 func behave() -> void:
