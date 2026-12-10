@@ -9,9 +9,11 @@ func chooseAmmo(type):
 	print(type)
 	if type == Inventory.selected_ammo:
 		Inventory.selected_ammo = "None"
+		AudioManager.play_sfx("res://Audio/SFX/UI/button_click.wav", -18.0)
 		ExpandCollapse()
 	elif type in Inventory.ammo and Inventory.ammo[type] > 0:
 		Inventory.selected_ammo = type
+		AudioManager.play_sfx("res://Audio/SFX/UI/button_click.wav", -18.0)
 		ExpandCollapse()
 	
 func ExpandCollapse():

@@ -10,7 +10,6 @@ var is_destroyed: bool = false
 
 # Signals sent to DayController.
 signal harvested(crop_type: String, bonus: int)
-signal weed_cleared
 
 # Root folder of all crop images.
 const CROP_ROOT = "res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16"
@@ -40,7 +39,6 @@ var crop_type: String = ""
 var growth_time: float = 0.0
 var growth_multiplier: float = 1.0
 var is_grown: bool = false
-var has_weed: bool = false
 var highlighted: bool = false
 var harvest_bonus: int = 0
 var current_stage: int = -1
@@ -83,16 +81,23 @@ func _load_crop_textures() -> void:
 func _process(delta: float) -> void:
 	if crop_type.is_empty() or is_grown:
 		return
+
 	growth_time += delta * growth_multiplier
 	var progress = clampf(growth_time / maxf(grow_seconds, 0.1), 0.0, 1.0)
 	var stage_index = mini(int(progress * 5.0), 4)
+
 	if stage_index != current_stage:
 		current_stage = stage_index
 		_show_crop_stage(stage_index)
+
 	if growth_time >= maxf(grow_seconds, 0.1):
 		is_grown = true
 		current_stage = 4
 		_show_crop_stage(4)
+
+		if Inventory.time == "day":
+			AudioManager.play_sfx("res://Audio/SFX/Farming/crop_ready.wav", -22.0)
+
 	queue_redraw()
 
 # Display a particular growth stage.
@@ -109,7 +114,7 @@ func _show_crop_stage(stage_index: int) -> void:
 
 # Check whether this plot can be planted.
 func can_plant() -> bool:
-	return not is_destroyed and crop_type.is_empty() and not has_weed
+	return not is_destroyed and crop_type.is_empty()
 
 # Plant a new crop.
 func plant(seed_name: String, perfect: bool = false) -> bool:
@@ -130,12 +135,6 @@ func plant(seed_name: String, perfect: bool = false) -> bool:
 
 # Interact with this plot.
 func interact() -> String:
-	# Remove weeds first.
-	if has_weed:
-		has_weed = false
-		weed_cleared.emit()
-		queue_redraw()
-		return "Weeds cleared!"
 	# Check whether the plot is empty.
 	if crop_type.is_empty():
 		return "Empty soil."
@@ -160,14 +159,6 @@ func clear_crop() -> void:
 	crop_sprite.texture = null
 	queue_redraw()
 
-# Create weeds on an empty plot.
-func spawn_weed() -> bool:
-	if not can_plant():
-		return false
-	has_weed = true
-	queue_redraw()
-	return true
-
 # Highlight the selected plot.
 func set_highlighted(value: bool) -> void:
 	if highlighted == value:
@@ -183,7 +174,6 @@ func get_save_data() -> Dictionary:
 		"crop_type": crop_type,
 		"growth_time": growth_time,
 		"is_grown": is_grown,
-		"has_weed": has_weed,
 		"growth_multiplier": growth_multiplier,
 		"harvest_bonus": harvest_bonus
 	}
@@ -204,7 +194,6 @@ func load_save_data(data: Dictionary) -> void:
 	crop_type = str(data.get("crop_type", ""))
 	growth_time = float(data.get("growth_time", 0.0))
 	is_grown = bool(data.get("is_grown", false))
-	has_weed = bool(data.get("has_weed", false))
 	growth_multiplier = float(data.get("growth_multiplier", 1.0))
 	harvest_bonus = int(data.get("harvest_bonus", 0))
 	if not crop_type.is_empty():
@@ -223,16 +212,12 @@ func load_save_data(data: Dictionary) -> void:
 		current_stage = -1
 	queue_redraw()
 
-# Draw the selection outline, weeds and growth bar.
+# Draw the selection outline, and growth bar.
 func _draw() -> void:
 	if is_destroyed:
 		return
 	if highlighted:
 		draw_rect(Rect2(-34, -34, 68, 68), Color("#f2df93"), false, 3.0)
-	if has_weed:
-		for x in [-16, 0, 16]:
-			draw_line(Vector2(x, 20), Vector2(x - 5, 2), Color("#376b48"), 2.0)
-			draw_line(Vector2(x, 16), Vector2(x + 5, 5), Color("#77ae55"), 2.0)
 	if not crop_type.is_empty() and not is_grown:
 		var progress = clampf(growth_time / maxf(grow_seconds, 0.1), 0.0, 1.0)
 		draw_rect(Rect2(-22, 27, 44, 5), Color("#49372c"))

@@ -18,6 +18,7 @@ const DIFFICULTIES := ["Easy", "Normal", "Hard", "Hardcore"]
 var difficulty_index := 0
 
 func _ready() -> void:
+	AudioManager.play_music("res://Audio/BGM/menu.mp3")
 	start.pressed.connect(_on_start_pressed)
 	quit.pressed.connect(_on_quit_pressed)
 	select_difficulty.pressed.connect(changeDifficulty.bind(1))
@@ -36,12 +37,16 @@ func _input(event: InputEvent) -> void:
 		toggleMenu()
 
 func _on_start_pressed() -> void:
+	AudioManager.play_sfx("res://Audio/SFX/UI/button_click.wav", -15.0)
+
 	FarmingState.reset()
 	Inventory.resetInventory()
 	Player.resetPlayer()
 	get_tree().change_scene_to_packed(day)
 
 func _on_credits_pressed() -> void:
+	AudioManager.play_sfx("res://Audio/SFX/UI/button_click.wav", -15.0)
+
 	credits.visible = not credits.visible
 	
 func toggleMenu():
@@ -70,6 +75,8 @@ func changeDifficulty(step: int) -> void:
 	setDifficulty(wrapi(difficulty_index + step, 0, DIFFICULTIES.size()))
 
 func setDifficulty(i):
+	AudioManager.play_sfx("res://Audio/SFX/UI/button_click.wav", -15.0)
+
 	difficulty_index = i
 	difficulty_value.text = DIFFICULTIES[i]
 	Difficulty.setDifficulty(DIFFICULTIES[i])

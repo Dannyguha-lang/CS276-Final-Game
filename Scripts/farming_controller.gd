@@ -104,7 +104,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
-
 func try_plant() -> void:
 	if planting_minigame.minigame_active:
 		return
@@ -153,8 +152,10 @@ func _on_planting_finished(perfect: bool) -> void:
 	if Inventory.useSeeds(planting_seed, 1):
 		if planting_plot.plant(planting_seed, perfect):
 			if perfect:
+				AudioManager.play_sfx("res://Audio/SFX/Farming/plant_perfect.wav", -12.0)
 				show_status("Perfect Plant! " + planting_seed.capitalize())
 			else:
+				AudioManager.play_sfx("res://Audio/SFX/Farming/plant_seed.wav", -15.0, randf_range(0.95, 1.05))
 				show_status("Good Plant! " + planting_seed.capitalize())
 		else:
 			Inventory.addSeeds(planting_seed, 1)
@@ -181,16 +182,17 @@ func interact_with_plot() -> void:
 		show_status("Move closer to a farm plot")
 		return
 
-	if selected_plot.has_weed:
-		show_status(selected_plot.interact())
-	elif selected_plot.can_plant():
+	if selected_plot.can_plant():
 		try_plant()
 	else:
 		selected_plot.interact()
 
+
 func _on_harvested(crop_type: String, bonus: int) -> void:
 	var amount: int = int(HARVEST_AMMO.get(crop_type, 10)) + bonus
 	Inventory.addAmmo(crop_type, amount)
+
+	AudioManager.play_sfx("res://Audio/SFX/Farming/harvest.wav", -12.0, randf_range(0.95, 1.05))
 
 	show_status("Harvested %s! +%d Ammo" % [crop_type.capitalize(), amount])
 
@@ -213,10 +215,6 @@ func update_prompt() -> void:
 
 	if not is_instance_valid(selected_plot):
 		prompt_label.text = "Move closer to a farm plot"
-		return
-
-	if selected_plot.has_weed:
-		prompt_label.text = "Press %s to clear weeds" % [InputMap.action_get_events("farm_interact")[0].as_text_physical_keycode()]
 		return
 
 	if selected_plot.is_grown:

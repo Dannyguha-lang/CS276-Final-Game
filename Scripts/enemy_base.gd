@@ -102,16 +102,16 @@ func behave() -> void:
 		move_toward_target()
 		
 func takeDamage(amount: float, attack_element := "none") -> void:
-	health -= amount * Elements.attackMultiplier(attack_element, element) 
+	health -= amount * Elements.attackMultiplier(attack_element, element)
+
 	if health <= 0.0:
 		die()
-	modulate = Color.RED
-	await get_tree().create_timer(0.15).timeout
-
-	if not is_inside_tree():
-		return
-
-	modulate = Color.WHITE
+	else:
+		AudioManager.play_sfx(
+			"res://Audio/SFX/Combat/enemy_hit.ogg",
+			-20.0,
+			randf_range(0.9, 1.1)
+		)
 		
 func apply_knockback(force: Vector2) -> void:
 	print("knocked back", force)
@@ -131,6 +131,12 @@ func apply_stun(duration: float) -> void:
 	modulate = Color.WHITE
 	
 func die() -> void:
+	AudioManager.play_sfx(
+		"res://Audio/SFX/Combat/enemy_death.ogg",
+		-16.0,
+		randf_range(0.9, 1.1)
+	)
+
 	died.emit(self)
 	Inventory.spawnLoot()
 	queue_free()

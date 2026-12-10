@@ -3,6 +3,8 @@ extends CharacterBody2D
 @export var SPEED = 300.0
 const MIN_POS = Vector2(54, 95)
 const MAX_POS = Vector2(1460, 860)
+const FOOTSTEP_INTERVAL: float = 0.35
+var footstep_timer: float = 0.0
 
 func _ready() -> void:
 	add_to_group("player")
@@ -21,9 +23,24 @@ func _physics_process(delta: float) -> void:
 		wasd.y += 1
 
 	velocity = wasd.normalized() * SPEED if wasd != Vector2.ZERO else Vector2.ZERO
+
+	var previous_position := global_position
+
 	move_and_slide()
 	global_position = global_position.clamp(MIN_POS, MAX_POS)
+
+	update_footsteps(delta, previous_position)
 
 func _exit_tree() -> void:
 	Player.saved_position = global_position
 	Player.has_saved_position = true
+
+func update_footsteps(delta: float, previous_position: Vector2) -> void:
+	if global_position.distance_to(previous_position) > 0.1:
+		footstep_timer -= delta
+
+		if footstep_timer <= 0.0:
+			AudioManager.play_footstep()
+			footstep_timer = FOOTSTEP_INTERVAL
+	else:
+		footstep_timer = 0.0

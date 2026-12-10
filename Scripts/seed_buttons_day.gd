@@ -9,9 +9,11 @@ func updateType(type,num):
 func chooseSeed(type):
 	if type == Inventory.selected_seed:
 		Inventory.selected_seed = "None"
+		AudioManager.play_sfx("res://Audio/SFX/UI/button_click.wav", -18.0)
 		ExpandCollapse()
 	elif type in Inventory.seeds and Inventory.seeds[type] > 0:
 		Inventory.selected_seed = type
+		AudioManager.play_sfx("res://Audio/SFX/UI/button_click.wav", -18.0)
 		ExpandCollapse()
 	
 func ExpandCollapse():

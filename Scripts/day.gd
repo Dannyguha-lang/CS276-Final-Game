@@ -4,9 +4,10 @@ extends Node2D
 @onready var planting_minigame: PlantingMinigame = $"UI/Planting Minigame"
 
 func _ready() -> void:
+	AudioManager.play_music("res://Audio/BGM/day.ogg")
 	Inventory.time = "day"
 	timer.one_shot = true
-	timer.wait_time = 60
+	timer.wait_time = 10
 	timer.timeout.connect(turnNight)
 	timer.start()
 
