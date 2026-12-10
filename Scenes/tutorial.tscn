@@ -1,0 +1,991 @@
+[gd_scene format=3 uid="uid://dcm5lapmnrk34"]
+
+[ext_resource type="Script" uid="uid://dklaiyur67rqe" path="res://Scenes/tutorial.gd" id="1_73805"]
+[ext_resource type="PackedScene" uid="uid://comuv1wa5r6li" path="res://Scenes/day_map.tscn" id="1_ka2pi"]
+[ext_resource type="Theme" uid="uid://c0qo3xv6d38qo" path="res://Art/wood_ui/wood_theme.tres" id="2_omtrn"]
+[ext_resource type="Texture2D" uid="uid://y6g2la654x6r" path="res://Art/Enemy sprites/fishGreen_hit.png" id="3_i6t4g"]
+[ext_resource type="Texture2D" uid="uid://bhk7epcd4haaw" path="res://Tile Sets/global.png" id="4_p8jf4"]
+[ext_resource type="Texture2D" uid="uid://cm0lsa3ved38v" path="res://Art/wood_ui/textures/board_panel.png" id="5_70gml"]
+[ext_resource type="Texture2D" uid="uid://d23h68fu14opa" path="res://Art/farmer.png" id="6_8va2t"]
+[ext_resource type="Texture2D" uid="uid://d7majgmfi4sv" path="res://Art/Enemy sprites/slimeBlock_hit.png" id="7_8mnmb"]
+[ext_resource type="Texture2D" uid="uid://gflfcelfj2xu" path="res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/01_tomato/tomato_produce_normal.png" id="8_koko0"]
+[ext_resource type="Script" uid="uid://dxbm6qk22feaq" path="res://Scripts/inventory_item_view.gd" id="9_lsb8r"]
+[ext_resource type="PackedScene" uid="uid://h17rjoh23tc8" path="res://Scenes/night_map.tscn" id="10_ap3ea"]
+[ext_resource type="Texture2D" uid="uid://dmdvspiwqcm3g" path="res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/02_cucumber/cucumber_produce_normal.png" id="10_djl3p"]
+[ext_resource type="Texture2D" uid="uid://cqddga5cppvxi" path="res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/04_corn/corn_produce_normal.png" id="11_73805"]
+[ext_resource type="Texture2D" uid="uid://b88t0o03qoyt7" path="res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/05_pumpkin/pumpkin_produce_normal.png" id="12_lh8ri"]
+[ext_resource type="Texture2D" uid="uid://c4snqh5worwrd" path="res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/08_onion/onion_produce_normal.png" id="13_a2i7a"]
+[ext_resource type="Texture2D" uid="uid://b7loimo5grd7o" path="res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/10_red_chili/red_chili_produce_normal.png" id="14_0upaw"]
+[ext_resource type="Texture2D" uid="uid://c03adaljx38eu" path="res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/13_purple_radish/purple_radish_produce_normal.png" id="15_1l0bo"]
+[ext_resource type="Texture2D" uid="uid://wotedkwcnb1p" path="res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/14_potato/potato_produce_normal.png" id="16_q25lh"]
+[ext_resource type="Texture2D" uid="uid://wf10r5ln6qef" path="res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/17_carrot/carrot_produce_normal.png" id="17_nsxev"]
+[ext_resource type="Script" uid="uid://bkj8e1ep8f2h5" path="res://Scenes/fish_buttons.gd" id="18_dhbxl"]
+[ext_resource type="Texture2D" uid="uid://utxramogif8h" path="res://Art/Enemy sprites/fish_common.png" id="19_b5uxt"]
+[ext_resource type="Texture2D" uid="uid://bgrxv7u24ta5p" path="res://Art/Enemy sprites/fish_uncommon.png" id="20_mi3ry"]
+[ext_resource type="Texture2D" uid="uid://7jh012u3bnuo" path="res://Art/Enemy sprites/fish_rare.png" id="21_1yfkk"]
+[ext_resource type="Texture2D" uid="uid://c5fnj5oynfplo" path="res://Art/Enemy sprites/fish_epic.png" id="22_enkcc"]
+[ext_resource type="Texture2D" uid="uid://dfhuhnltp2nqx" path="res://Art/Enemy sprites/fish_legendary.png" id="23_cv7sw"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_p8jf4"]
+load_path = "res://.godot/imported/tileset.png-d8d0a97090e6d35817ee744c453cdafd.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p1f1o"]
+atlas = SubResource("CompressedTexture2D_p8jf4")
+region = Rect2(144, 16, 16, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t6ver"]
+content_margin_left = 28.0
+content_margin_right = 28.0
+content_margin_bottom = 40.0
+texture = ExtResource("5_70gml")
+texture_margin_left = 6.0
+texture_margin_top = 12.0
+texture_margin_right = 6.0
+texture_margin_bottom = 26.0
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gyc06"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0uns8"]
+
+[node name="Tutorial" type="Node2D" unique_id=1596274484]
+script = ExtResource("1_73805")
+
+[node name="DayMap" parent="." unique_id=2027626945 instance=ExtResource("1_ka2pi")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1385937751]
+
+[node name="MainMenu" type="Button" parent="CanvasLayer" unique_id=1502149361]
+offset_left = 55.0
+offset_top = 66.0
+offset_right = 311.0
+offset_bottom = 162.0
+theme = ExtResource("2_omtrn")
+theme_override_font_sizes/font_size = 40
+text = "Main Menu"
+
+[node name="Fishing" type="Node2D" parent="CanvasLayer" unique_id=142439743]
+visible = false
+
+[node name="FishingIntro" type="PanelContainer" parent="CanvasLayer/Fishing" unique_id=1232273058]
+offset_left = 45.0
+offset_top = 216.0
+offset_right = 501.0
+offset_bottom = 562.0
+theme = ExtResource("2_omtrn")
+
+[node name="Label" type="Label" parent="CanvasLayer/Fishing/FishingIntro" unique_id=1488635204]
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 2
+text = "This is the dock. Here, the player can fish for healing fish and new weapons of varying rarities. You must follow the pattern of the fish shadow and it will disappear for some time. Afterwards, you must guess where the fish currently is. The closer to the fish, the higher your chances of fishing up a higher rarity item"
+autowrap_mode = 2
+
+[node name="FishingMinigame" type="PanelContainer" parent="CanvasLayer/Fishing" unique_id=80721431]
+offset_left = 514.0
+offset_top = 210.0
+offset_right = 1154.0
+offset_bottom = 722.0
+theme = ExtResource("2_omtrn")
+
+[node name="Title" type="Label" parent="CanvasLayer/Fishing/FishingMinigame" unique_id=1566586686]
+layout_mode = 2
+
+[node name="Background" type="TextureRect" parent="CanvasLayer/Fishing/FishingMinigame" unique_id=1339454507]
+layout_mode = 2
+texture = SubResource("AtlasTexture_p1f1o")
+
+[node name="Shadow" type="Sprite2D" parent="CanvasLayer/Fishing/FishingMinigame/Background" unique_id=1669201153]
+position = Vector2(408, 155)
+texture = ExtResource("3_i6t4g")
+region_rect = Rect2(48, 48, 16, 16)
+
+[node name="Bobber" type="Sprite2D" parent="CanvasLayer/Fishing/FishingMinigame/Background" unique_id=1123760882]
+position = Vector2(371, 185)
+scale = Vector2(4, 4)
+texture = ExtResource("4_p8jf4")
+region_enabled = true
+region_rect = Rect2(48, 48, 16, 16)
+
+[node name="Farming" type="Node2D" parent="CanvasLayer" unique_id=2097934708]
+visible = false
+
+[node name="FarmingIntro" type="PanelContainer" parent="CanvasLayer/Farming" unique_id=919434056]
+offset_left = 446.0
+offset_top = 105.0
+offset_right = 902.0
+offset_bottom = 358.0
+theme = ExtResource("2_omtrn")
+
+[node name="Label" type="Label" parent="CanvasLayer/Farming/FarmingIntro" unique_id=2035924047]
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 2
+text = "These are the farming plots, they can be used to grow various types of crops into special ammo that can be used in the night. The planting process involves a timing minigame and doing well in this increase your crop yield"
+autowrap_mode = 2
+
+[node name="FarmingMinigame" type="PanelContainer" parent="CanvasLayer/Farming" unique_id=1041284322]
+custom_minimum_size = Vector2(364, 115)
+offset_left = 586.0
+offset_top = 650.0
+offset_right = 986.0
+offset_bottom = 800.0
+theme = ExtResource("2_omtrn")
+theme_override_styles/panel = SubResource("StyleBoxTexture_t6ver")
+
+[node name="Contents" type="Control" parent="CanvasLayer/Farming/FarmingMinigame" unique_id=145932059]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CanvasLayer/Farming/FarmingMinigame/Contents" unique_id=45345608]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 12.0
+offset_right = 350.0
+offset_bottom = 42.0
+theme_override_colors/font_color = Color(1, 0.94509804, 0.8, 1)
+theme_override_font_sizes/font_size = 14
+text = "PLANTING CORN"
+horizontal_alignment = 1
+
+[node name="Bar" type="ColorRect" parent="CanvasLayer/Farming/FarmingMinigame/Contents" unique_id=1776630527]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 53.0
+offset_right = 314.0
+offset_bottom = 71.0
+color = Color(0.45882353, 0.34901962, 0.2901961, 1)
+
+[node name="Target" type="ColorRect" parent="CanvasLayer/Farming/FarmingMinigame/Contents/Bar" unique_id=1672006410]
+layout_mode = 0
+offset_left = 107.0
+offset_right = 163.0
+offset_bottom = 18.0
+color = Color(0.9137255, 0.827451, 0.50980395, 1)
+
+[node name="Cursor" type="ColorRect" parent="CanvasLayer/Farming/FarmingMinigame/Contents/Bar" unique_id=1897987301]
+layout_mode = 0
+offset_left = 51.0
+offset_top = -4.0
+offset_right = 56.0
+offset_bottom = 22.0
+color = Color(0.99607843, 0.9764706, 0.8980392, 1)
+
+[node name="Hint" type="Label" parent="CanvasLayer/Farming/FarmingMinigame/Contents" unique_id=1858454046]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 80.0
+offset_right = 314.0
+offset_bottom = 105.0
+theme_override_colors/font_color = Color(0.8039216, 0.9019608, 0.7529412, 1)
+theme_override_font_sizes/font_size = 14
+text = "SPACE or F: stop     ESC: cancel"
+
+[node name="Status" type="Node2D" parent="CanvasLayer" unique_id=1798152283]
+visible = false
+
+[node name="StatusIntro" type="PanelContainer" parent="CanvasLayer/Status" unique_id=1392518598]
+offset_left = 215.0
+offset_top = 601.0
+offset_right = 272.0
+offset_bottom = 761.0
+theme = ExtResource("2_omtrn")
+
+[node name="Label" type="Label" parent="CanvasLayer/Status/StatusIntro" unique_id=1521778959]
+custom_minimum_size = Vector2(400, 0)
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 2
+text = "This is the Status Keeper. He will show you your current stats and equipped items.  "
+autowrap_mode = 2
+
+[node name="Status" type="PanelContainer" parent="CanvasLayer/Status" unique_id=913518792]
+offset_left = 492.0
+offset_top = 155.0
+offset_right = 1091.0
+offset_bottom = 544.0
+theme = ExtResource("2_omtrn")
+
+[node name="Status" type="VBoxContainer" parent="CanvasLayer/Status/Status" unique_id=1286317479]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CanvasLayer/Status/Status/Status" unique_id=2000725438]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "STATUS"
+horizontal_alignment = 1
+
+[node name="Status" type="HBoxContainer" parent="CanvasLayer/Status/Status/Status" unique_id=1067768422]
+layout_mode = 2
+theme_override_constants/separation = 64
+
+[node name="Player" type="VBoxContainer" parent="CanvasLayer/Status/Status/Status/Status" unique_id=475049798]
+layout_mode = 2
+
+[node name="Player" type="TextureRect" parent="CanvasLayer/Status/Status/Status/Status/Player" unique_id=438524070]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+texture = ExtResource("6_8va2t")
+
+[node name="Equipment" type="HBoxContainer" parent="CanvasLayer/Status/Status/Status/Status/Player" unique_id=1069165232]
+layout_mode = 2
+
+[node name="Weapon" type="VBoxContainer" parent="CanvasLayer/Status/Status/Status/Status/Player/Equipment" unique_id=1263855085]
+custom_maximum_size = Vector2(64, -1)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Status/Status/Status/Status/Player/Equipment/Weapon" unique_id=1321816504]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("7_8mnmb")
+
+[node name="Label" type="Label" parent="CanvasLayer/Status/Status/Status/Status/Player/Equipment/Weapon" unique_id=477862802]
+custom_minimum_size = Vector2(64, 0)
+custom_maximum_size = Vector2(64, -1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Machine Gun"
+horizontal_alignment = 1
+autowrap_mode = 1
+
+[node name="Hoe" type="VBoxContainer" parent="CanvasLayer/Status/Status/Status/Status/Player/Equipment" unique_id=444340585]
+custom_maximum_size = Vector2(64, -1)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Status/Status/Status/Status/Player/Equipment/Hoe" unique_id=1923471174]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("7_8mnmb")
+
+[node name="Label" type="Label" parent="CanvasLayer/Status/Status/Status/Status/Player/Equipment/Hoe" unique_id=1074259117]
+custom_minimum_size = Vector2(64, 0)
+custom_maximum_size = Vector2(64, -1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Hoe"
+horizontal_alignment = 1
+autowrap_mode = 1
+
+[node name="Rod" type="VBoxContainer" parent="CanvasLayer/Status/Status/Status/Status/Player/Equipment" unique_id=1332230582]
+custom_maximum_size = Vector2(64, -1)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Status/Status/Status/Status/Player/Equipment/Rod" unique_id=1934283249]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("7_8mnmb")
+
+[node name="Label" type="Label" parent="CanvasLayer/Status/Status/Status/Status/Player/Equipment/Rod" unique_id=343687078]
+custom_minimum_size = Vector2(64, 0)
+custom_maximum_size = Vector2(64, -1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Rod"
+horizontal_alignment = 1
+autowrap_mode = 1
+
+[node name="BattleStats" type="VBoxContainer" parent="CanvasLayer/Status/Status/Status/Status" unique_id=1647904437]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CanvasLayer/Status/Status/Status/Status/BattleStats" unique_id=2038814948]
+layout_mode = 2
+text = "Battle Stats"
+horizontal_alignment = 1
+
+[node name="Health" type="Label" parent="CanvasLayer/Status/Status/Status/Status/BattleStats" unique_id=485994734]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Health: 100/100"
+horizontal_alignment = 1
+
+[node name="Damage" type="Label" parent="CanvasLayer/Status/Status/Status/Status/BattleStats" unique_id=515610440]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Damage: 10 + 20"
+horizontal_alignment = 1
+
+[node name="FireRate" type="Label" parent="CanvasLayer/Status/Status/Status/Status/BattleStats" unique_id=998319815]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Fire Rate : 0.2s"
+horizontal_alignment = 1
+
+[node name="Speed" type="Label" parent="CanvasLayer/Status/Status/Status/Status/BattleStats" unique_id=1082233169]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Speed: 100"
+horizontal_alignment = 1
+
+[node name="Luck" type="Label" parent="CanvasLayer/Status/Status/Status/Status/BattleStats" unique_id=1607410546]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Luck: 1.00"
+horizontal_alignment = 1
+
+[node name="SkillStats" type="VBoxContainer" parent="CanvasLayer/Status/Status/Status/Status" unique_id=1961071303]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CanvasLayer/Status/Status/Status/Status/SkillStats" unique_id=1381845786]
+layout_mode = 2
+text = "Skill Stats"
+horizontal_alignment = 1
+
+[node name="HarvestSpeed" type="Label" parent="CanvasLayer/Status/Status/Status/Status/SkillStats" unique_id=383449209]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Harvest Speed: 10"
+horizontal_alignment = 1
+
+[node name="HarvestLuck" type="Label" parent="CanvasLayer/Status/Status/Status/Status/SkillStats" unique_id=1766412514]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Harvest Luck: 10"
+horizontal_alignment = 1
+
+[node name="FishingSpeed" type="Label" parent="CanvasLayer/Status/Status/Status/Status/SkillStats" unique_id=1847388583]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Fishing Speed: 10"
+horizontal_alignment = 1
+
+[node name="FishingLuck" type="Label" parent="CanvasLayer/Status/Status/Status/Status/SkillStats" unique_id=1456277892]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Fishing Luck: 10"
+horizontal_alignment = 1
+
+[node name="Shop" type="Node2D" parent="CanvasLayer" unique_id=500189571]
+visible = false
+
+[node name="ShopIntro" type="PanelContainer" parent="CanvasLayer/Shop" unique_id=2008248663]
+offset_left = 1112.0
+offset_top = 339.0
+offset_right = 1568.0
+offset_bottom = 499.0
+theme = ExtResource("2_omtrn")
+
+[node name="Label" type="Label" parent="CanvasLayer/Shop/ShopIntro" unique_id=2110035086]
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 2
+text = "This is the shop where you can buy upgrades for your character that will help during the night"
+autowrap_mode = 2
+
+[node name="Shop" type="PanelContainer" parent="CanvasLayer/Shop" unique_id=743619608]
+custom_minimum_size = Vector2(640, 512)
+offset_left = 301.0
+offset_top = 206.0
+offset_right = 941.0
+offset_bottom = 718.0
+theme = ExtResource("2_omtrn")
+
+[node name="ShopList" type="VBoxContainer" parent="CanvasLayer/Shop/Shop" unique_id=1974061760]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="CanvasLayer/Shop/Shop/ShopList" unique_id=1745347640]
+layout_mode = 2
+text = "Health Upgrade 1 / 5. Cost: £ 100"
+
+[node name="Inventory" type="Node2D" parent="CanvasLayer" unique_id=2107437789]
+visible = false
+
+[node name="InventoryIntro" type="PanelContainer" parent="CanvasLayer/Inventory" unique_id=1109793597]
+offset_left = 992.0
+offset_top = 51.0
+offset_right = 1448.0
+offset_bottom = 273.0
+theme = ExtResource("2_omtrn")
+
+[node name="Label" type="Label" parent="CanvasLayer/Inventory/InventoryIntro" unique_id=433503674]
+custom_minimum_size = Vector2(400, 0)
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 2
+text = "This is your inventory which you can access with E. Here you can view your seeds, ammo, fish and equippment as well as selling and equipping certain items"
+autowrap_mode = 2
+
+[node name="Inventory" type="PanelContainer" parent="CanvasLayer/Inventory" unique_id=266213860]
+offset_left = 382.0
+offset_top = 276.0
+offset_right = 1215.0
+offset_bottom = 658.0
+theme = ExtResource("2_omtrn")
+
+[node name="InventoryContainer" type="HBoxContainer" parent="CanvasLayer/Inventory/Inventory" unique_id=1453032831]
+layout_mode = 2
+
+[node name="MainInventory" type="VBoxContainer" parent="CanvasLayer/Inventory/Inventory/InventoryContainer" unique_id=2065273454]
+layout_mode = 2
+
+[node name="InventoryButtons" type="HBoxContainer" parent="CanvasLayer/Inventory/Inventory/InventoryContainer/MainInventory" unique_id=1646618259]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="CanvasLayer/Inventory/Inventory/InventoryContainer/MainInventory/InventoryButtons" unique_id=1435309544]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+text = "Seeds"
+
+[node name="Button2" type="Button" parent="CanvasLayer/Inventory/Inventory/InventoryContainer/MainInventory/InventoryButtons" unique_id=21700096]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+text = "Ammo"
+
+[node name="Button3" type="Button" parent="CanvasLayer/Inventory/Inventory/InventoryContainer/MainInventory/InventoryButtons" unique_id=1125168589]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+text = "Fish"
+
+[node name="Button4" type="Button" parent="CanvasLayer/Inventory/Inventory/InventoryContainer/MainInventory/InventoryButtons" unique_id=597524904]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+text = "Weapons"
+
+[node name="Button5" type="Button" parent="CanvasLayer/Inventory/Inventory/InventoryContainer/MainInventory/InventoryButtons" unique_id=2087456135]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+text = "Hoes"
+
+[node name="Button6" type="Button" parent="CanvasLayer/Inventory/Inventory/InventoryContainer/MainInventory/InventoryButtons" unique_id=108579079]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+text = "Rods"
+
+[node name="InventoryRows" type="VBoxContainer" parent="CanvasLayer/Inventory/Inventory/InventoryContainer/MainInventory" unique_id=243369990]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="CanvasLayer/Inventory/Inventory/InventoryContainer/MainInventory/InventoryRows" unique_id=343804328]
+custom_minimum_size = Vector2(96, 96)
+custom_maximum_size = Vector2(96, 96)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Inventory/Inventory/InventoryContainer/MainInventory/InventoryRows/Button" unique_id=1073534080]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Inventory/Inventory/InventoryContainer/MainInventory/InventoryRows/Button/VBoxContainer" unique_id=360979607]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("8_koko0")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/Inventory/Inventory/InventoryContainer/MainInventory/InventoryRows/Button/VBoxContainer" unique_id=67592387]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Tomato"
+
+[node name="Label2" type="Label" parent="CanvasLayer/Inventory/Inventory/InventoryContainer/MainInventory/InventoryRows/Button/VBoxContainer" unique_id=1738421772]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "20"
+horizontal_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/Inventory/Inventory/InventoryContainer" unique_id=1787921839]
+layout_mode = 2
+script = ExtResource("9_lsb8r")
+
+[node name="InventoryItemView" type="VBoxContainer" parent="CanvasLayer/Inventory/Inventory/InventoryContainer/CenterContainer" unique_id=172669727]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="ItemImage" type="TextureRect" parent="CanvasLayer/Inventory/Inventory/InventoryContainer/CenterContainer/InventoryItemView" unique_id=959488509]
+custom_minimum_size = Vector2(96, 96)
+custom_maximum_size = Vector2(96, 96)
+layout_mode = 2
+texture = ExtResource("8_koko0")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="ItemName" type="Label" parent="CanvasLayer/Inventory/Inventory/InventoryContainer/CenterContainer/InventoryItemView" unique_id=145601616]
+layout_mode = 2
+text = "Name: Tomato"
+horizontal_alignment = 1
+
+[node name="ItemAmount" type="Label" parent="CanvasLayer/Inventory/Inventory/InventoryContainer/CenterContainer/InventoryItemView" unique_id=1883344758]
+layout_mode = 2
+text = "Amount: 20"
+horizontal_alignment = 1
+
+[node name="ItemValue" type="Label" parent="CanvasLayer/Inventory/Inventory/InventoryContainer/CenterContainer/InventoryItemView" unique_id=1266967311]
+layout_mode = 2
+text = "Value: 1"
+horizontal_alignment = 1
+
+[node name="ItemDamage" type="Label" parent="CanvasLayer/Inventory/Inventory/InventoryContainer/CenterContainer/InventoryItemView" unique_id=2120049708]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="ItemFire" type="Label" parent="CanvasLayer/Inventory/Inventory/InventoryContainer/CenterContainer/InventoryItemView" unique_id=1998139657]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="SellItem" type="Button" parent="CanvasLayer/Inventory/Inventory/InventoryContainer/CenterContainer/InventoryItemView" unique_id=118125543]
+layout_mode = 2
+text = "Sell"
+
+[node name="Equip" type="Button" parent="CanvasLayer/Inventory/Inventory/InventoryContainer/CenterContainer/InventoryItemView" unique_id=1717639157]
+visible = false
+layout_mode = 2
+text = "Equip"
+
+[node name="Ammo" type="Node2D" parent="CanvasLayer" unique_id=2093280807]
+visible = false
+
+[node name="AmmoIntro" type="PanelContainer" parent="CanvasLayer/Ammo" unique_id=1182911554]
+offset_left = 785.0
+offset_top = 325.0
+offset_right = 1241.0
+offset_bottom = 547.0
+theme = ExtResource("2_omtrn")
+
+[node name="Label" type="Label" parent="CanvasLayer/Ammo/AmmoIntro" unique_id=1932222352]
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 2
+text = "During the night, you can select the ammo you harvested during the day using the 1-9 keys or the buttons on the sidebar and use it to add special effects to your gun such as AOE, pierce or elemental effects"
+autowrap_mode = 2
+
+[node name="SideBar" type="PanelContainer" parent="CanvasLayer/Ammo" unique_id=173534311]
+custom_minimum_size = Vector2(88, 600)
+custom_maximum_size = Vector2(88, -1)
+offset_left = 1400.0
+offset_top = 100.0
+offset_right = 1488.0
+offset_bottom = 819.0
+theme = ExtResource("2_omtrn")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_gyc06")
+
+[node name="SeedButtons" type="VBoxContainer" parent="CanvasLayer/Ammo/SideBar" unique_id=588498341]
+custom_minimum_size = Vector2(64, 0)
+custom_maximum_size = Vector2(64, -1)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="CanvasLayer/Ammo/SideBar/SeedButtons" unique_id=270729016]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/Ammo/SideBar/SeedButtons/VBox" unique_id=70680583]
+custom_maximum_size = Vector2(-1, 32)
+layout_mode = 2
+text = "Seeds
+
+"
+horizontal_alignment = 1
+
+[node name="ExpandCollapse" type="Button" parent="CanvasLayer/Ammo/SideBar/SeedButtons/VBox" unique_id=870523567]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "↑"
+
+[node name="tomato" type="Button" parent="CanvasLayer/Ammo/SideBar/SeedButtons" unique_id=982214688]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+toggle_mode = true
+
+[node name="ButtonContents" type="VBoxContainer" parent="CanvasLayer/Ammo/SideBar/SeedButtons/tomato" unique_id=2116151453]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 6.0
+offset_right = 63.0
+offset_bottom = 73.0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Ammo/SideBar/SeedButtons/tomato/ButtonContents" unique_id=344558916]
+custom_minimum_size = Vector2(0, 24)
+custom_maximum_size = Vector2(-1, 24)
+layout_mode = 2
+texture = ExtResource("8_koko0")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/Ammo/SideBar/SeedButtons/tomato/ButtonContents" unique_id=262161508]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "0
+"
+horizontal_alignment = 1
+
+[node name="cucumber" type="Button" parent="CanvasLayer/Ammo/SideBar/SeedButtons" unique_id=242115190]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+toggle_mode = true
+
+[node name="ButtonContents" type="VBoxContainer" parent="CanvasLayer/Ammo/SideBar/SeedButtons/cucumber" unique_id=1817638083]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 64.0
+offset_bottom = 72.0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Ammo/SideBar/SeedButtons/cucumber/ButtonContents" unique_id=1977735681]
+custom_minimum_size = Vector2(0, 24)
+custom_maximum_size = Vector2(-1, 24)
+layout_mode = 2
+texture = ExtResource("10_djl3p")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/Ammo/SideBar/SeedButtons/cucumber/ButtonContents" unique_id=367055564]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "0
+"
+horizontal_alignment = 1
+
+[node name="corn" type="Button" parent="CanvasLayer/Ammo/SideBar/SeedButtons" unique_id=1026043187]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+toggle_mode = true
+
+[node name="ButtonContents" type="VBoxContainer" parent="CanvasLayer/Ammo/SideBar/SeedButtons/corn" unique_id=1950651338]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 64.0
+offset_bottom = 72.0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Ammo/SideBar/SeedButtons/corn/ButtonContents" unique_id=423908234]
+custom_minimum_size = Vector2(0, 24)
+custom_maximum_size = Vector2(-1, 24)
+layout_mode = 2
+texture = ExtResource("11_73805")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/Ammo/SideBar/SeedButtons/corn/ButtonContents" unique_id=2016887677]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "0
+"
+horizontal_alignment = 1
+
+[node name="pumpkin" type="Button" parent="CanvasLayer/Ammo/SideBar/SeedButtons" unique_id=124825882]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+toggle_mode = true
+
+[node name="ButtonContents" type="VBoxContainer" parent="CanvasLayer/Ammo/SideBar/SeedButtons/pumpkin" unique_id=1431337212]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 64.0
+offset_bottom = 72.0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Ammo/SideBar/SeedButtons/pumpkin/ButtonContents" unique_id=1894298689]
+custom_minimum_size = Vector2(0, 24)
+custom_maximum_size = Vector2(-1, 24)
+layout_mode = 2
+texture = ExtResource("12_lh8ri")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/Ammo/SideBar/SeedButtons/pumpkin/ButtonContents" unique_id=577829778]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "0
+"
+horizontal_alignment = 1
+
+[node name="onion" type="Button" parent="CanvasLayer/Ammo/SideBar/SeedButtons" unique_id=1045809514]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+toggle_mode = true
+
+[node name="ButtonContents" type="VBoxContainer" parent="CanvasLayer/Ammo/SideBar/SeedButtons/onion" unique_id=106161593]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 64.0
+offset_bottom = 72.0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Ammo/SideBar/SeedButtons/onion/ButtonContents" unique_id=1161299956]
+custom_minimum_size = Vector2(0, 24)
+custom_maximum_size = Vector2(-1, 24)
+layout_mode = 2
+texture = ExtResource("13_a2i7a")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/Ammo/SideBar/SeedButtons/onion/ButtonContents" unique_id=1685286721]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "0
+"
+horizontal_alignment = 1
+
+[node name="chilli" type="Button" parent="CanvasLayer/Ammo/SideBar/SeedButtons" unique_id=1995850164]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+toggle_mode = true
+
+[node name="ButtonContents" type="VBoxContainer" parent="CanvasLayer/Ammo/SideBar/SeedButtons/chilli" unique_id=1937943372]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 64.0
+offset_bottom = 72.0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Ammo/SideBar/SeedButtons/chilli/ButtonContents" unique_id=720445455]
+custom_minimum_size = Vector2(0, 24)
+custom_maximum_size = Vector2(-1, 24)
+layout_mode = 2
+texture = ExtResource("14_0upaw")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/Ammo/SideBar/SeedButtons/chilli/ButtonContents" unique_id=729192362]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "0
+"
+horizontal_alignment = 1
+
+[node name="radish" type="Button" parent="CanvasLayer/Ammo/SideBar/SeedButtons" unique_id=147386496]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+toggle_mode = true
+
+[node name="ButtonContents" type="VBoxContainer" parent="CanvasLayer/Ammo/SideBar/SeedButtons/radish" unique_id=1618945479]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 64.0
+offset_bottom = 72.0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Ammo/SideBar/SeedButtons/radish/ButtonContents" unique_id=2129789809]
+custom_minimum_size = Vector2(0, 24)
+custom_maximum_size = Vector2(-1, 24)
+layout_mode = 2
+texture = ExtResource("15_1l0bo")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/Ammo/SideBar/SeedButtons/radish/ButtonContents" unique_id=2067818767]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "0
+"
+horizontal_alignment = 1
+
+[node name="potato" type="Button" parent="CanvasLayer/Ammo/SideBar/SeedButtons" unique_id=1821587604]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+toggle_mode = true
+
+[node name="ButtonContents" type="VBoxContainer" parent="CanvasLayer/Ammo/SideBar/SeedButtons/potato" unique_id=1189018952]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 64.0
+offset_bottom = 72.0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Ammo/SideBar/SeedButtons/potato/ButtonContents" unique_id=794674158]
+custom_minimum_size = Vector2(0, 24)
+custom_maximum_size = Vector2(-1, 24)
+layout_mode = 2
+texture = ExtResource("16_q25lh")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/Ammo/SideBar/SeedButtons/potato/ButtonContents" unique_id=1825061812]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "0
+"
+horizontal_alignment = 1
+
+[node name="carrot" type="Button" parent="CanvasLayer/Ammo/SideBar/SeedButtons" unique_id=624214259]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+toggle_mode = true
+
+[node name="ButtonContents" type="VBoxContainer" parent="CanvasLayer/Ammo/SideBar/SeedButtons/carrot" unique_id=1222721693]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 64.0
+offset_bottom = 80.0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Ammo/SideBar/SeedButtons/carrot/ButtonContents" unique_id=1388457066]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+texture = ExtResource("17_nsxev")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/Ammo/SideBar/SeedButtons/carrot/ButtonContents" unique_id=1627110712]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "0
+"
+horizontal_alignment = 1
+
+[node name="Fish" type="Node2D" parent="CanvasLayer" unique_id=429706449]
+visible = false
+
+[node name="FishIntro" type="PanelContainer" parent="CanvasLayer/Fish" unique_id=177903627]
+offset_left = 785.0
+offset_top = 325.0
+offset_right = 1241.0
+offset_bottom = 547.0
+theme = ExtResource("2_omtrn")
+
+[node name="Label" type="Label" parent="CanvasLayer/Fish/FishIntro" unique_id=1999521301]
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 2
+text = "During the night, you can select fish using the Y-O keys or the buttons on the sidebar. You can heal using H using either your selected fish or with no fish selected, it will heal you with your rarest fish that does not cause a health overflow. "
+autowrap_mode = 2
+
+[node name="SideBar2" type="PanelContainer" parent="CanvasLayer/Fish" unique_id=1067240628]
+custom_minimum_size = Vector2(88, 600)
+custom_maximum_size = Vector2(88, -1)
+offset_left = 1470.0
+offset_top = 100.0
+offset_right = 1558.0
+offset_bottom = 819.0
+theme = ExtResource("2_omtrn")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_0uns8")
+
+[node name="FishButtons" type="VBoxContainer" parent="CanvasLayer/Fish/SideBar2" unique_id=894288849]
+custom_minimum_size = Vector2(64, 0)
+custom_maximum_size = Vector2(64, -1)
+layout_mode = 2
+script = ExtResource("18_dhbxl")
+
+[node name="VBox" type="VBoxContainer" parent="CanvasLayer/Fish/SideBar2/FishButtons" unique_id=2031195578]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/Fish/SideBar2/FishButtons/VBox" unique_id=1731483747]
+custom_maximum_size = Vector2(-1, 32)
+layout_mode = 2
+text = "Fish
+
+"
+horizontal_alignment = 1
+
+[node name="ExpandCollapse" type="Button" parent="CanvasLayer/Fish/SideBar2/FishButtons/VBox" unique_id=378211372]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "↑"
+
+[node name="common" type="Button" parent="CanvasLayer/Fish/SideBar2/FishButtons" unique_id=2003366552]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+toggle_mode = true
+
+[node name="ButtonContents" type="VBoxContainer" parent="CanvasLayer/Fish/SideBar2/FishButtons/common" unique_id=1672112059]
+layout_mode = 0
+offset_top = 9.0
+offset_right = 64.0
+offset_bottom = 76.0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Fish/SideBar2/FishButtons/common/ButtonContents" unique_id=1207947559]
+custom_minimum_size = Vector2(0, 24)
+custom_maximum_size = Vector2(-1, 24)
+layout_mode = 2
+texture = ExtResource("19_b5uxt")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/Fish/SideBar2/FishButtons/common/ButtonContents" unique_id=1000358184]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "0
+"
+horizontal_alignment = 1
+
+[node name="uncommon" type="Button" parent="CanvasLayer/Fish/SideBar2/FishButtons" unique_id=1483842088]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+toggle_mode = true
+
+[node name="ButtonContents" type="VBoxContainer" parent="CanvasLayer/Fish/SideBar2/FishButtons/uncommon" unique_id=1768655081]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 64.0
+offset_bottom = 72.0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Fish/SideBar2/FishButtons/uncommon/ButtonContents" unique_id=1642572784]
+custom_minimum_size = Vector2(0, 24)
+custom_maximum_size = Vector2(-1, 24)
+layout_mode = 2
+texture = ExtResource("20_mi3ry")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/Fish/SideBar2/FishButtons/uncommon/ButtonContents" unique_id=633845239]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "0
+"
+horizontal_alignment = 1
+
+[node name="rare" type="Button" parent="CanvasLayer/Fish/SideBar2/FishButtons" unique_id=166747757]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+toggle_mode = true
+
+[node name="ButtonContents" type="VBoxContainer" parent="CanvasLayer/Fish/SideBar2/FishButtons/rare" unique_id=1640868482]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 64.0
+offset_bottom = 72.0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Fish/SideBar2/FishButtons/rare/ButtonContents" unique_id=1399040143]
+custom_minimum_size = Vector2(0, 24)
+custom_maximum_size = Vector2(-1, 24)
+layout_mode = 2
+texture = ExtResource("21_1yfkk")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/Fish/SideBar2/FishButtons/rare/ButtonContents" unique_id=1464054911]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "0
+"
+horizontal_alignment = 1
+
+[node name="epic" type="Button" parent="CanvasLayer/Fish/SideBar2/FishButtons" unique_id=269489681]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+toggle_mode = true
+
+[node name="ButtonContents" type="VBoxContainer" parent="CanvasLayer/Fish/SideBar2/FishButtons/epic" unique_id=1974298474]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 64.0
+offset_bottom = 72.0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Fish/SideBar2/FishButtons/epic/ButtonContents" unique_id=1212629216]
+custom_minimum_size = Vector2(0, 24)
+custom_maximum_size = Vector2(-1, 24)
+layout_mode = 2
+texture = ExtResource("22_enkcc")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/Fish/SideBar2/FishButtons/epic/ButtonContents" unique_id=814656714]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "0
+"
+horizontal_alignment = 1
+
+[node name="legendary" type="Button" parent="CanvasLayer/Fish/SideBar2/FishButtons" unique_id=317496664]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+toggle_mode = true
+
+[node name="ButtonContents" type="VBoxContainer" parent="CanvasLayer/Fish/SideBar2/FishButtons/legendary" unique_id=1527487350]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 64.0
+offset_bottom = 72.0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Fish/SideBar2/FishButtons/legendary/ButtonContents" unique_id=1952305684]
+custom_minimum_size = Vector2(0, 24)
+custom_maximum_size = Vector2(-1, 24)
+layout_mode = 2
+texture = ExtResource("23_cv7sw")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/Fish/SideBar2/FishButtons/legendary/ButtonContents" unique_id=102396728]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "0
+"
+horizontal_alignment = 1
+
+[node name="NightMap" parent="." unique_id=1018886322 instance=ExtResource("10_ap3ea")]
+visible = false

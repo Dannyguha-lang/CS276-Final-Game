@@ -23,13 +23,14 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
-func toggleStatus():
-	if visible:
-		hide()
-	else:
-		buildStatus()
-		show()
+
+func showStatus():
+	buildStatus()
+	show()
 	
+func hideStatus():
+	hide()
+		
 func buildStatus():
 	var gun = Player.getWeapon()
 	if gun:

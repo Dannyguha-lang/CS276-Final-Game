@@ -7,7 +7,7 @@ var ammo_images: Dictionary = {"tomato":"res://Art/cozy_harvest_crops_pack_v1.1/
 var base_damage = 20
 var base_range = 300
 var base_fire = 0.2
-var weapon_images:Dictionary = {"pistol":"res://Art/Weapons/Tiles/tile_0001.png","shotgun":"res://Art/Weapons/Tiles/tile_0007.png","sniper":"res://Art/Weapons/Tiles/tile_0003.png","automatic":"res://Art/Weapons/Tiles/tile_0005.png","machine gun":"res://Art/Weapons/Tiles/tile_0002.png","rod":"/Users/DannyG/cs-276-final-game/Art/Weapons/fishing_icons_32x32_8.png","hoe":"/Users/DannyG/cs-276-final-game/Art/Weapons/tile_0087.png"}
+var weapon_images:Dictionary = {"pistol":"res://Art/Weapons/Tiles/tile_0001.png","shotgun":"res://Art/Weapons/Tiles/tile_0007.png","sniper":"res://Art/Weapons/Tiles/tile_0003.png","automatic":"res://Art/Weapons/Tiles/tile_0005.png","machine gun":"res://Art/Weapons/Tiles/tile_0002.png","rod":"res://Art/Weapons/fishing_icons_32x32_8.png","hoe":"res://Art/Weapons/tile_0087.png"}
 var base_gun_stats:Dictionary = {"pistol":{"damage":base_damage,"fire rate":base_fire,"multishot":1,"range":base_range,"precision":1.0},"shotgun":{"damage":0.8 * base_damage,"fire rate":base_fire * 4,"multishot":5,"range":0.5 * base_range,"precision":0.5},"sniper":{"damage":2 * base_damage,"fire rate":base_fire * 2,"multishot":1,"range":2 * base_range,"precision":1.0},"automatic":{"damage":0.5 * base_damage,"fire rate":base_fire / 2,"multishot":1,"range":base_range,"precision":0.5},"machine gun":{"damage":0.2 * base_damage,"fire rate":base_fire / 5,"multishot":1,"range":base_range,"precision":0.2}}
 var sell_values: Dictionary = {"tomato":10,"cucumber":10,"corn":10,"pumpkin":10,"onion":10,"chilli":10,"radish":10,"potato":10,"carrot":10,"common":10,"uncommon":50,"rare":100,"epic":200,"legendary":500}
 var weapons:Dictionary = {-1:{"type": "pistol", "rarity": "common", "multishot": 1, "precision": 1.0, "range": 400, "damage": 20.0, "fire rate": 0.2 }}
@@ -33,7 +33,7 @@ var base_hoe = {"Harvest Speed":0.25,"Harvest Luck":0.25}
 
 func resetInventory():
 	seeds = {"tomato":10,"cucumber":10,"corn":10,"pumpkin":10,"onion":10,"chilli":10,"radish":10,"potato":10,"carrot":10}
-	ammo = {"tomato":10000,"cucumber":0,"corn":100000,"pumpkin":100000,"onion":10000,"chilli":0,"radish":0,"potato":0,"carrot":0}
+	ammo = {"tomato":10000,"cucumber":10000,"corn":100000,"pumpkin":100000,"onion":10000,"chilli":100000,"radish":100000,"potato":100000,"carrot":1000000}
 	weapons = {-1:{"type": "pistol", "rarity": "common", "multishot": 1, "precision": 1.0, "range": 400, "damage": 20.0, "fire rate": 0.2 }, 0:{"type": "shotgun", "rarity": "common", "damage":0.8 * base_damage,"fire rate":base_fire * 4,"multishot":5,"range":0.5 * base_range,"precision":0.5},1:{"type": "sniper", "rarity": "common", "damage":2 * base_damage,"fire rate":base_fire * 2,"multishot":1,"range":2 * base_range,"precision":1.0}}
 	fish = {"legendary":0,"epic":3,"rare":0,"uncommon":1,"common":2}
 	selected_seed = "None"

@@ -7,7 +7,7 @@ func _ready() -> void:
 	AudioManager.play_music("res://Audio/BGM/day.ogg")
 	Inventory.time = "day"
 	timer.one_shot = true
-	timer.wait_time = 10
+	timer.wait_time = 5
 	timer.timeout.connect(turnNight)
 	timer.start()
 
