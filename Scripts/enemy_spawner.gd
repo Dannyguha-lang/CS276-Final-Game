@@ -1,5 +1,5 @@
 extends Node2D
-@export var base_enemies = 100
+@export var base_enemies = 25
 @export var spawn_time = 0.1
 @export var enemy_base:PackedScene
 var enemy_unlocks = {"ladybird":0,"rat":0,"bee":3,"fish":4,"snail":1,"bat":2,"spider":0}
@@ -39,8 +39,9 @@ func _on_spawn_timer_timeout() -> void:
 		enemy.add_to_group("fish")
 		
 	enemy.get_child(0).texture = load("res://Art/enemies/" + enemy_type + ".png")
-	enemy.global_position = randomEdge(enemy_type)
 	add_child(enemy)
+	enemy.global_position = randomEdge(enemy_type)
+	print(enemy.global_position)
 
 func getRandomEnemy():
 	var pool = []

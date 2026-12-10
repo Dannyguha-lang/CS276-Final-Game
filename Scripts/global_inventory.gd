@@ -35,7 +35,7 @@ func resetInventory():
 	seeds = {"tomato":10,"cucumber":10,"corn":10,"pumpkin":10,"onion":10,"chilli":10,"radish":10,"potato":10,"carrot":10}
 	ammo = {"tomato":0,"cucumber":0,"corn":0,"pumpkin":0,"onion":0,"chilli":0,"radish":0,"potato":0,"carrot":0}
 	weapons = {-1:{"type": "pistol", "rarity": "common", "multishot": 1, "precision": 1.0, "range": 400, "damage": 20.0, "fire rate": 0.2 }, 0:{"type": "shotgun", "rarity": "common", "damage":0.8 * base_damage,"fire rate":base_fire * 4,"multishot":5,"range":0.5 * base_range,"precision":0.5},1:{"type": "sniper", "rarity": "common", "damage":2 * base_damage,"fire rate":base_fire * 2,"multishot":1,"range":2 * base_range,"precision":1.0}}
-	fish = {"common":2,"uncommon":1,"rare":0,"epic":3,"legendary":0}
+	fish = {"legendary":0,"epic":3,"rare":0,"uncommon":1,"common":2}
 	selected_seed = "None"
 	selected_ammo = "None"
 	selected_fish = "None"
@@ -43,7 +43,7 @@ func resetInventory():
 	hoe_id = 0
 	rod_id = 0
 	rods = {}
-	hoes = {}
+	
 	coins = 0
 	current_cycle = 0
 
@@ -53,7 +53,7 @@ func heal():
 		return true
 	else:
 		for f in fish:
-			if useFish(f,1):
+			if heal_values[f] <= Player.battle_stats["Max Health"] - Player.current_health and useFish(f,1):
 				Player.heal(heal_values[f])
 				return true
 	return false
