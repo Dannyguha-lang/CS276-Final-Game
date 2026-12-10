@@ -3,13 +3,24 @@ extends PanelContainer
 @onready var itemView = $InventoryContainer/CenterContainer
 @onready var rows = $InventoryContainer/MainInventory/InventoryRows
 @onready var buttons = $InventoryContainer/MainInventory/InventoryButtons
-
+@onready var fishing = $"../FishingMinigame"
+@onready var shop = $"../Shop"
+@onready var settings = $"../Settings"
+@onready var status = $"../Status"
 var row_width: int = 6
 var currentItem = "None"
 var currentType = "seeds"
 const rarity_colours := {"common":"#b9b4b0","uncommon":"#8bcb27","rare":"#3b9bf0","epic":"#b05cf0","legendary":"#f2c230"}
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("inventory"):
+		if fishing.visible:
+			return
+		if shop.visible:
+			return
+		if status.visible:
+			return
+		if settings.visible:
+			settings.toggleSettings()
 		buildInventory(true)
 		toggleInventory()
 # Called when the node enters the scene tree for the first time.

@@ -198,11 +198,11 @@ func createNewHoe(rarity):
 	
 func createNewRod(rarity):
 	var rod = {}
-	var speed_mult = randf_range(max(1,damage_range[rarity] - 0.5),damage_range[rarity])
+	var speed_mult = randf_range(max(1,fire_range[rarity] - 0.5),fire_range[rarity])
 	rod["rarity"] = rarity
 	rod["type"] = "hoe"
 	rod["Fishing Speed"] = base_rod["Fishing Speed"] * speed_mult
-	var luck_mult = randf_range(max(1,damage_range[rarity] - 0.5),damage_range[rarity])
+	var luck_mult = randf_range(max(1,fire_range[rarity] - 0.5),fire_range[rarity])
 	rod["Fishing Luck"] = base_rod["Fishing Luck"] * luck_mult
 	rods[rod_id] = rod
 	rod_id += 1

@@ -231,6 +231,166 @@ text = "Main Menu"
 layout_mode = 2
 horizontal_scroll_mode = 0
 
+[node name="Status" type="PanelContainer" parent="UI/UIRoot" unique_id=1205837194]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 14.0
+offset_right = 596.0
+offset_bottom = 374.0
+theme = ExtResource("1_cfpff")
+script = ExtResource("29_gtuhl")
+
+[node name="Status" type="VBoxContainer" parent="UI/UIRoot/Status" unique_id=140820897]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="UI/UIRoot/Status/Status" unique_id=1895797354]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "STATUS"
+horizontal_alignment = 1
+
+[node name="Status" type="HBoxContainer" parent="UI/UIRoot/Status/Status" unique_id=1248162201]
+layout_mode = 2
+theme_override_constants/separation = 64
+
+[node name="Player" type="VBoxContainer" parent="UI/UIRoot/Status/Status/Status" unique_id=727158944]
+layout_mode = 2
+
+[node name="Player" type="TextureRect" parent="UI/UIRoot/Status/Status/Status/Player" unique_id=728327301]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+texture = ExtResource("4_7g1oc")
+
+[node name="Equipment" type="HBoxContainer" parent="UI/UIRoot/Status/Status/Status/Player" unique_id=894838278]
+layout_mode = 2
+
+[node name="Weapon" type="VBoxContainer" parent="UI/UIRoot/Status/Status/Status/Player/Equipment" unique_id=1373592633]
+custom_maximum_size = Vector2(64, -1)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="UI/UIRoot/Status/Status/Status/Player/Equipment/Weapon" unique_id=1879416973]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("29_akuer")
+
+[node name="Label" type="Label" parent="UI/UIRoot/Status/Status/Status/Player/Equipment/Weapon" unique_id=1749273022]
+custom_minimum_size = Vector2(64, 0)
+custom_maximum_size = Vector2(64, -1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Machine Gun"
+horizontal_alignment = 1
+autowrap_mode = 1
+
+[node name="Hoe" type="VBoxContainer" parent="UI/UIRoot/Status/Status/Status/Player/Equipment" unique_id=1646373544]
+custom_maximum_size = Vector2(64, -1)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="UI/UIRoot/Status/Status/Status/Player/Equipment/Hoe" unique_id=1810176486]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("29_akuer")
+
+[node name="Label" type="Label" parent="UI/UIRoot/Status/Status/Status/Player/Equipment/Hoe" unique_id=1233016504]
+custom_minimum_size = Vector2(64, 0)
+custom_maximum_size = Vector2(64, -1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Hoe"
+horizontal_alignment = 1
+autowrap_mode = 1
+
+[node name="Rod" type="VBoxContainer" parent="UI/UIRoot/Status/Status/Status/Player/Equipment" unique_id=1686505882]
+custom_maximum_size = Vector2(64, -1)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="UI/UIRoot/Status/Status/Status/Player/Equipment/Rod" unique_id=805302870]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("29_akuer")
+
+[node name="Label" type="Label" parent="UI/UIRoot/Status/Status/Status/Player/Equipment/Rod" unique_id=1440526390]
+custom_minimum_size = Vector2(64, 0)
+custom_maximum_size = Vector2(64, -1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Rod"
+horizontal_alignment = 1
+autowrap_mode = 1
+
+[node name="BattleStats" type="VBoxContainer" parent="UI/UIRoot/Status/Status/Status" unique_id=1729688943]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="UI/UIRoot/Status/Status/Status/BattleStats" unique_id=521299335]
+layout_mode = 2
+text = "Battle Stats"
+horizontal_alignment = 1
+
+[node name="Health" type="Label" parent="UI/UIRoot/Status/Status/Status/BattleStats" unique_id=1298111321]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Health: 100/100"
+horizontal_alignment = 1
+
+[node name="Damage" type="Label" parent="UI/UIRoot/Status/Status/Status/BattleStats" unique_id=1607455415]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Damage: 10 + 20"
+horizontal_alignment = 1
+
+[node name="FireRate" type="Label" parent="UI/UIRoot/Status/Status/Status/BattleStats" unique_id=1666109749]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Fire Rate : 0.2s"
+horizontal_alignment = 1
+
+[node name="Speed" type="Label" parent="UI/UIRoot/Status/Status/Status/BattleStats" unique_id=780804365]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Speed: 100"
+horizontal_alignment = 1
+
+[node name="Luck" type="Label" parent="UI/UIRoot/Status/Status/Status/BattleStats" unique_id=89917124]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Luck: 1.00"
+horizontal_alignment = 1
+
+[node name="SkillStats" type="VBoxContainer" parent="UI/UIRoot/Status/Status/Status" unique_id=2016366571]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="UI/UIRoot/Status/Status/Status/SkillStats" unique_id=1862079520]
+layout_mode = 2
+text = "Skill Stats"
+horizontal_alignment = 1
+
+[node name="HarvestSpeed" type="Label" parent="UI/UIRoot/Status/Status/Status/SkillStats" unique_id=508376313]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Harvest Speed: 10"
+horizontal_alignment = 1
+
+[node name="HarvestLuck" type="Label" parent="UI/UIRoot/Status/Status/Status/SkillStats" unique_id=1383712325]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Harvest Luck: 10"
+horizontal_alignment = 1
+
+[node name="FishingSpeed" type="Label" parent="UI/UIRoot/Status/Status/Status/SkillStats" unique_id=179795453]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Fishing Speed: 10"
+horizontal_alignment = 1
+
+[node name="FishingLuck" type="Label" parent="UI/UIRoot/Status/Status/Status/SkillStats" unique_id=1522650874]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Fishing Luck: 10"
+horizontal_alignment = 1
+
 [node name="SideBar" type="PanelContainer" parent="UI" unique_id=138084858]
 offset_left = 1400.0
 offset_top = 100.0
@@ -625,165 +785,6 @@ stretch_mode = 5
 layout_mode = 2
 text = "0
 "
-horizontal_alignment = 1
-
-[node name="Status" type="PanelContainer" parent="UI" unique_id=1205837194]
-offset_left = 386.0
-offset_top = 196.0
-offset_right = 949.0
-offset_bottom = 556.0
-theme = ExtResource("1_cfpff")
-script = ExtResource("29_gtuhl")
-
-[node name="Status" type="VBoxContainer" parent="UI/Status" unique_id=140820897]
-layout_mode = 2
-
-[node name="Title" type="Label" parent="UI/Status/Status" unique_id=1895797354]
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "STATUS"
-horizontal_alignment = 1
-
-[node name="Status" type="HBoxContainer" parent="UI/Status/Status" unique_id=1248162201]
-layout_mode = 2
-theme_override_constants/separation = 64
-
-[node name="Player" type="VBoxContainer" parent="UI/Status/Status/Status" unique_id=727158944]
-layout_mode = 2
-
-[node name="Player" type="TextureRect" parent="UI/Status/Status/Status/Player" unique_id=728327301]
-custom_minimum_size = Vector2(200, 200)
-layout_mode = 2
-texture = ExtResource("4_7g1oc")
-
-[node name="Equipment" type="HBoxContainer" parent="UI/Status/Status/Status/Player" unique_id=894838278]
-layout_mode = 2
-
-[node name="Weapon" type="VBoxContainer" parent="UI/Status/Status/Status/Player/Equipment" unique_id=1373592633]
-custom_maximum_size = Vector2(64, -1)
-layout_mode = 2
-
-[node name="TextureRect" type="TextureRect" parent="UI/Status/Status/Status/Player/Equipment/Weapon" unique_id=1879416973]
-custom_minimum_size = Vector2(64, 64)
-custom_maximum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("29_akuer")
-
-[node name="Label" type="Label" parent="UI/Status/Status/Status/Player/Equipment/Weapon" unique_id=1749273022]
-custom_minimum_size = Vector2(64, 0)
-custom_maximum_size = Vector2(64, -1)
-layout_mode = 2
-theme_override_font_sizes/font_size = 10
-text = "Machine Gun"
-horizontal_alignment = 1
-autowrap_mode = 1
-
-[node name="Hoe" type="VBoxContainer" parent="UI/Status/Status/Status/Player/Equipment" unique_id=1646373544]
-custom_maximum_size = Vector2(64, -1)
-layout_mode = 2
-
-[node name="TextureRect" type="TextureRect" parent="UI/Status/Status/Status/Player/Equipment/Hoe" unique_id=1810176486]
-custom_minimum_size = Vector2(64, 64)
-custom_maximum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("29_akuer")
-
-[node name="Label" type="Label" parent="UI/Status/Status/Status/Player/Equipment/Hoe" unique_id=1233016504]
-custom_minimum_size = Vector2(64, 0)
-custom_maximum_size = Vector2(64, -1)
-layout_mode = 2
-theme_override_font_sizes/font_size = 10
-text = "Hoe"
-horizontal_alignment = 1
-autowrap_mode = 1
-
-[node name="Rod" type="VBoxContainer" parent="UI/Status/Status/Status/Player/Equipment" unique_id=1686505882]
-custom_maximum_size = Vector2(64, -1)
-layout_mode = 2
-
-[node name="TextureRect" type="TextureRect" parent="UI/Status/Status/Status/Player/Equipment/Rod" unique_id=805302870]
-custom_minimum_size = Vector2(64, 64)
-custom_maximum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("29_akuer")
-
-[node name="Label" type="Label" parent="UI/Status/Status/Status/Player/Equipment/Rod" unique_id=1440526390]
-custom_minimum_size = Vector2(64, 0)
-custom_maximum_size = Vector2(64, -1)
-layout_mode = 2
-theme_override_font_sizes/font_size = 10
-text = "Rod"
-horizontal_alignment = 1
-autowrap_mode = 1
-
-[node name="BattleStats" type="VBoxContainer" parent="UI/Status/Status/Status" unique_id=1729688943]
-layout_mode = 2
-
-[node name="Title" type="Label" parent="UI/Status/Status/Status/BattleStats" unique_id=521299335]
-layout_mode = 2
-text = "Battle Stats"
-horizontal_alignment = 1
-
-[node name="Health" type="Label" parent="UI/Status/Status/Status/BattleStats" unique_id=1298111321]
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Health: 100/100"
-horizontal_alignment = 1
-
-[node name="Damage" type="Label" parent="UI/Status/Status/Status/BattleStats" unique_id=1607455415]
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Damage: 10 + 20"
-horizontal_alignment = 1
-
-[node name="FireRate" type="Label" parent="UI/Status/Status/Status/BattleStats" unique_id=1666109749]
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Fire Rate : 0.2s"
-horizontal_alignment = 1
-
-[node name="Speed" type="Label" parent="UI/Status/Status/Status/BattleStats" unique_id=780804365]
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Speed: 100"
-horizontal_alignment = 1
-
-[node name="Luck" type="Label" parent="UI/Status/Status/Status/BattleStats" unique_id=89917124]
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Luck: 1.00"
-horizontal_alignment = 1
-
-[node name="SkillStats" type="VBoxContainer" parent="UI/Status/Status/Status" unique_id=2016366571]
-layout_mode = 2
-
-[node name="Title" type="Label" parent="UI/Status/Status/Status/SkillStats" unique_id=1862079520]
-layout_mode = 2
-text = "Skill Stats"
-horizontal_alignment = 1
-
-[node name="HarvestSpeed" type="Label" parent="UI/Status/Status/Status/SkillStats" unique_id=508376313]
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Harvest Speed: 10"
-horizontal_alignment = 1
-
-[node name="HarvestLuck" type="Label" parent="UI/Status/Status/Status/SkillStats" unique_id=1383712325]
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Harvest Luck: 10"
-horizontal_alignment = 1
-
-[node name="FishingSpeed" type="Label" parent="UI/Status/Status/Status/SkillStats" unique_id=179795453]
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Fishing Speed: 10"
-horizontal_alignment = 1
-
-[node name="FishingLuck" type="Label" parent="UI/Status/Status/Status/SkillStats" unique_id=1522650874]
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Fishing Luck: 10"
 horizontal_alignment = 1
 
 [node name="Timer" type="Timer" parent="." unique_id=63053166]

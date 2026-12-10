@@ -5,7 +5,10 @@ class Base:
 	var label := "Base"
 	var period := 2.5                   # seconds for one full cycle
 	var radius := Vector2(140, 90)      # half-width / half-height of the path
- 
+ 	
+	func _init() -> void:
+		randomised()
+		
 	func get_position(_t: float) -> Vector2:
 		return Vector2.ZERO
  
