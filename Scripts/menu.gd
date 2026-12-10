@@ -6,6 +6,7 @@ const DIFFICULTIES := ["Easy", "Normal", "Hard", "Hardcore"]
 
 @onready var start: Button = $MarginContainer/VBoxContainer/Start
 @onready var quit: Button = $MarginContainer/VBoxContainer/Quit
+@onready var tutorial: Button = $MarginContainer/VBoxContainer/Tutorial
 @onready var select_difficulty: Button = $MarginContainer/VBoxContainer/Difficulty
 @onready var difficulty_prev: Button = $MarginContainer/VBoxContainer/Difficulty/Row/Prev
 @onready var difficulty_next: Button = $MarginContainer/VBoxContainer/Difficulty/Row/Next
@@ -20,6 +21,7 @@ var difficulty_index := 0
 func _ready() -> void:
 	start.pressed.connect(_on_start_pressed)
 	quit.pressed.connect(_on_quit_pressed)
+	tutorial.pressed.connect(goToTutorial)
 	select_difficulty.pressed.connect(changeDifficulty.bind(1))
 	select_difficulty.gui_input.connect(_on_difficulty_gui_input)
 	difficulty_prev.pressed.connect(changeDifficulty.bind(-1))
@@ -34,7 +36,9 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("settings"):
 		toggleMenu()
-
+func goToTutorial():
+	get_tree().change_scene_to_file("res://Scenes/tutorial.tscn")
+	
 func _on_start_pressed() -> void:
 	FarmingState.reset()
 	Inventory.resetInventory()
