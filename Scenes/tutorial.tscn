@@ -1,0 +1,133 @@
+[gd_scene format=3 uid="uid://dcm5lapmnrk34"]
+
+[ext_resource type="PackedScene" uid="uid://comuv1wa5r6li" path="res://Scenes/day_map.tscn" id="1_ka2pi"]
+[ext_resource type="Theme" uid="uid://c0qo3xv6d38qo" path="res://Art/wood_ui/wood_theme.tres" id="2_omtrn"]
+[ext_resource type="Texture2D" uid="uid://y6g2la654x6r" path="res://Art/Enemy sprites/fishGreen_hit.png" id="3_i6t4g"]
+[ext_resource type="Texture2D" uid="uid://bhk7epcd4haaw" path="res://Tile Sets/global.png" id="4_p8jf4"]
+[ext_resource type="Script" uid="uid://id84byrnd7d2" path="res://Scripts/planting_minigame.gd" id="5_p1f1o"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_p8jf4"]
+load_path = "res://.godot/imported/tileset.png-d8d0a97090e6d35817ee744c453cdafd.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p1f1o"]
+atlas = SubResource("CompressedTexture2D_p8jf4")
+region = Rect2(144, 16, 16, 16)
+
+[node name="Tutorial" type="Node2D" unique_id=1596274484]
+
+[node name="DayMap" parent="." unique_id=2027626945 instance=ExtResource("1_ka2pi")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1385937751]
+
+[node name="Fishing" type="Node2D" parent="CanvasLayer" unique_id=142439743]
+visible = false
+
+[node name="FishingIntro" type="PanelContainer" parent="CanvasLayer/Fishing" unique_id=1232273058]
+offset_left = 45.0
+offset_top = 216.0
+offset_right = 501.0
+offset_bottom = 562.0
+theme = ExtResource("2_omtrn")
+
+[node name="Label" type="Label" parent="CanvasLayer/Fishing/FishingIntro" unique_id=1488635204]
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 2
+text = "This is the dock. Here, the player can fish for healing fish and new weapons of varying rarities. You must follow the pattern of the fish shadow and it will disappear for some time. Afterwards, you must guess where the fish currently is. The closer to the fish, the higher your chances of fishing up a higher rarity item"
+autowrap_mode = 2
+
+[node name="FishingMinigame" type="PanelContainer" parent="CanvasLayer/Fishing" unique_id=80721431]
+offset_left = 514.0
+offset_top = 210.0
+offset_right = 1154.0
+offset_bottom = 722.0
+theme = ExtResource("2_omtrn")
+
+[node name="Title" type="Label" parent="CanvasLayer/Fishing/FishingMinigame" unique_id=1566586686]
+layout_mode = 2
+
+[node name="Background" type="TextureRect" parent="CanvasLayer/Fishing/FishingMinigame" unique_id=1339454507]
+layout_mode = 2
+texture = SubResource("AtlasTexture_p1f1o")
+
+[node name="Shadow" type="Sprite2D" parent="CanvasLayer/Fishing/FishingMinigame/Background" unique_id=1669201153]
+position = Vector2(408, 155)
+texture = ExtResource("3_i6t4g")
+region_rect = Rect2(48, 48, 16, 16)
+
+[node name="Bobber" type="Sprite2D" parent="CanvasLayer/Fishing/FishingMinigame/Background" unique_id=1123760882]
+position = Vector2(371, 185)
+scale = Vector2(4, 4)
+texture = ExtResource("4_p8jf4")
+region_enabled = true
+region_rect = Rect2(48, 48, 16, 16)
+
+[node name="Farming" type="Node2D" parent="CanvasLayer" unique_id=2097934708]
+
+[node name="FishingIntro" type="PanelContainer" parent="CanvasLayer/Farming" unique_id=919434056]
+offset_left = 446.0
+offset_top = 105.0
+offset_right = 902.0
+offset_bottom = 358.0
+theme = ExtResource("2_omtrn")
+
+[node name="Label" type="Label" parent="CanvasLayer/Farming/FishingIntro" unique_id=2035924047]
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 2
+text = "These are the farming plots, they can be used to grow various types of crops into special ammo that can be used in the night. The planting process involves a timing minigame and doing well in this increase your crop yield"
+autowrap_mode = 2
+
+[node name="Planting Minigame" type="PanelContainer" parent="CanvasLayer/Farming" unique_id=1041284322]
+custom_minimum_size = Vector2(364, 115)
+offset_left = 586.0
+offset_top = 650.0
+offset_right = 986.0
+offset_bottom = 800.0
+theme = ExtResource("2_omtrn")
+script = ExtResource("5_p1f1o")
+
+[node name="Contents" type="Control" parent="CanvasLayer/Farming/Planting Minigame" unique_id=145932059]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CanvasLayer/Farming/Planting Minigame/Contents" unique_id=45345608]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 12.0
+offset_right = 350.0
+offset_bottom = 42.0
+theme_override_colors/font_color = Color(1, 0.94509804, 0.8, 1)
+theme_override_font_sizes/font_size = 14
+text = "PLANTING CORN"
+horizontal_alignment = 1
+
+[node name="Bar" type="ColorRect" parent="CanvasLayer/Farming/Planting Minigame/Contents" unique_id=1776630527]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 53.0
+offset_right = 314.0
+offset_bottom = 71.0
+color = Color(0.45882353, 0.34901962, 0.2901961, 1)
+
+[node name="Target" type="ColorRect" parent="CanvasLayer/Farming/Planting Minigame/Contents/Bar" unique_id=1672006410]
+layout_mode = 0
+offset_left = 107.0
+offset_right = 163.0
+offset_bottom = 18.0
+color = Color(0.9137255, 0.827451, 0.50980395, 1)
+
+[node name="Cursor" type="ColorRect" parent="CanvasLayer/Farming/Planting Minigame/Contents/Bar" unique_id=1897987301]
+layout_mode = 0
+offset_left = 51.0
+offset_top = -4.0
+offset_right = 56.0
+offset_bottom = 22.0
+color = Color(0.99607843, 0.9764706, 0.8980392, 1)
+
+[node name="Hint" type="Label" parent="CanvasLayer/Farming/Planting Minigame/Contents" unique_id=1858454046]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 80.0
+offset_right = 314.0
+offset_bottom = 105.0
+theme_override_colors/font_color = Color(0.8039216, 0.9019608, 0.7529412, 1)
+theme_override_font_sizes/font_size = 14
+text = "SPACE or F: stop     ESC: cancel"

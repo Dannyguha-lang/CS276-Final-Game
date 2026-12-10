@@ -9,9 +9,9 @@ var status_open = false
 func _process(delta: float) -> void:
 	if position.distance_to(player.position) <= 80 and not status_open:
 		status_open = true
-		status.show()
+		status.showStatus()
 		settings.hide()
 		inventory.hide()
 	elif position.distance_to(player.position) > 80 and status_open:
 		status_open = false
-		status.hide()
+		status.hideStatus()
