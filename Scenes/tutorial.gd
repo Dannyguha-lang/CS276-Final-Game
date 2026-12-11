@@ -1,6 +1,6 @@
 extends Node2D
 var currentStep
-const maxStep = 6
+const maxStep = 8
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -40,6 +40,12 @@ func setScene():
 		6:
 			$CanvasLayer/Fish.show()
 			$NightMap.show()
+		7:
+			$CanvasLayer/Enemies.show()
+			$NightMap.show()
+		8:
+			$CanvasLayer/Elements.show()
+			$NightMap.show()
 
 func removeScene(step):
 	match step:
@@ -57,6 +63,10 @@ func removeScene(step):
 			$CanvasLayer/Ammo.hide()
 		6:
 			$CanvasLayer/Fish.hide()
+		7:
+			$CanvasLayer/Enemies.hide()
+		8:
+			$CanvasLayer/Elements.hide()
 			
 
 

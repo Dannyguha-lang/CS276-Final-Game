@@ -25,6 +25,17 @@
 [ext_resource type="Texture2D" uid="uid://7jh012u3bnuo" path="res://Art/Enemy sprites/fish_rare.png" id="21_1yfkk"]
 [ext_resource type="Texture2D" uid="uid://c5fnj5oynfplo" path="res://Art/Enemy sprites/fish_epic.png" id="22_enkcc"]
 [ext_resource type="Texture2D" uid="uid://dfhuhnltp2nqx" path="res://Art/Enemy sprites/fish_legendary.png" id="23_cv7sw"]
+[ext_resource type="SpriteFrames" uid="uid://b34k485ry27fj" path="res://Art/enemies/enemy resources/ladybird.tres" id="25_dhbxl"]
+[ext_resource type="SpriteFrames" uid="uid://dbpjrf8ipx7sw" path="res://Art/enemies/enemy resources/rat.tres" id="26_b5uxt"]
+[ext_resource type="SpriteFrames" uid="uid://dn38ft3algavs" path="res://Art/enemies/enemy resources/bat.tres" id="27_mi3ry"]
+[ext_resource type="SpriteFrames" uid="uid://fepmdwmlhxc0" path="res://Art/enemies/enemy resources/bee.tres" id="28_1yfkk"]
+[ext_resource type="SpriteFrames" uid="uid://bdxtlpgf184m1" path="res://Art/enemies/enemy resources/snail.tres" id="29_enkcc"]
+[ext_resource type="SpriteFrames" uid="uid://ir1vjmo6gws4" path="res://Art/enemies/enemy resources/fish.tres" id="30_cv7sw"]
+[ext_resource type="SpriteFrames" uid="uid://bbhof2op7b6pk" path="res://Art/enemies/enemy resources/spider.tres" id="31_gyc06"]
+[ext_resource type="Texture2D" uid="uid://eytqowrjylvt" path="res://Art/Status/status effect (11).png" id="32_enkcc"]
+[ext_resource type="Texture2D" uid="uid://bmsl07clogbek" path="res://Art/Status/status effect (23).png" id="33_cv7sw"]
+[ext_resource type="Texture2D" uid="uid://ndm37ywvdt44" path="res://Art/Status/status effect (21).png" id="34_gyc06"]
+[ext_resource type="Texture2D" uid="uid://v20rgv1sdek4" path="res://Art/Status/status effect (17).png" id="35_0uns8"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_p8jf4"]
 load_path = "res://.godot/imported/tileset.png-d8d0a97090e6d35817ee744c453cdafd.ctex"
@@ -32,6 +43,23 @@ load_path = "res://.godot/imported/tileset.png-d8d0a97090e6d35817ee744c453cdafd.
 [sub_resource type="AtlasTexture" id="AtlasTexture_p1f1o"]
 atlas = SubResource("CompressedTexture2D_p8jf4")
 region = Rect2(144, 16, 16, 16)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d0bl5"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.9246357, 0, 0.1815398, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t6ver"]
 content_margin_left = 28.0
@@ -48,6 +76,29 @@ axis_stretch_vertical = 1
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0uns8"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0uns8"]
+size = Vector2(56, 40)
+
+[sub_resource type="Gradient" id="Gradient_lamp"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_d0bl5"]
+gradient = SubResource("Gradient_lamp")
+width = 128
+height = 128
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_boubs"]
+content_margin_top = 10.0
+texture = ExtResource("5_70gml")
+texture_margin_left = 6.0
+texture_margin_top = 12.0
+texture_margin_right = 6.0
+texture_margin_bottom = 26.0
+axis_stretch_vertical = 1
+
 [node name="Tutorial" type="Node2D" unique_id=1596274484]
 script = ExtResource("1_73805")
 
@@ -56,10 +107,10 @@ script = ExtResource("1_73805")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1385937751]
 
 [node name="MainMenu" type="Button" parent="CanvasLayer" unique_id=1502149361]
-offset_left = 55.0
-offset_top = 66.0
-offset_right = 311.0
-offset_bottom = 162.0
+offset_left = 9.0
+offset_top = 10.0
+offset_right = 265.0
+offset_bottom = 106.0
 theme = ExtResource("2_omtrn")
 theme_override_font_sizes/font_size = 40
 text = "Main Menu"
@@ -105,6 +156,14 @@ scale = Vector2(4, 4)
 texture = ExtResource("4_p8jf4")
 region_enabled = true
 region_rect = Rect2(48, 48, 16, 16)
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/Fishing" unique_id=264062370]
+offset_left = 249.0
+offset_top = 142.0
+offset_right = 349.0
+offset_bottom = 242.0
+scale = Vector2(1, 0.7200012)
+theme_override_styles/panel = SubResource("StyleBoxFlat_d0bl5")
 
 [node name="Farming" type="Node2D" parent="CanvasLayer" unique_id=2097934708]
 visible = false
@@ -177,6 +236,30 @@ offset_bottom = 105.0
 theme_override_colors/font_color = Color(0.8039216, 0.9019608, 0.7529412, 1)
 theme_override_font_sizes/font_size = 14
 text = "SPACE or F: stop     ESC: cancel"
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/Farming" unique_id=194619115]
+offset_left = 174.0
+offset_top = 659.0
+offset_right = 324.0
+offset_bottom = 859.0
+scale = Vector2(1, 0.7200012)
+theme_override_styles/panel = SubResource("StyleBoxFlat_d0bl5")
+
+[node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer/Farming" unique_id=1601282503]
+offset_left = 946.0
+offset_top = 180.00002
+offset_right = 1046.0
+offset_bottom = 380.0
+scale = Vector2(1, 0.7200012)
+theme_override_styles/panel = SubResource("StyleBoxFlat_d0bl5")
+
+[node name="PanelContainer3" type="PanelContainer" parent="CanvasLayer/Farming" unique_id=592984246]
+offset_left = 1233.0
+offset_top = 178.0
+offset_right = 1333.0
+offset_bottom = 378.0
+scale = Vector2(1, 0.7200012)
+theme_override_styles/panel = SubResource("StyleBoxFlat_d0bl5")
 
 [node name="Status" type="Node2D" parent="CanvasLayer" unique_id=1798152283]
 visible = false
@@ -353,6 +436,14 @@ theme_override_font_sizes/font_size = 12
 text = "Fishing Luck: 10"
 horizontal_alignment = 1
 
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/Status" unique_id=1847049962]
+offset_left = 694.0
+offset_top = 622.0
+offset_right = 844.0
+offset_bottom = 772.0
+scale = Vector2(1, 0.7200012)
+theme_override_styles/panel = SubResource("StyleBoxFlat_d0bl5")
+
 [node name="Shop" type="Node2D" parent="CanvasLayer" unique_id=500189571]
 visible = false
 
@@ -383,6 +474,14 @@ layout_mode = 2
 [node name="Button" type="Button" parent="CanvasLayer/Shop/Shop/ShopList" unique_id=1745347640]
 layout_mode = 2
 text = "Health Upgrade 1 / 5. Cost: £ 100"
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/Shop" unique_id=829044768]
+offset_left = 1063.0
+offset_top = 200.0
+offset_right = 1213.0
+offset_bottom = 400.0
+scale = Vector2(1, 0.7200012)
+theme_override_styles/panel = SubResource("StyleBoxFlat_d0bl5")
 
 [node name="Inventory" type="Node2D" parent="CanvasLayer" unique_id=2107437789]
 visible = false
@@ -986,6 +1085,342 @@ theme_override_font_sizes/font_size = 14
 text = "0
 "
 horizontal_alignment = 1
+
+[node name="Enemies" type="Node2D" parent="CanvasLayer" unique_id=1262461086]
+visible = false
+
+[node name="EnemyIntro" type="PanelContainer" parent="CanvasLayer/Enemies" unique_id=853472453]
+offset_left = 785.0
+offset_top = 325.0
+offset_right = 1241.0
+offset_bottom = 547.0
+theme = ExtResource("2_omtrn")
+
+[node name="Label" type="Label" parent="CanvasLayer/Enemies/EnemyIntro" unique_id=736668015]
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 2
+text = "Enemies will appear during the nights. Some are melee while others are ranged. In addition, some mobs will deal elementel status effects"
+autowrap_mode = 2
+
+[node name="Enemy1" type="CharacterBody2D" parent="CanvasLayer/Enemies" unique_id=591577777]
+position = Vector2(612, 325)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Enemies/Enemy1" unique_id=1688577477]
+sprite_frames = ExtResource("25_dhbxl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/Enemies/Enemy1" unique_id=1339603377]
+shape = SubResource("RectangleShape2D_0uns8")
+
+[node name="Lamp1" type="PointLight2D" parent="CanvasLayer/Enemies/Enemy1" unique_id=782407960]
+position = Vector2(3.4570694e-06, -2.3841858e-07)
+scale = Vector2(2.2052195, 1.5697725)
+color = Color(1, 0.82, 0.5, 1)
+energy = 0.5
+texture = SubResource("GradientTexture2D_d0bl5")
+texture_scale = 0.2
+
+[node name="Enemy2" type="CharacterBody2D" parent="CanvasLayer/Enemies" unique_id=1783956941]
+position = Vector2(541, 513)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Enemies/Enemy2" unique_id=361265208]
+sprite_frames = ExtResource("26_b5uxt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/Enemies/Enemy2" unique_id=1057836996]
+shape = SubResource("RectangleShape2D_0uns8")
+
+[node name="Lamp1" type="PointLight2D" parent="CanvasLayer/Enemies/Enemy2" unique_id=1948384150]
+position = Vector2(3.4570694e-06, -2.3841858e-07)
+scale = Vector2(2.2052195, 1.5697725)
+color = Color(1, 0.82, 0.5, 1)
+energy = 0.5
+texture = SubResource("GradientTexture2D_d0bl5")
+texture_scale = 0.2
+
+[node name="Enemy3" type="CharacterBody2D" parent="CanvasLayer/Enemies" unique_id=1924199378]
+position = Vector2(801, 267)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Enemies/Enemy3" unique_id=1999395502]
+sprite_frames = ExtResource("27_mi3ry")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/Enemies/Enemy3" unique_id=69907417]
+shape = SubResource("RectangleShape2D_0uns8")
+
+[node name="Lamp1" type="PointLight2D" parent="CanvasLayer/Enemies/Enemy3" unique_id=2048295802]
+position = Vector2(3.4570694e-06, -2.3841858e-07)
+scale = Vector2(2.2052195, 1.5697725)
+color = Color(1, 0.82, 0.5, 1)
+energy = 0.5
+texture = SubResource("GradientTexture2D_d0bl5")
+texture_scale = 0.2
+
+[node name="Enemy4" type="CharacterBody2D" parent="CanvasLayer/Enemies" unique_id=178442004]
+position = Vector2(1068, 172)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Enemies/Enemy4" unique_id=1375191032]
+sprite_frames = ExtResource("28_1yfkk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/Enemies/Enemy4" unique_id=1256490939]
+shape = SubResource("RectangleShape2D_0uns8")
+
+[node name="Lamp1" type="PointLight2D" parent="CanvasLayer/Enemies/Enemy4" unique_id=1821592228]
+position = Vector2(3.4570694e-06, -2.3841858e-07)
+scale = Vector2(2.2052195, 1.5697725)
+color = Color(1, 0.82, 0.5, 1)
+energy = 0.5
+texture = SubResource("GradientTexture2D_d0bl5")
+texture_scale = 0.2
+
+[node name="Enemy5" type="CharacterBody2D" parent="CanvasLayer/Enemies" unique_id=1738466028]
+position = Vector2(603, 673)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Enemies/Enemy5" unique_id=844130755]
+sprite_frames = ExtResource("29_enkcc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/Enemies/Enemy5" unique_id=1199374278]
+shape = SubResource("RectangleShape2D_0uns8")
+
+[node name="Lamp1" type="PointLight2D" parent="CanvasLayer/Enemies/Enemy5" unique_id=728257859]
+position = Vector2(3.4570694e-06, -2.3841858e-07)
+scale = Vector2(2.2052195, 1.5697725)
+color = Color(1, 0.82, 0.5, 1)
+energy = 0.5
+texture = SubResource("GradientTexture2D_d0bl5")
+texture_scale = 0.2
+
+[node name="Enemy6" type="CharacterBody2D" parent="CanvasLayer/Enemies" unique_id=440614707]
+position = Vector2(279, 416)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Enemies/Enemy6" unique_id=1198948529]
+sprite_frames = ExtResource("30_cv7sw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/Enemies/Enemy6" unique_id=269358567]
+shape = SubResource("RectangleShape2D_0uns8")
+
+[node name="Lamp1" type="PointLight2D" parent="CanvasLayer/Enemies/Enemy6" unique_id=325990600]
+position = Vector2(3.4570694e-06, -2.3841858e-07)
+scale = Vector2(2.2052195, 1.5697725)
+color = Color(1, 0.82, 0.5, 1)
+energy = 0.5
+texture = SubResource("GradientTexture2D_d0bl5")
+texture_scale = 0.2
+
+[node name="Enemy7" type="CharacterBody2D" parent="CanvasLayer/Enemies" unique_id=864737527]
+position = Vector2(1009, 633)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Enemies/Enemy7" unique_id=2025506688]
+sprite_frames = ExtResource("31_gyc06")
+animation = &"walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/Enemies/Enemy7" unique_id=1418196846]
+shape = SubResource("RectangleShape2D_0uns8")
+
+[node name="Lamp1" type="PointLight2D" parent="CanvasLayer/Enemies/Enemy7" unique_id=1706213194]
+position = Vector2(3.4570694e-06, -2.3841858e-07)
+scale = Vector2(2.2052195, 1.5697725)
+color = Color(1, 0.82, 0.5, 1)
+energy = 0.5
+texture = SubResource("GradientTexture2D_d0bl5")
+texture_scale = 0.2
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/Enemies" unique_id=1997257876]
+offset_left = 564.0
+offset_top = 646.0
+offset_right = 639.0
+offset_bottom = 721.0
+scale = Vector2(1, 0.7200012)
+theme_override_styles/panel = SubResource("StyleBoxFlat_d0bl5")
+
+[node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer/Enemies" unique_id=1135725343]
+offset_left = 505.0
+offset_top = 486.0
+offset_right = 580.0
+offset_bottom = 561.0
+scale = Vector2(1, 0.7200012)
+theme_override_styles/panel = SubResource("StyleBoxFlat_d0bl5")
+
+[node name="PanelContainer3" type="PanelContainer" parent="CanvasLayer/Enemies" unique_id=1538629828]
+offset_left = 243.0
+offset_top = 392.0
+offset_right = 318.0
+offset_bottom = 467.0
+scale = Vector2(1, 0.7200012)
+theme_override_styles/panel = SubResource("StyleBoxFlat_d0bl5")
+
+[node name="PanelContainer4" type="PanelContainer" parent="CanvasLayer/Enemies" unique_id=1723718201]
+offset_left = 575.0
+offset_top = 296.0
+offset_right = 650.0
+offset_bottom = 371.0
+scale = Vector2(1, 0.7200012)
+theme_override_styles/panel = SubResource("StyleBoxFlat_d0bl5")
+
+[node name="PanelContainer5" type="PanelContainer" parent="CanvasLayer/Enemies" unique_id=1217816962]
+offset_left = 767.0
+offset_top = 240.0
+offset_right = 842.0
+offset_bottom = 315.0
+scale = Vector2(1, 0.7200012)
+theme_override_styles/panel = SubResource("StyleBoxFlat_d0bl5")
+
+[node name="PanelContainer6" type="PanelContainer" parent="CanvasLayer/Enemies" unique_id=1146128959]
+offset_left = 975.0
+offset_top = 606.0
+offset_right = 1050.0
+offset_bottom = 681.0
+scale = Vector2(1, 0.7200012)
+theme_override_styles/panel = SubResource("StyleBoxFlat_d0bl5")
+
+[node name="PanelContainer7" type="PanelContainer" parent="CanvasLayer/Enemies" unique_id=1690926700]
+offset_left = 1030.0
+offset_top = 146.0
+offset_right = 1105.0
+offset_bottom = 221.0
+scale = Vector2(1, 0.7200012)
+theme_override_styles/panel = SubResource("StyleBoxFlat_d0bl5")
+
+[node name="Elements" type="Node2D" parent="CanvasLayer" unique_id=640323177]
+visible = false
+
+[node name="ElementIntro" type="PanelContainer" parent="CanvasLayer/Elements" unique_id=1960977652]
+custom_minimum_size = Vector2(400, 0)
+offset_left = 516.0
+offset_top = 42.0
+offset_right = 916.0
+offset_bottom = 202.0
+theme = ExtResource("2_omtrn")
+
+[node name="Label" type="Label" parent="CanvasLayer/Elements/ElementIntro" unique_id=2063591064]
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 2
+text = "Different enemies and mobs have various element types that apply status effects. "
+autowrap_mode = 2
+
+[node name="VBoxContainer" type="HBoxContainer" parent="CanvasLayer/Elements" unique_id=1890908961]
+offset_left = 265.0
+offset_top = 271.0
+offset_right = 1203.0
+offset_bottom = 571.0
+theme_override_constants/separation = 30
+
+[node name="Fire" type="PanelContainer" parent="CanvasLayer/Elements/VBoxContainer" unique_id=1658364288]
+custom_minimum_size = Vector2(96, 300)
+layout_mode = 2
+theme = ExtResource("2_omtrn")
+theme_override_styles/panel = SubResource("StyleBoxTexture_boubs")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Elements/VBoxContainer/Fire" unique_id=56748664]
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(200, -1)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Elements/VBoxContainer/Fire/VBoxContainer" unique_id=262591396]
+custom_maximum_size = Vector2(-1, 64)
+layout_mode = 2
+texture = ExtResource("32_enkcc")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="CanvasLayer/Elements/VBoxContainer/Fire/VBoxContainer" unique_id=1508285720]
+layout_mode = 2
+text = "Fire"
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/Elements/VBoxContainer/Fire/VBoxContainer" unique_id=451733638]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Fire gives a burning status effect that deals high damage over a short period of time. The bat and the chilli ammo have this effect"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Water" type="PanelContainer" parent="CanvasLayer/Elements/VBoxContainer" unique_id=1551308109]
+custom_minimum_size = Vector2(96, 300)
+layout_mode = 2
+theme = ExtResource("2_omtrn")
+theme_override_styles/panel = SubResource("StyleBoxTexture_boubs")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Elements/VBoxContainer/Water" unique_id=279287524]
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(200, -1)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Elements/VBoxContainer/Water/VBoxContainer" unique_id=1299231473]
+custom_maximum_size = Vector2(-1, 64)
+layout_mode = 2
+texture = ExtResource("33_cv7sw")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="CanvasLayer/Elements/VBoxContainer/Water/VBoxContainer" unique_id=657815901]
+layout_mode = 2
+text = "Water"
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/Elements/VBoxContainer/Water/VBoxContainer" unique_id=850103496]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Water gives a burning status eggect that slows movement speed. The fish and the cucumber ammo have this effect"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Poison" type="PanelContainer" parent="CanvasLayer/Elements/VBoxContainer" unique_id=809877135]
+custom_minimum_size = Vector2(96, 300)
+layout_mode = 2
+theme = ExtResource("2_omtrn")
+theme_override_styles/panel = SubResource("StyleBoxTexture_boubs")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Elements/VBoxContainer/Poison" unique_id=521734787]
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(200, -1)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Elements/VBoxContainer/Poison/VBoxContainer" unique_id=126644361]
+custom_maximum_size = Vector2(-1, 64)
+layout_mode = 2
+texture = ExtResource("34_gyc06")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="CanvasLayer/Elements/VBoxContainer/Poison/VBoxContainer" unique_id=1611589870]
+layout_mode = 2
+text = "Poison"
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/Elements/VBoxContainer/Poison/VBoxContainer" unique_id=1501702709]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Fire gives a poisened status effect that deals low damage over a long period of time. The bee and the radish ammo have this effect"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Earth" type="PanelContainer" parent="CanvasLayer/Elements/VBoxContainer" unique_id=1866554695]
+custom_minimum_size = Vector2(96, 300)
+layout_mode = 2
+theme = ExtResource("2_omtrn")
+theme_override_styles/panel = SubResource("StyleBoxTexture_boubs")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Elements/VBoxContainer/Earth" unique_id=1352315768]
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(200, -1)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Elements/VBoxContainer/Earth/VBoxContainer" unique_id=1120335278]
+custom_maximum_size = Vector2(-1, 64)
+layout_mode = 2
+texture = ExtResource("35_0uns8")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="CanvasLayer/Elements/VBoxContainer/Earth/VBoxContainer" unique_id=1578676625]
+layout_mode = 2
+text = "Earth"
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/Elements/VBoxContainer/Earth/VBoxContainer" unique_id=1138858527]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Fire gives a heavy status effect that slows fire rate. The snail and the potato ammo have this effect"
+horizontal_alignment = 1
+autowrap_mode = 2
 
 [node name="NightMap" parent="." unique_id=1018886322 instance=ExtResource("10_ap3ea")]
 visible = false
