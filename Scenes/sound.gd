@@ -10,6 +10,10 @@ func _ready() -> void:
 	effects.value_changed.connect(changeEffectVolume)
 	music.value =  remap(Inventory.music_volume, 1.0, 0.0, 100, 0)
 	music.value_changed.connect(changeMusicVolume)
+	bullet.toggled.connect(changeBulletEffects)
+	bullet.button_pressed = Inventory.bullet_effects
+	status.toggled.connect(changeStatusEffects)
+	status.button_pressed = Inventory.status_effects
 	pass # Replace with function body.
 
 

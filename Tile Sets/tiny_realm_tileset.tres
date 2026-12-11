@@ -179,16 +179,8 @@ outlines = Array[PackedVector2Array]([PackedVector2Array(8, -8, -3, -8, -3.5, 2.
 agent_radius = 0.0
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_j8i06"]
-vertices = PackedVector2Array(8, 8, -2.5, 8, -2.5, -8, 8, -8)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(-2.5, -8, 8, -8, 8, 8, -2.5, 8)])
-agent_radius = 0.0
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_nv4m5"]
-vertices = PackedVector2Array(8, 8, -2.5, 8, -2.5, -8, 8, -8)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(-2.5, -8, 8, -8, 8, 8, -2.5, 8)])
-agent_radius = 0.0
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_268v8"]
 vertices = PackedVector2Array(8, 8, -8, 8, -8, -4, 8, -4)
@@ -239,10 +231,6 @@ outlines = Array[PackedVector2Array]([PackedVector2Array(4, -8, -8, -8, -8, 2.5,
 agent_radius = 0.0
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_078yb"]
-vertices = PackedVector2Array(1.5, 8, -8, 8, -8, -8, 1.5, -8)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(1.5, -8, -8, -8, -8, 8, 1.5, 8)])
-agent_radius = 0.0
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_jrhtq"]
 vertices = PackedVector2Array(1.5, 8, -8, 8, -8, -8, 1.5, -8)

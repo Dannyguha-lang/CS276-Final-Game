@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://baavn13iukk6" path="res://Scripts/top_bar.gd" id="4_5m5cp"]
 [ext_resource type="Script" uid="uid://dxbm6qk22feaq" path="res://Scripts/inventory_item_view.gd" id="5_3fw17"]
 [ext_resource type="Theme" uid="uid://c0qo3xv6d38qo" path="res://Art/wood_ui/wood_theme.tres" id="5_3i8hu"]
+[ext_resource type="Texture2D" uid="uid://cm0lsa3ved38v" path="res://Art/wood_ui/textures/board_panel.png" id="5_4p2f8"]
 [ext_resource type="Script" uid="uid://id84byrnd7d2" path="res://Scripts/planting_minigame.gd" id="5_trb1n"]
 [ext_resource type="Script" uid="uid://bjwcmpmn1hjwl" path="res://Scripts/fisherman.gd" id="6_3fw17"]
 [ext_resource type="Script" uid="uid://do4yvhkau0res" path="res://Scripts/shopkeeper.gd" id="7_3fw17"]
@@ -38,6 +39,14 @@
 [ext_resource type="Texture2D" uid="uid://c5fnj5oynfplo" path="res://Art/Enemy sprites/fish_epic.png" id="29_3i8hu"]
 [ext_resource type="Texture2D" uid="uid://dfhuhnltp2nqx" path="res://Art/Enemy sprites/fish_legendary.png" id="30_4p2f8"]
 [ext_resource type="Script" uid="uid://dlmggl2e817sk" path="res://Scenes/statuskeeper.gd" id="36_4p2f8"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rui8l"]
+texture = ExtResource("5_4p2f8")
+texture_margin_left = 6.0
+texture_margin_top = 12.0
+texture_margin_right = 6.0
+texture_margin_bottom = 26.0
+axis_stretch_vertical = 1
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7ys1n"]
 load_path = "res://.godot/imported/tileset.png-d8d0a97090e6d35817ee744c453cdafd.ctex"
@@ -88,16 +97,17 @@ theme_override_colors/font_color = Color(0, 0.5764706, 0, 1)
 theme_override_font_sizes/font_size = 26
 
 [node name="PromptBar" type="PanelContainer" parent="UI" unique_id=1247134983]
-custom_minimum_size = Vector2(520, 48)
-offset_left = 508.0
+custom_minimum_size = Vector2(320, 48)
+offset_left = 637.0
 offset_top = 97.0
-offset_right = 1028.0
-offset_bottom = 195.0
+offset_right = 957.0
+offset_bottom = 153.0
 theme = ExtResource("5_3i8hu")
+theme_override_styles/panel = SubResource("StyleBoxTexture_rui8l")
 
 [node name="Prompt" type="Label" parent="UI/PromptBar" unique_id=1993687221]
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 14
 text = "Move closer to a farm plot"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -289,10 +299,6 @@ theme_override_constants/separation = 20
 layout_mode = 2
 text = "Controls
 "
-
-[node name="Display" type="Button" parent="UI/UIRoot/Settings/HBoxContainer/Buttons" unique_id=1223445205]
-layout_mode = 2
-text = "Display"
 
 [node name="Sound&Effects" type="Button" parent="UI/UIRoot/Settings/HBoxContainer/Buttons" unique_id=655527272]
 layout_mode = 2

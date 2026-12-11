@@ -1,6 +1,5 @@
 extends PanelContainer
 @onready var controls = $HBoxContainer/Buttons/Controls
-@onready var display = $HBoxContainer/Buttons/Display
 @onready var sound = $"HBoxContainer/Buttons/Sound&Effects"
 @onready var main = $HBoxContainer/Buttons/Main
 @onready var contents = $HBoxContainer/ScrollContainer

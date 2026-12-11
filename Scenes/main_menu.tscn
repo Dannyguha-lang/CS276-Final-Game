@@ -184,11 +184,6 @@ custom_minimum_size = Vector2(0, 62)
 layout_mode = 2
 text = "Controls"
 
-[node name="Display" type="Button" parent="UI/UIRoot/Settings/HBoxContainer/Buttons" unique_id=478755206]
-custom_minimum_size = Vector2(0, 62)
-layout_mode = 2
-text = "Display"
-
 [node name="Sound&Effects" type="Button" parent="UI/UIRoot/Settings/HBoxContainer/Buttons" unique_id=1291181069]
 custom_minimum_size = Vector2(0, 62)
 layout_mode = 2
@@ -265,7 +260,7 @@ theme_override_constants/separation = 2
 [node name="Title" type="Label" parent="UI/Menu/MarginContainer/VBoxContainer/Header/TitleSign/Text" unique_id=882370404]
 layout_mode = 2
 theme_type_variation = &"TitleLabel"
-text = "Game Title"
+text = "Moonlit Harvest"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -372,10 +367,10 @@ text = "Quit"
 [node name="Credits" type="PanelContainer" parent="UI" unique_id=1483751231]
 texture_filter = 1
 custom_minimum_size = Vector2(380, 0)
-offset_left = 1020.0
-offset_top = 230.0
-offset_right = 1400.0
-offset_bottom = 560.0
+offset_left = 1115.0
+offset_top = 142.0
+offset_right = 1495.0
+offset_bottom = 822.0
 theme = ExtResource("1_wood")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/Credits" unique_id=1600608848]
@@ -397,29 +392,35 @@ autowrap_mode = 2
 [node name="credit2" type="Label" parent="UI/Credits/VBoxContainer" unique_id=1497939510]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
-text = "Farming Assets:"
+text = "Farming Assets: Cozy Harvest Pack, maherpixel.itch.io"
 autowrap_mode = 2
 
 [node name="credit3" type="Label" parent="UI/Credits/VBoxContainer" unique_id=482642151]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
-text = "Fishing Assets:"
+text = "Fishing Assets: Cozy Fishing Pack, https://shubibubi.itch.io/cozy-fishing"
+autowrap_mode = 2
+
+[node name="credit7" type="Label" parent="UI/Credits/VBoxContainer" unique_id=109084044]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Element Assets: Slobbot Pixel Quest: https://coffee-beans-studio.itch.io/pixel-art-status-effect-icons-640-items; Coffee Bean Studios, https://coffee-beans-studio.itch.io/pixel-art-status-effect-icons-640-items"
 autowrap_mode = 2
 
 [node name="credit4" type="Label" parent="UI/Credits/VBoxContainer" unique_id=754055]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
-text = "Weapon Assets:"
+text = "Weapon Assets: Kenney's Assets, kenney.nl"
 autowrap_mode = 2
 
 [node name="credit5" type="Label" parent="UI/Credits/VBoxContainer" unique_id=1244407209]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
-text = "Music:"
+text = "Music: CC0 1.0 opengameart, https://opengameart.org/content/flowerbed-fields-loop,https://opengameart.org/content/8bit-action-miniboss-battle,https://opengameart.org/content/cozy-puzzle-stage-select, https://opengameart.org/content/gone-fishin"
 autowrap_mode = 2
 
 [node name="credit6" type="Label" parent="UI/Credits/VBoxContainer" unique_id=398670884]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
-text = "Sound Effects:"
+text = "Sound Effects: Kenneys Assets, https://kenney.nl/; Cozy farm SFX, https://hiimspaceyyy.itch.io/cozy-farm-sfx"
 autowrap_mode = 2

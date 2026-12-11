@@ -46,6 +46,9 @@ var effect_volume := 1.0:
 
 var status_effects = true
 var bullet_effects = true
+
+var current_levels:Dictionary = {"Max Health":0,"Speed":0,"Luck":0,"Regen":0,}
+
 func resetInventory():
 	seeds = {"tomato":10,"cucumber":10,"corn":10,"pumpkin":10,"onion":10,"chilli":10,"radish":10,"potato":10,"carrot":10}
 	ammo = {"tomato":10000,"cucumber":10000,"corn":100000,"pumpkin":100000,"onion":10000,"chilli":100000,"radish":100000,"potato":100000,"carrot":1000000}
@@ -61,6 +64,7 @@ func resetInventory():
 	
 	coins = 0
 	current_cycle = 0
+	current_levels = {"Max Health":0,"Speed":0,"Luck":0,"Regen":0,}
 
 func heal():
 	if useFish(selected_fish,1):
@@ -76,6 +80,7 @@ func heal():
 func addFish(catch,rarity):
 	if catch == "fish":
 		fish[rarity] += 1
+		get_tree().current_scene.get_node("UI/SideBar2/FishButtons").updateType(rarity,fish[rarity])
 	else:
 		createNewGun(catch,rarity)
 
