@@ -79,6 +79,12 @@ func _process(delta: float) -> void:
 	_update_icons()
 
 func _update_icons() -> void:
+	if not Inventory.status_effects:
+		for icon in icons:
+			if is_instance_valid(icons[icon]):
+				icons[icon].visible = false
+		return
+		
 	var active_statuses = {"fire": fire_time > 0, "poison": poison_time > 0, "water": water_time > 0, "earth": earth_time > 0,}
 	
 	var visible_sprites: Array[Sprite2D] = []

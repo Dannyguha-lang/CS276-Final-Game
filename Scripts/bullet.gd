@@ -1,5 +1,7 @@
 extends Area2D
 
+const explosion_texture = preload("res://Art/Status/explosion_04.png")
+
 @export var damage: float = 0.0
 @export var element_type: String = "none"
 @onready var sprite: Sprite2D = $Sprite2D
@@ -60,6 +62,7 @@ func _on_body_entered(body: Node2D) -> void:
 	
 		if aoe:
 			_trigger_aoe_explosion()
+			spawn_aoe_visual()
 		
 		# Makes it so the children of a split bullet don't continue to split
 		if splits and not is_split_child:
@@ -104,3 +107,23 @@ func _trigger_seed_split() -> void:
 		shrapnel.is_split_child = true 
 		get_tree().current_scene.call_deferred("add_child", shrapnel)
 		
+func spawn_aoe_visual() -> void:
+	if not Inventory.bullet_effects:
+		return
+		
+	var sprite = Sprite2D.new()
+	sprite.texture = explosion_texture
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sprite.global_position = global_position
+	sprite.z_index = 10
+	sprite.modulate = Color(1.0, 1.0, 1.0, 0.3)
+	
+
+	sprite.scale = Vector2(8, 8)
+	
+	get_tree().current_scene.add_child(sprite)
+	
+	var tween := sprite.create_tween()
+	tween.tween_property(sprite, "scale", Vector2(1.0, 1.0), 0.15)
+	tween.tween_property(sprite, "modulate:a", 0.0, 0.15)
+	tween.tween_callback(sprite.queue_free)

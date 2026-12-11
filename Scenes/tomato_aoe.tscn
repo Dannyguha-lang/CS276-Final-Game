@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://ct1ntx1lrmys0"]
+
+[ext_resource type="Texture2D" uid="uid://bw3wlq0kddoqp" path="res://Art/Status/explosion_04.png" id="1_r54iq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_o3nmk"]
+
+[node name="TomatoAoe" type="Area2D" unique_id=1078593613]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1354804975]
+modulate = Color(1, 1, 1, 0.627451)
+self_modulate = Color(1, 1, 1, 0.627451)
+texture_filter = 1
+texture = ExtResource("1_r54iq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=614784835]
+shape = SubResource("CircleShape2D_o3nmk")
