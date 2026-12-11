@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://bfxswhguj7ifj"]
+
+[ext_resource type="Script" uid="uid://dy5co4ae4l614" path="res://Scenes/sound.gd" id="1_djale"]
+
+[node name="Sound" type="VBoxContainer" unique_id=661212243]
+theme_override_constants/separation = 20
+script = ExtResource("1_djale")
+
+[node name="Title" type="Label" parent="." unique_id=591976267]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Sound"
+horizontal_alignment = 1
+
+[node name="Effect" type="HBoxContainer" parent="." unique_id=831825373]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="Effect" unique_id=1667103477]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Effect Volume"
+
+[node name="Volume" type="HSlider" parent="Effect" unique_id=719180031]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+value = 100.0
+
+[node name="Music" type="HBoxContainer" parent="." unique_id=630082724]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="Music" unique_id=1057726566]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Music Volume"
+
+[node name="Volume" type="HSlider" parent="Music" unique_id=538349660]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+value = 100.0
+
+[node name="Title2" type="Label" parent="." unique_id=617781585]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Effects"
+horizontal_alignment = 1
+
+[node name="Bullet" type="HBoxContainer" parent="." unique_id=2101278274]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="Bullet" unique_id=873243294]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Bullet Effects"
+
+[node name="Toggle" type="CheckButton" parent="Bullet" unique_id=1648724561]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="Status" type="HBoxContainer" parent="." unique_id=1638234788]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="Status" unique_id=1741607171]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Status Effects"
+
+[node name="Toggle" type="CheckButton" parent="Status" unique_id=1257373219]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2

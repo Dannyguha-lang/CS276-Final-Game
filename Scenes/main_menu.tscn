@@ -4,7 +4,7 @@
 [ext_resource type="Theme" uid="uid://c0qo3xv6d38qo" path="res://Art/wood_ui/wood_theme.tres" id="1_wood"]
 [ext_resource type="Script" uid="uid://bqaua8ecgq7gw" path="res://Scripts/menu.gd" id="3_1ehe0"]
 [ext_resource type="Script" uid="uid://oai7k0w5oanp" path="res://Scripts/settings.gd" id="4_n45e2"]
-[ext_resource type="Script" uid="uid://dy5co4ae4l614" path="res://Scenes/sound.gd" id="5_16hvj"]
+[ext_resource type="PackedScene" uid="uid://bfxswhguj7ifj" path="res://Scenes/sound.tscn" id="5_16hvj"]
 [ext_resource type="PackedScene" uid="uid://drooph4q0kxfw" path="res://Scenes/contents_controls.tscn" id="5_opfnp"]
 [ext_resource type="Texture2D" uid="uid://xbs85lntq4p2" path="res://Art/wood_ui/textures/rope.png" id="6_rope"]
 [ext_resource type="Texture2D" uid="uid://b88n8pb8f5bn4" path="res://Art/wood_ui/textures/icon_play.png" id="7_play"]
@@ -162,6 +162,7 @@ offset_right = 1128.0
 offset_bottom = 640.0
 script = ExtResource("4_n45e2")
 controls_scene = ExtResource("5_opfnp")
+sound_scene = ExtResource("5_16hvj")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="UI/UIRoot/Settings" unique_id=1482886331]
 layout_mode = 2
@@ -203,77 +204,6 @@ text = "Main Menu"
 custom_minimum_size = Vector2(320, 0)
 layout_mode = 2
 horizontal_scroll_mode = 0
-
-[node name="Sound" type="VBoxContainer" parent="UI/UIRoot/Settings/HBoxContainer/ScrollContainer" unique_id=510085775]
-layout_mode = 2
-theme_override_constants/separation = 20
-script = ExtResource("5_16hvj")
-
-[node name="Title" type="Label" parent="UI/UIRoot/Settings/HBoxContainer/ScrollContainer/Sound" unique_id=1339517630]
-layout_mode = 2
-theme_override_font_sizes/font_size = 30
-text = "Sound"
-horizontal_alignment = 1
-
-[node name="Effect" type="HBoxContainer" parent="UI/UIRoot/Settings/HBoxContainer/ScrollContainer/Sound" unique_id=1970781293]
-layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="Label" type="Label" parent="UI/UIRoot/Settings/HBoxContainer/ScrollContainer/Sound/Effect" unique_id=184527451]
-custom_minimum_size = Vector2(150, 0)
-layout_mode = 2
-text = "Effect Volume"
-
-[node name="Volume" type="HSlider" parent="UI/UIRoot/Settings/HBoxContainer/ScrollContainer/Sound/Effect" unique_id=1454195010]
-custom_minimum_size = Vector2(200, 0)
-layout_mode = 2
-value = 100.0
-
-[node name="Music" type="HBoxContainer" parent="UI/UIRoot/Settings/HBoxContainer/ScrollContainer/Sound" unique_id=188546603]
-layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="Label" type="Label" parent="UI/UIRoot/Settings/HBoxContainer/ScrollContainer/Sound/Music" unique_id=852955139]
-custom_minimum_size = Vector2(150, 0)
-layout_mode = 2
-text = "Music Volume"
-
-[node name="Volume" type="HSlider" parent="UI/UIRoot/Settings/HBoxContainer/ScrollContainer/Sound/Music" unique_id=1037145862]
-custom_minimum_size = Vector2(200, 0)
-layout_mode = 2
-value = 100.0
-
-[node name="Title2" type="Label" parent="UI/UIRoot/Settings/HBoxContainer/ScrollContainer/Sound" unique_id=1031104716]
-layout_mode = 2
-theme_override_font_sizes/font_size = 30
-text = "Effects"
-horizontal_alignment = 1
-
-[node name="Bullet" type="HBoxContainer" parent="UI/UIRoot/Settings/HBoxContainer/ScrollContainer/Sound" unique_id=223072245]
-layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="Label" type="Label" parent="UI/UIRoot/Settings/HBoxContainer/ScrollContainer/Sound/Bullet" unique_id=147228870]
-custom_minimum_size = Vector2(150, 0)
-layout_mode = 2
-text = "Bullet Effects"
-
-[node name="Toggle" type="CheckButton" parent="UI/UIRoot/Settings/HBoxContainer/ScrollContainer/Sound/Bullet" unique_id=1713867952]
-custom_minimum_size = Vector2(200, 0)
-layout_mode = 2
-
-[node name="Status" type="HBoxContainer" parent="UI/UIRoot/Settings/HBoxContainer/ScrollContainer/Sound" unique_id=914111458]
-layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="Label" type="Label" parent="UI/UIRoot/Settings/HBoxContainer/ScrollContainer/Sound/Status" unique_id=9488434]
-custom_minimum_size = Vector2(150, 0)
-layout_mode = 2
-text = "Status Effects"
-
-[node name="Toggle" type="CheckButton" parent="UI/UIRoot/Settings/HBoxContainer/ScrollContainer/Sound/Status" unique_id=781112217]
-custom_minimum_size = Vector2(200, 0)
-layout_mode = 2
 
 [node name="Menu" type="PanelContainer" parent="UI" unique_id=283551056]
 texture_filter = 1

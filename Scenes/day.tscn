@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://c4snqh5worwrd" path="res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/08_onion/onion_produce_normal.png" id="12_nhfe3"]
 [ext_resource type="Script" uid="uid://oai7k0w5oanp" path="res://Scripts/settings.gd" id="13_p32yx"]
 [ext_resource type="Texture2D" uid="uid://b7loimo5grd7o" path="res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/10_red_chili/red_chili_produce_normal.png" id="13_x3w7q"]
+[ext_resource type="PackedScene" uid="uid://bfxswhguj7ifj" path="res://Scenes/sound.tscn" id="14_3i8hu"]
 [ext_resource type="Script" uid="uid://c62xqd3hrusy1" path="res://Scenes/status.gd" id="14_ar2dm"]
 [ext_resource type="Texture2D" uid="uid://c03adaljx38eu" path="res://Art/cozy_harvest_crops_pack_v1.1/individual_crops_16.16/13_purple_radish/purple_radish_produce_normal.png" id="14_t7cpd"]
 [ext_resource type="PackedScene" uid="uid://drooph4q0kxfw" path="res://Scenes/contents_controls.tscn" id="14_xwu1r"]
@@ -274,6 +275,7 @@ offset_right = 312.0
 offset_bottom = 226.0
 script = ExtResource("13_p32yx")
 controls_scene = ExtResource("14_xwu1r")
+sound_scene = ExtResource("14_3i8hu")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="UI/UIRoot/Settings" unique_id=1115784161]
 layout_mode = 2
@@ -896,6 +898,7 @@ horizontal_alignment = 2
 vertical_alignment = 1
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=971847733]
+z_index = 1
 position = Vector2(4, 85)
 collision_mask = 3
 script = ExtResource("19_nhfe3")

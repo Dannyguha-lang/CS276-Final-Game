@@ -17,7 +17,12 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
-
+func changeBulletEffects(value):
+	Inventory.bullet_effects = value
+	
+func changeStatusEffects(value):
+	Inventory.status_effects = value
+	
 func changeEffectVolume(value: float) -> void:
 	Inventory.effect_volume = remap(value, 100, 0, 1.0, 0.0)
 

@@ -44,6 +44,8 @@ var effect_volume := 1.0:
 		effect_volume = clampf(value, 0.0, 1.0)
 		effect_volume_changed.emit()
 
+var status_effects = true
+var bullet_effects = true
 func resetInventory():
 	seeds = {"tomato":10,"cucumber":10,"corn":10,"pumpkin":10,"onion":10,"chilli":10,"radish":10,"potato":10,"carrot":10}
 	ammo = {"tomato":10000,"cucumber":10000,"corn":100000,"pumpkin":100000,"onion":10000,"chilli":100000,"radish":100000,"potato":100000,"carrot":1000000}

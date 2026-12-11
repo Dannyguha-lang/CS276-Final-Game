@@ -5,6 +5,7 @@ extends PanelContainer
 @onready var main = $HBoxContainer/Buttons/Main
 @onready var contents = $HBoxContainer/ScrollContainer
 @export var controls_scene:PackedScene
+@export var sound_scene:PackedScene
 @onready var fishing = get_node_or_null("../FishingMinigame")
 @onready var shop = get_node_or_null("../Shop")
 @onready var inventory = get_node_or_null("../Inventory")
@@ -14,6 +15,7 @@ var currentType = "None"
 func _ready() -> void:
 	hide()
 	controls.pressed.connect(changeContents.bind("controls"))
+	sound.pressed.connect(changeContents.bind("sound"))
 	main.pressed.connect(goToMenu)
 	pass # Replace with function body.
 
@@ -47,6 +49,12 @@ func changeContents(type):
 			for n in contents.get_children():
 				n.queue_free()
 			var new_con = controls_scene.instantiate()
+			contents.add_child(new_con)
+			currentType = type
+		"sound":
+			for n in contents.get_children():
+				n.queue_free()
+			var new_con = sound_scene.instantiate()
 			contents.add_child(new_con)
 			currentType = type
 		"None":

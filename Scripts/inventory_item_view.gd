@@ -125,10 +125,10 @@ func changeItem(item,image,iamount,value, id,type):
 		equip_item.disabled = false
 	if id == -1:
 		item_sell.disabled = true
-	if id == Player.equipped_weapon:
+	if id == Player.equipped_weapon and type == "weapons":
 		equip_item.disabled = true
-	if id == Player.equipped_hoe:
+	if id == Player.equipped_hoe and type =="hoes":
 		equip_item.disabled = true
-	if id == Player.equipped_rod:
+	if id == Player.equipped_rod and type == "rods":
 		equip_item.disabled = true
 	show()
