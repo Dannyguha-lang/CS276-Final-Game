@@ -15,7 +15,7 @@ const DIFFICULTIES := ["Easy", "Normal", "Hard", "Hardcore"]
 @onready var settings_button: Button = $MarginContainer/VBoxContainer/Settings
 @onready var credits: PanelContainer = $"../Credits"
 @onready var settings: PanelContainer = $"../UIRoot/Settings"
-
+@onready var highScores: PanelContainer = $"../HighScores"
 var difficulty_index := 0
 
 func _ready() -> void:
@@ -33,7 +33,14 @@ func _ready() -> void:
 	difficulty_index = maxi(DIFFICULTIES.find(Difficulty.difficulty), 0)
 	difficulty_value.text = DIFFICULTIES[difficulty_index]
 	start.grab_focus()
+	setHighScores()
 
+func setHighScores():
+	$"../HighScores/VBox/easy".text = "Easy: " + str(Inventory.high_scores["Easy"])
+	$"../HighScores/VBox/normal".text = "Normal: " + str(Inventory.high_scores["Normal"])
+	$"../HighScores/VBox/hard".text = "Hard: " + str(Inventory.high_scores["Hard"])
+	$"../HighScores/VBox/hardcore".text = "Hardcore: " + str(Inventory.high_scores["Hardcore"])
+	
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("settings"):
 		toggleMenu()
@@ -55,6 +62,7 @@ func _on_credits_pressed() -> void:
 	
 func toggleMenu():
 	visible = not visible
+	highScores.visible = not highScores.visible
 	if visible:
 		start.grab_focus()
 

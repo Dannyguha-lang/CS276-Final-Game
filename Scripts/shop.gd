@@ -20,7 +20,6 @@ func openShop():
 
 func buyUpgrade(id):
 	var money = Inventory.getCoins()
-	print(id)
 	if id not in upgrades:
 		return false
 	var upgrade = upgrades[id]

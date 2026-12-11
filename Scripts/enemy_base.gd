@@ -134,7 +134,6 @@ func takeDamage(amount: float, attack_element := "none") -> void:
 		)
 		
 func apply_knockback(force: Vector2) -> void:
-	print("knocked back", force)
 	velocity = force
 	move_and_slide()
 	get_tree().create_timer(0.2).timeout.connect(func(): velocity = Vector2.ZERO)

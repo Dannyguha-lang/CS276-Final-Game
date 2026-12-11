@@ -1099,7 +1099,7 @@ theme = ExtResource("2_omtrn")
 [node name="Label" type="Label" parent="CanvasLayer/Enemies/EnemyIntro" unique_id=736668015]
 custom_maximum_size = Vector2(400, -1)
 layout_mode = 2
-text = "Enemies will appear during the nights. Some are melee while others are ranged. In addition, some mobs will deal elementel status effects"
+text = "Enemies will appear during the nights. Some are melee while others are ranged. In addition, some mobs will deal elementel status effects. In hard mode and above, enemies have a chance to instead aim for you farming plots so you must be careful to defend them properly"
 autowrap_mode = 2
 
 [node name="Enemy1" type="CharacterBody2D" parent="CanvasLayer/Enemies" unique_id=591577777]
