@@ -105,7 +105,7 @@ func shoot() -> void:
 
 		target_dir = target_dir.rotated(random_spread)
 
-		bullet.global_position = global_position
+		bullet.global_position = global_position + target_dir * 15
 		bullet.direction = target_dir
 		bullet.rotation = target_dir.angle()
 			
