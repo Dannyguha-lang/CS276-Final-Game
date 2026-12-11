@@ -424,3 +424,72 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 16
 text = "Sound Effects: Kenneys Assets, https://kenney.nl/; Cozy farm SFX, https://hiimspaceyyy.itch.io/cozy-farm-sfx"
 autowrap_mode = 2
+
+[node name="Ropes" type="MarginContainer" parent="UI" unique_id=1297874538]
+offset_left = 75.0
+offset_right = 227.0
+offset_bottom = 90.0
+theme_override_constants/margin_left = 70
+theme_override_constants/margin_right = 70
+
+[node name="Row" type="HBoxContainer" parent="UI/Ropes" unique_id=1358252378]
+layout_mode = 2
+theme_override_constants/separation = 100
+
+[node name="Rope1" type="TextureRect" parent="UI/Ropes/Row" unique_id=1515289189]
+custom_minimum_size = Vector2(6, 90)
+layout_mode = 2
+texture = ExtResource("6_rope")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Gap" type="Control" parent="UI/Ropes/Row" unique_id=726868864]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Rope2" type="TextureRect" parent="UI/Ropes/Row" unique_id=1527425294]
+custom_minimum_size = Vector2(6, 90)
+layout_mode = 2
+texture = ExtResource("6_rope")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="HighScores" type="PanelContainer" parent="UI" unique_id=1564668445]
+texture_filter = 1
+custom_minimum_size = Vector2(380, 0)
+offset_left = 72.0
+offset_top = 82.0
+offset_right = 452.0
+offset_bottom = 425.0
+theme = ExtResource("1_wood")
+
+[node name="VBox" type="VBoxContainer" parent="UI/HighScores" unique_id=278224802]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="UI/HighScores/VBox" unique_id=225649371]
+layout_mode = 2
+theme_type_variation = &"HeaderLabel"
+text = "High Scores"
+horizontal_alignment = 1
+
+[node name="easy" type="Label" parent="UI/HighScores/VBox" unique_id=1152530138]
+layout_mode = 2
+text = "Easy: 0"
+autowrap_mode = 2
+
+[node name="normal" type="Label" parent="UI/HighScores/VBox" unique_id=753632031]
+layout_mode = 2
+text = "Normal: 0"
+autowrap_mode = 2
+
+[node name="hard" type="Label" parent="UI/HighScores/VBox" unique_id=1876471884]
+layout_mode = 2
+text = "Hard: 0"
+autowrap_mode = 2
+
+[node name="hardcore" type="Label" parent="UI/HighScores/VBox" unique_id=1413354593]
+layout_mode = 2
+text = "Hardcore: 0"
+autowrap_mode = 2

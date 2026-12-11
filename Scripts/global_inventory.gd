@@ -23,6 +23,7 @@ var fire_range = {"common":1.0,"uncommon":1.25,"rare":1.5,"epic":1.75,"legendary
 var current_id = 0
 const rarity_colours := {"common":"#b9b4b0","uncommon":"#8bcb27","rare":"#3b9bf0","epic":"#b05cf0","legendary":"#f2c230"}
 var heal_values = {"common":2,"uncommon":4,"rare":10,"epic":20,"legendary":40}
+var high_scores = {"Easy":0,"Normal":0,"Hard":0,"Hardcore":0}
 
 var hoes = {}
 var hoe_id = 0
@@ -171,6 +172,8 @@ func updateCoins(amount):
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func addCycle():
 	current_cycle += 1
+	if current_cycle > high_scores[Difficulty.difficulty]:
+		high_scores[Difficulty.difficulty] = current_cycle
 	
 func spawnLoot():
 	var rng = randf()

@@ -196,7 +196,6 @@ func _on_harvested(crop_type: String, bonus: int) -> void:
 
 	show_status("Harvested %s! +%d Ammo" % [crop_type.capitalize(), amount])
 
-	print("Harvested ", crop_type, ": +", amount, " ammo")
 
 func show_status(message: String) -> void:
 	status_text = message

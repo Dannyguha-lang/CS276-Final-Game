@@ -18,7 +18,6 @@ func _ready() -> void:
 	add_child(music_player)
 	music_player.volume_db = _music_db()
 	music_player.finished.connect(_on_music_finished)
-	print("music_volume=", Inventory.music_volume, "  player db=", music_player.volume_db)
 	minigame_player = AudioStreamPlayer.new()
 	add_child(minigame_player)
 	minigame_player.volume_db = _music_db()

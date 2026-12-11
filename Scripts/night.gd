@@ -17,7 +17,6 @@ func turnDay():
 	FarmingState.save_farm_state()
 	
 	Inventory.addCycle()
-	print(Inventory.current_cycle)
 	$EnemySpawner.stopTimer()
 	for enemy in get_tree().get_nodes_in_group("enemy"):
 		enemy.queue_free()
