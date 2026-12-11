@@ -1,0 +1,26 @@
+extends VBoxContainer
+@onready var effects = $Effect/Volume
+@onready var music = $Music/Volume
+@onready var bullet = $Bullet/Toggle
+@onready var status = $Status/Toggle
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	effects.value =  remap(Inventory.effect_volume, 1.0, 0.0, 100, 0)
+	effects.value_changed.connect(changeEffectVolume)
+	music.value =  remap(Inventory.music_volume, 1.0, 0.0, 100, 0)
+	music.value_changed.connect(changeMusicVolume)
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
+
+func changeEffectVolume(value: float) -> void:
+	Inventory.effect_volume = remap(value, 100, 0, 1.0, 0.0)
+
+func changeMusicVolume(value: float) -> void:
+	Inventory.music_volume = remap(value, 100, 0, 1.0, 0.0)
+	print(Inventory.music_volume)

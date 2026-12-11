@@ -5,16 +5,29 @@ var music_player: AudioStreamPlayer
 var minigame_player: AudioStreamPlayer
 
 
+const MUSIC_FULL_DB := -20.0
+
+func _music_db() -> float:
+	if Inventory.music_volume <= 0.001:
+		return -80.0                                   # effectively muted
+	return MUSIC_FULL_DB + linear_to_db(Inventory.music_volume)
+
 func _ready() -> void:
+	Inventory.music_volume_changed.connect(update_music_volume)
 	music_player = AudioStreamPlayer.new()
 	add_child(music_player)
-	music_player.volume_db = -20.0
+	music_player.volume_db = _music_db()
 	music_player.finished.connect(_on_music_finished)
-
+	print("music_volume=", Inventory.music_volume, "  player db=", music_player.volume_db)
 	minigame_player = AudioStreamPlayer.new()
 	add_child(minigame_player)
-	minigame_player.volume_db = -20.0
+	minigame_player.volume_db = _music_db()
 	minigame_player.finished.connect(_on_minigame_finished)
+
+
+func update_music_volume() -> void:
+	music_player.volume_db = _music_db()
+	minigame_player.volume_db = _music_db()
 
 
 func play_music(path: String) -> void:
@@ -85,8 +98,13 @@ func play_sfx(
 	var sfx_player := AudioStreamPlayer.new()
 	add_child(sfx_player)
 
+	var gain: float = volume * Inventory.effect_volume     
+	if gain <= 0.001:
+		sfx_player.queue_free()                           
+		return
+
 	sfx_player.stream = load(path)
-	sfx_player.volume_db = volume
+	sfx_player.volume_db = linear_to_db(gain)              
 	sfx_player.pitch_scale = pitch
 	sfx_player.finished.connect(sfx_player.queue_free)
 	sfx_player.play()

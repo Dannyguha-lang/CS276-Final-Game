@@ -36,23 +36,23 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ig4sm"]
 size = Vector2(18, 25)
 
+[sub_resource type="Gradient" id="Gradient_t1olt"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_t1olt"]
+gradient = SubResource("Gradient_t1olt")
+width = 128
+height = 128
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_t1olt"]
 
 [node name="Night" type="Node2D" unique_id=96747280]
 script = ExtResource("1_gkxo8")
 
 [node name="NightMap" parent="." unique_id=1018886322 instance=ExtResource("2_udoo7")]
-
-[node name="Map" type="Node2D" parent="." unique_id=533463417]
-visible = false
-
-[node name="Background" type="TileMapLayer" parent="Map" unique_id=2090902437]
-
-[node name="Decorations" type="TileMapLayer" parent="Map" unique_id=640230540]
-
-[node name="WaterCollision" type="StaticBody2D" parent="Map" unique_id=1432661106]
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Map/WaterCollision" unique_id=376493898]
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1171606268]
 position = Vector2(4, 85)
@@ -66,6 +66,14 @@ shape = SubResource("RectangleShape2D_ig4sm")
 [node name="Player Sprite" type="Sprite2D" parent="Player" unique_id=2073896314]
 texture = ExtResource("4_7g1oc")
 
+[node name="Lamp1" type="PointLight2D" parent="Player" unique_id=105355890]
+position = Vector2(1, 2)
+scale = Vector2(1, 1.2724754)
+color = Color(1, 0.82, 0.5, 1)
+energy = 0.5
+texture = SubResource("GradientTexture2D_t1olt")
+texture_scale = 0.2
+
 [node name="EnemySpawner" type="Node2D" parent="." unique_id=142050909]
 script = ExtResource("1_hurcf")
 enemy_base = ExtResource("3_ckpq3")
@@ -78,8 +86,10 @@ enemy_base = ExtResource("3_ckpq3")
 
 [node name="Top Bar" type="PanelContainer" parent="UI" unique_id=27883663]
 custom_minimum_size = Vector2(1536, 96)
-offset_right = 1536.0
-offset_bottom = 96.0
+offset_left = 1.0
+offset_right = 1537.0
+offset_bottom = 106.0
+theme = ExtResource("15_gtuhl")
 script = ExtResource("7_ayv6d")
 
 [node name="Bar List" type="HBoxContainer" parent="UI/Top Bar" unique_id=931801163]
@@ -104,13 +114,14 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0, 0.575928, 3.85046e-07, 1)
 theme_override_font_sizes/font_size = 26
 
-[node name="Prompt Bar" type="PanelContainer" parent="UI" unique_id=522766153]
+[node name="PromptBar" type="PanelContainer" parent="UI" unique_id=522766153]
 offset_left = 508.0
 offset_top = 104.0
 offset_right = 1028.0
 offset_bottom = 152.0
+theme = ExtResource("15_gtuhl")
 
-[node name="Prompt" type="Label" parent="UI/Prompt Bar" unique_id=1294073371]
+[node name="Prompt" type="Label" parent="UI/PromptBar" unique_id=1294073371]
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 horizontal_alignment = 1
@@ -125,71 +136,7 @@ offset_left = 444.0
 offset_top = 192.0
 offset_right = 1084.0
 offset_bottom = 704.0
-theme = ExtResource("1_cfpff")
-
-[node name="Inventory" type="PanelContainer" parent="UI/UIRoot" unique_id=1232738573]
-layout_mode = 0
-offset_right = 28.0
-offset_bottom = 24.0
-script = ExtResource("2_hndgf")
-
-[node name="InventoryContainer" type="HBoxContainer" parent="UI/UIRoot/Inventory" unique_id=2059192679]
-layout_mode = 2
-
-[node name="MainInventory" type="VBoxContainer" parent="UI/UIRoot/Inventory/InventoryContainer" unique_id=208962473]
-layout_mode = 2
-
-[node name="InventoryButtons" type="HBoxContainer" parent="UI/UIRoot/Inventory/InventoryContainer/MainInventory" unique_id=262474773]
-layout_mode = 2
-
-[node name="InventoryRows" type="VBoxContainer" parent="UI/UIRoot/Inventory/InventoryContainer/MainInventory" unique_id=277001827]
-layout_mode = 2
-
-[node name="CenterContainer" type="CenterContainer" parent="UI/UIRoot/Inventory/InventoryContainer" unique_id=2052685328]
-layout_mode = 2
-script = ExtResource("3_jhpr2")
-
-[node name="InventoryItemView" type="VBoxContainer" parent="UI/UIRoot/Inventory/InventoryContainer/CenterContainer" unique_id=1681628290]
-layout_mode = 2
-size_flags_horizontal = 3
-alignment = 1
-
-[node name="ItemImage" type="TextureRect" parent="UI/UIRoot/Inventory/InventoryContainer/CenterContainer/InventoryItemView" unique_id=1238329542]
-custom_minimum_size = Vector2(96, 96)
-layout_mode = 2
-expand_mode = 1
-stretch_mode = 4
-
-[node name="ItemName" type="Label" parent="UI/UIRoot/Inventory/InventoryContainer/CenterContainer/InventoryItemView" unique_id=718366674]
-layout_mode = 2
-text = "Name: "
-horizontal_alignment = 1
-
-[node name="ItemAmount" type="Label" parent="UI/UIRoot/Inventory/InventoryContainer/CenterContainer/InventoryItemView" unique_id=13639008]
-layout_mode = 2
-text = "Amount:"
-horizontal_alignment = 1
-
-[node name="ItemValue" type="Label" parent="UI/UIRoot/Inventory/InventoryContainer/CenterContainer/InventoryItemView" unique_id=1238088322]
-layout_mode = 2
-text = "Value:"
-horizontal_alignment = 1
-
-[node name="ItemDamage" type="Label" parent="UI/UIRoot/Inventory/InventoryContainer/CenterContainer/InventoryItemView" unique_id=1970124687]
-layout_mode = 2
-horizontal_alignment = 1
-
-[node name="ItemFire" type="Label" parent="UI/UIRoot/Inventory/InventoryContainer/CenterContainer/InventoryItemView" unique_id=381563397]
-layout_mode = 2
-horizontal_alignment = 1
-
-[node name="SellItem" type="Button" parent="UI/UIRoot/Inventory/InventoryContainer/CenterContainer/InventoryItemView" unique_id=2076919321]
-layout_mode = 2
-text = "Sell"
-
-[node name="Equip" type="Button" parent="UI/UIRoot/Inventory/InventoryContainer/CenterContainer/InventoryItemView" unique_id=928648768]
-layout_mode = 2
-text = "Equip"
+theme = ExtResource("15_gtuhl")
 
 [node name="Settings" type="PanelContainer" parent="UI/UIRoot" unique_id=458892661]
 layout_mode = 0
@@ -389,6 +336,83 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "Fishing Luck: 10"
 horizontal_alignment = 1
+
+[node name="Inventory" type="PanelContainer" parent="UI/UIRoot" unique_id=1156991421]
+layout_mode = 0
+offset_right = 28.0
+offset_bottom = 24.0
+script = ExtResource("2_hndgf")
+
+[node name="InventoryContainer" type="HBoxContainer" parent="UI/UIRoot/Inventory" unique_id=2055182414]
+layout_mode = 2
+
+[node name="MainInventory" type="VBoxContainer" parent="UI/UIRoot/Inventory/InventoryContainer" unique_id=1364366871]
+layout_mode = 2
+
+[node name="InventoryButtons" type="HBoxContainer" parent="UI/UIRoot/Inventory/InventoryContainer/MainInventory" unique_id=471726811]
+layout_mode = 2
+
+[node name="InventoryRows" type="VBoxContainer" parent="UI/UIRoot/Inventory/InventoryContainer/MainInventory" unique_id=1759084478]
+layout_mode = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="UI/UIRoot/Inventory/InventoryContainer" unique_id=993754981]
+layout_mode = 2
+script = ExtResource("3_jhpr2")
+
+[node name="InventoryItemView" type="VBoxContainer" parent="UI/UIRoot/Inventory/InventoryContainer/CenterContainer" unique_id=759763312]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="ItemImage" type="TextureRect" parent="UI/UIRoot/Inventory/InventoryContainer/CenterContainer/InventoryItemView" unique_id=1860710908]
+custom_minimum_size = Vector2(96, 96)
+custom_maximum_size = Vector2(96, 96)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 4
+
+[node name="ItemName" type="Label" parent="UI/UIRoot/Inventory/InventoryContainer/CenterContainer/InventoryItemView" unique_id=2102258189]
+layout_mode = 2
+text = "Name: "
+horizontal_alignment = 1
+
+[node name="ItemAmount" type="Label" parent="UI/UIRoot/Inventory/InventoryContainer/CenterContainer/InventoryItemView" unique_id=1152170894]
+layout_mode = 2
+text = "Amount:"
+horizontal_alignment = 1
+
+[node name="ItemValue" type="Label" parent="UI/UIRoot/Inventory/InventoryContainer/CenterContainer/InventoryItemView" unique_id=20310335]
+layout_mode = 2
+text = "Value:"
+horizontal_alignment = 1
+
+[node name="ItemDamage" type="Label" parent="UI/UIRoot/Inventory/InventoryContainer/CenterContainer/InventoryItemView" unique_id=1858426677]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="ItemFire" type="Label" parent="UI/UIRoot/Inventory/InventoryContainer/CenterContainer/InventoryItemView" unique_id=45487855]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="SellItem" type="Button" parent="UI/UIRoot/Inventory/InventoryContainer/CenterContainer/InventoryItemView" unique_id=844464244]
+layout_mode = 2
+text = "Sell"
+
+[node name="Equip" type="Button" parent="UI/UIRoot/Inventory/InventoryContainer/CenterContainer/InventoryItemView" unique_id=1403492036]
+layout_mode = 2
+text = "Equip"
+
+[node name="Hints" type="Label" parent="UI/UIRoot" unique_id=1675579254]
+layout_mode = 0
+offset_left = 474.0
+offset_top = 631.0
+offset_right = 1082.0
+offset_bottom = 661.0
+theme = ExtResource("15_gtuhl")
+theme_override_font_sizes/font_size = 15
+text = "WASD  Movement ·   E  Inventory  ·  Esc  Settings  ·  1-9  Ammo  ·  Click  Shoot  "
+horizontal_alignment = 2
+vertical_alignment = 1
 
 [node name="SideBar" type="PanelContainer" parent="UI" unique_id=589787249]
 custom_minimum_size = Vector2(88, 600)

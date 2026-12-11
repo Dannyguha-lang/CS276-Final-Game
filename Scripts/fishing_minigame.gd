@@ -60,7 +60,6 @@ func _process(delta: float) -> void:
 			prompt.show_status("Follow the pattern of the fish until it disappears")
 			t += delta
 			shadow.show()
-			#shadow.position = centre + pattern(t)
 			shadow.position = centre + current_pattern.get_position(t)
 			if t >= period * cycles_visible:
 				state = State.HIDDEN
@@ -122,7 +121,7 @@ func guess() -> void:
 	# Play water splash sound.
 	AudioManager.play_sfx("res://Audio/SFX/Fishing/water_splash.wav", -12.0, randf_range(0.95, 1.05))
 
-	target = centre + pattern(t)
+	target =  centre + current_pattern.get_position(t)
 	bobber.position = get_local_mouse_position()
 	var dist := bobber.position.distance_to(target)
 	shadow.position = target
