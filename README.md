@@ -57,7 +57,7 @@ Shooting - left click (only during night)
 Farm / Harvest - F
 Inventory - E
 Settings - Esc
+Cast - C
+Ammo/Seeds - 1 to 9
+Heal - H
 Menu Navigation - Mouse or Arrow Keys and Enter
-
-
-

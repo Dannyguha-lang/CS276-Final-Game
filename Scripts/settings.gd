@@ -9,6 +9,7 @@ extends PanelContainer
 @onready var shop = get_node_or_null("../Shop")
 @onready var inventory = get_node_or_null("../Inventory")
 @onready var status = get_node_or_null("../Status")
+@onready var credits = get_node_or_null("../../Credits")
 var currentType = "None"
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -32,6 +33,8 @@ func _input(event: InputEvent) -> void:
 		if inventory and inventory.visible:
 			inventory.toggleInventory()
 			return
+		if credits and credits.visible:
+			credits.hide()
 		toggleSettings()
 		
 func toggleSettings():

@@ -16,6 +16,7 @@ const DIFFICULTIES := ["Easy", "Normal", "Hard", "Hardcore"]
 @onready var credits: PanelContainer = $"../Credits"
 @onready var settings: PanelContainer = $"../UIRoot/Settings"
 @onready var highScores: PanelContainer = $"../HighScores"
+@onready var ropes = $"../Ropes"
 var difficulty_index := 0
 
 func _ready() -> void:
@@ -62,6 +63,7 @@ func _on_credits_pressed() -> void:
 	
 func toggleMenu():
 	visible = not visible
+	ropes.visible = not ropes.visible
 	highScores.visible = not highScores.visible
 	if visible:
 		start.grab_focus()
