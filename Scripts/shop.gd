@@ -12,9 +12,12 @@ func _ready() -> void:
 		
 func closeShop():
 	hide()
+	AudioManager.play_sfx("res://Audio/SFX/UI/menu_close.wav", -18.0)
 
 func openShop():
 	show()
+	AudioManager.play_sfx("res://Audio/SFX/UI/shop_open.wav", -15.0)
+
 
 func buyUpgrade(id):
 	var money = Inventory.getCoins()
@@ -25,11 +28,13 @@ func buyUpgrade(id):
 	if current_levels[id] >= upgrade["maxLevel"]:
 		return false
 	var cost = upgrade["initialCost"] + (upgrade["initialCost"] * upgrade["costMult"] * current_levels[id])
-	if money <= cost :
+	if money <= cost:
+		AudioManager.play_sfx("res://Audio/SFX/UI/not_enough_money.wav", -14.0)
 		return false
 	Inventory.updateCoins(cost * -1)
 	current_levels[id] += 1
-	Player.increaseBattleStat(id,upgrade["effect"])
+	Player.increaseBattleStat(id, upgrade["effect"])
+	AudioManager.play_sfx("res://Audio/SFX/UI/purchase.wav", -12.0)
 	buildShop()
 	return true
 

@@ -48,12 +48,17 @@ func equipItem():
 		"weapons":
 			if Player.equipWeapon(current_id):
 				equip_item.disabled = true
+				AudioManager.play_sfx("res://Audio/SFX/UI/confirm.wav", -15.0)
 		"rods":
 			if Player.equipRod(current_id):
 				equip_item.disabled = true
+				AudioManager.play_sfx("res://Audio/SFX/UI/confirm.wav", -15.0)
 		"hoes":
 			if Player.equipHoe(current_id):
 				equip_item.disabled = true
+				AudioManager.play_sfx("res://Audio/SFX/UI/confirm.wav", -15.0)
+				
+
 func changeItem(item,image,iamount,value, id,type):
 	current_type = type
 	current_image = image

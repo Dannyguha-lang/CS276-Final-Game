@@ -4,6 +4,8 @@ extends CharacterBody2D
 @export var SPEED = 300.0
 const MIN_POS = Vector2(54, 95)
 const MAX_POS = Vector2(1460, 860)
+const FOOTSTEP_INTERVAL: float = 0.35
+var footstep_timer: float = 0.0
 
 var max_health: float:
 	get:
@@ -51,8 +53,13 @@ func _physics_process(delta: float) -> void:
 		direction = wasd.normalized()
 
 	velocity = direction * SPEED * status_effects.speed_mult
+
+	var previous_position := global_position
+	
 	move_and_slide()
 	global_position = global_position.clamp(MIN_POS, MAX_POS)
+
+	update_footsteps(delta, previous_position)
 	
 	if fire_cooldown > 0:
 		fire_cooldown -= delta
@@ -77,6 +84,12 @@ func shoot() -> void:
 	var gun = Player.getWeapon()
 	fire_rate = gun["fire rate"]
 	fire_cooldown = fire_rate * status_effects.atk_speed_mult
+
+	AudioManager.play_sfx(
+		"res://Audio/SFX/Combat/shoot_%d.ogg" % randi_range(0, 2),
+		-28.0,
+		randf_range(0.95, 1.05)
+	)
 	for i in range(gun["multishot"]):
 		var bullet = bullet_scene.instantiate()
 		_apply_ability_modifier(bullet)
@@ -146,12 +159,29 @@ func _apply_ability_modifier(bullet: Node2D) -> void:
 			bullet.element_type = "none"
 			bullet.damage = 17.5
 
-func takeDamage(amount: float,element:String) -> void:
+func takeDamage(amount: float, element: String) -> void:
 	Player.takeDamage(amount)
+<<<<<<< HEAD
 	
 	if element != "none" and status_effects:
 		status_effects.apply_effect(element)
 		
+=======
+
+	if health > 0:
+		AudioManager.play_sfx(
+			"res://Audio/SFX/Combat/player_hurt.ogg",
+			-12.0,
+			randf_range(0.95, 1.05)
+		)
+
+	var message = "OUCH! -%d HP  |  HP: %d/%d" % [
+		int(amount),
+		int(health),
+		int(max_health)
+	]
+
+>>>>>>> c0a147eafa3c641ac8f94c9ba5aeedf726580639
 	modulate = Color.RED
 	await get_tree().create_timer(0.15).timeout
 
@@ -164,9 +194,24 @@ func takeDamage(amount: float,element:String) -> void:
 		die()
 
 func die() -> void:
+	AudioManager.play_sfx(
+		"res://Audio/SFX/Combat/player_death.ogg",
+		-10.0
+	)
+
 	set_physics_process(false)
 	get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
-	
+
 func _exit_tree() -> void:
 	Player.saved_position = global_position
 	Player.has_saved_position = true
+
+func update_footsteps(delta: float, previous_position: Vector2) -> void:
+	if global_position.distance_to(previous_position) > 0.1:
+		footstep_timer -= delta
+
+		if footstep_timer <= 0.0:
+			AudioManager.play_footstep()
+			footstep_timer = FOOTSTEP_INTERVAL
+	else:
+		footstep_timer = 0.0

@@ -9,9 +9,11 @@ func updateType(type,num):
 func chooseFish(type):
 	if type == Inventory.selected_fish:
 		Inventory.selected_fish = "None"
+		AudioManager.play_sfx("res://Audio/SFX/UI/button_click.wav", -18.0)
 		ExpandCollapse()
 	elif type in Inventory.fish and Inventory.fish[type] > 0:
 		Inventory.selected_fish = type
+		AudioManager.play_sfx("res://Audio/SFX/UI/button_click.wav", -18.0)
 		ExpandCollapse()
 	
 func ExpandCollapse():

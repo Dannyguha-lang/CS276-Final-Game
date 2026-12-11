@@ -7,6 +7,8 @@ extends PanelContainer
 @onready var phase_label: Label = $"Bar List/Phase Label"
 @onready var health_label: Label = $"Bar List/Health Bar"
 
+var last_countdown_second: int = -1
+
 func _ready() -> void:
 	update_money()
 
@@ -24,6 +26,22 @@ func update_time() -> void:
 	var minutes: int = floori(remaining / 60.0)
 	var seconds: int = remaining % 60
 	time_label.text = "Time: %02d:%02d" % [minutes, seconds]
+
+	# Play a countdown sound during the final 5 seconds.
+	if remaining >= 1 and remaining <= 5:
+		if remaining != last_countdown_second:
+			AudioManager.play_sfx(
+				"res://Audio/SFX/UI/countdown.wav",
+				-16.0
+			)
+			last_countdown_second = remaining
+	else:
+		last_countdown_second = -1
+
+	if remaining >= 1 and remaining <= 5:
+		time_label.modulate = Color("#FF5555")
+	else:
+		time_label.modulate = Color.WHITE
 
 func update_phase() -> void:
 	var day_number: int = Inventory.current_cycle + 1

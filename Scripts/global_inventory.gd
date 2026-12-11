@@ -113,6 +113,7 @@ func sellSeeds(type:String,number:int) -> bool:
 		return false
 	if useSeeds(type,number):
 		coins += sell_values[type]
+		AudioManager.play_sfx("res://Audio/SFX/UI/sell_coins.wav", -14.0)
 		return true
 	return false
 
@@ -121,6 +122,7 @@ func sellAmmo(type:String,number:int) -> bool:
 		return false
 	if useAmmo(type,number):
 		coins += sell_values[type] * 2
+		AudioManager.play_sfx("res://Audio/SFX/UI/sell_coins.wav", -14.0)
 		return true
 	return false
 	
@@ -129,6 +131,7 @@ func sellFish(type:String,number:int) -> bool:
 		return false
 	if useFish(type,number):
 		coins += sell_values[type] 
+		AudioManager.play_sfx("res://Audio/SFX/UI/sell_coins.wav", -14.0)
 		return true
 	return false
 	
@@ -136,6 +139,7 @@ func sellGun(id):
 	if id in weapons:
 		coins += sell_values[weapons[id]["rarity"]]
 		weapons.erase(id)
+		AudioManager.play_sfx("res://Audio/SFX/UI/sell_coins.wav", -14.0)
 		return true
 	return false
 

@@ -29,6 +29,8 @@ func _input(event) -> void:
 	if state == State.GUESS and event.is_action_pressed("cast"):
 		guess()
 func start() -> void:
+	AudioManager.play_minigame_music("res://Audio/BGM/fishing.mp3")
+
 	show()
 	await get_tree().process_frame
 	centre = water.size / 2.0
@@ -69,6 +71,7 @@ func _process(delta: float) -> void:
 			if t >= period * cycles_visible + hidden_time:
 				state = State.GUESS
 				bobber.show()
+				AudioManager.play_sfx("res://Audio/SFX/Fishing/fishing_ready.wav", -16.0)
 		State.GUESS:
 			prompt.show_status("Use %s to guess where the fish is" % [InputMap.action_get_events("cast")[0].as_text_physical_keycode()])
 			t+=delta
@@ -112,25 +115,46 @@ func calculateCatch():
 		
 	return "fish"
 	
+
 func guess() -> void:
 	state = State.REVEAL
-	#target = centre + pattern(t)
-	target = centre + current_pattern.get_position(t)
+
+	# Play water splash sound.
+	AudioManager.play_sfx("res://Audio/SFX/Fishing/water_splash.wav", -12.0, randf_range(0.95, 1.05))
+
+	target = centre + pattern(t)
 	bobber.position = get_local_mouse_position()
 	var dist := bobber.position.distance_to(target)
 	shadow.position = target
 	shadow.show()
-	
+
 	var catch = calculateCatch()
 	var rarity = calculateRarity(dist)
+
 	await get_tree().create_timer(1).timeout
 	shadow.hide()
-	Inventory.addFish(catch,rarity)
-	prompt.show_status("catch: %s \n rarity: %s" % [catch,rarity])
+	Inventory.addFish(catch, rarity)
+
+	# Play reward sound based on rarity.
+	match rarity:
+		"legendary":
+			AudioManager.play_sfx("res://Audio/SFX/Fishing/fishing_rare.wav", -8.0)
+		"epic":
+			AudioManager.play_sfx("res://Audio/SFX/Fishing/fishing_rare.wav", -10.0)
+		"rare":
+			AudioManager.play_sfx("res://Audio/SFX/Fishing/fishing_rare.wav", -12.0)
+		_:
+			AudioManager.play_sfx("res://Audio/SFX/Fishing/fishing_success.wav", -15.0)
+
+	prompt.show_status("catch: %s \n rarity: %s" % [catch, rarity])
+
 	await get_tree().create_timer(2).timeout
 	start()
 	
+
 func end() -> void:
+	AudioManager.stop_minigame_music("res://Audio/BGM/fishing.mp3")
+	
 	state = State.IDLE
 	hide()		
 

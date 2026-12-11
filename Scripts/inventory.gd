@@ -30,6 +30,7 @@ func _ready() -> void:
 	var types = ["seeds","ammo","fish","weapons","hoes","rods"]
 	for t in types:
 		var button = Button.new()
+		button.pressed.connect(func(): AudioManager.play_sfx("res://Audio/SFX/UI/button_click.wav", -18.0))
 		
 		button.text = t
 		button.custom_minimum_size = Vector2(96, -1)
@@ -38,8 +39,11 @@ func _ready() -> void:
 
 func toggleInventory():
 	visible = not visible
+	AudioManager.play_sfx("res://Audio/SFX/UI/inventory_open.wav", -15.0)
 
 func changeType(type:String):
+	AudioManager.play_sfx("res://Audio/SFX/UI/category_switch.wav", -16.0)
+
 	currentType = type
 	buildInventory(true)
 	
@@ -80,6 +84,7 @@ func buildInventory(flag):
 					rows.add_child(row)
 				row = HBoxContainer.new()
 			var button = Button.new()
+			button.pressed.connect(func(): AudioManager.play_sfx("res://Audio/SFX/UI/button_click.wav", -18.0))
 			var image = TextureRect.new()
 			var text = Label.new()
 			var box = VBoxContainer.new()
@@ -118,6 +123,7 @@ func buildInventory(flag):
 				row = HBoxContainer.new()
 				
 			var button = Button.new()
+			button.pressed.connect(func(): AudioManager.play_sfx("res://Audio/SFX/UI/button_click.wav", -18.0))
 			var image = TextureRect.new()
 			var text = Label.new()
 			var amount = Label.new()

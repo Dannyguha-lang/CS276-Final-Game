@@ -353,6 +353,13 @@ size_flags_horizontal = 4
 theme_type_variation = &"PlankMuted"
 text = "Credits"
 
+[node name="Tutorial" type="Button" parent="UI/Menu/MarginContainer/VBoxContainer" unique_id=183672339]
+custom_minimum_size = Vector2(360, 62)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"PlankMuted"
+text = "Tutorial"
+
 [node name="Quit" type="Button" parent="UI/Menu/MarginContainer/VBoxContainer" unique_id=270881799]
 custom_minimum_size = Vector2(360, 62)
 layout_mode = 2

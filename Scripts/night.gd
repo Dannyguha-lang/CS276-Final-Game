@@ -3,6 +3,7 @@ extends Node2D
 @onready var timer = $Timer
 
 func _ready() -> void:
+	AudioManager.play_music("res://Audio/BGM/night.ogg")
 	FarmingState.restore_farm_state()
 	
 	Inventory.time = "night"
@@ -20,5 +21,6 @@ func turnDay():
 	$EnemySpawner.stopTimer()
 	for enemy in get_tree().get_nodes_in_group("enemy"):
 		enemy.queue_free()
+	AudioManager.play_sfx("res://Audio/SFX/Transitions/new_day.wav", -12.0)
 	get_tree().change_scene_to_file("res://Scenes/day.tscn")
 	
