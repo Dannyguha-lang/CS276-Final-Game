@@ -4,6 +4,9 @@ extends CharacterBody2D
 const MIN_POS = Vector2(54, 95)
 const MAX_POS = Vector2(1460, 860)
 const FOOTSTEP_INTERVAL: float = 0.35
+const regen_interval: float = 1.0
+
+var regen_timer: float = 0.0
 var footstep_timer: float = 0.0
 
 func _ready() -> void:
@@ -29,6 +32,14 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	global_position = global_position.clamp(MIN_POS, MAX_POS)
 
+	if Inventory.time == "day" and Player.battle_stats["Regen"] > 0.0 and Player.current_health < float(Player.battle_stats["Max Health"]):
+		regen_timer += delta
+		if regen_timer >= regen_interval:
+			regen_timer -= regen_interval
+			Player.heal(Player.battle_stats["Regen"] * regen_interval)
+	else:
+		regen_timer = 0.0
+		
 	update_footsteps(delta, previous_position)
 
 func _exit_tree() -> void:

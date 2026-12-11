@@ -21,8 +21,6 @@ func _ready() -> void:
 
 
 func start(seed_name: String) -> void:
-	AudioManager.play_minigame_music("res://Audio/BGM/planting.ogg")
-
 	minigame_active = true
 	minigame_t = 0.0
 
@@ -81,8 +79,6 @@ func cancel() -> void:
 
 
 func _close_minigame() -> void:
-	AudioManager.stop_minigame_music("res://Audio/BGM/planting.ogg")
-
 	minigame_active = false
 	hide()
 	set_process(false)
