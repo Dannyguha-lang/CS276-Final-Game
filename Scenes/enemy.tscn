@@ -6,6 +6,17 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ayv6d"]
 size = Vector2(56, 40)
 
+[sub_resource type="Gradient" id="Gradient_lamp"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1f0kj"]
+gradient = SubResource("Gradient_lamp")
+width = 128
+height = 128
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
 [node name="Enemy" type="CharacterBody2D" unique_id=1006615079]
 position = Vector2(10.999999, -1.9999999)
 scale = Vector2(0.4, 0.4)
@@ -24,3 +35,11 @@ radius = 25.0
 [node name="AttackTimer" type="Timer" parent="." unique_id=1647011737]
 
 [node name="RepathTimer" type="Timer" parent="." unique_id=466794947]
+
+[node name="Lamp1" type="PointLight2D" parent="." unique_id=1044535384]
+position = Vector2(3.4570694e-06, -2.3841858e-07)
+scale = Vector2(2.2052195, 1.5697725)
+color = Color(1, 0.82, 0.5, 1)
+energy = 0.5
+texture = SubResource("GradientTexture2D_1f0kj")
+texture_scale = 0.2

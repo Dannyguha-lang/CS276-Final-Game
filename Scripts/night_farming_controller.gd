@@ -4,28 +4,28 @@ extends Node
 @export var heal_per_second: float = 20.0
 
 @onready var player: CharacterBody2D = $"../Player"
-@onready var prompt_bar: PanelContainer = $"../UI/Prompt Bar"
-@onready var prompt_label: Label = $"../UI/Prompt Bar/Prompt"
+@onready var prompt_bar: PanelContainer = $"../UI/PromptBar"
+@onready var prompt_label: Label = $"../UI/PromptBar/Prompt"
 
 var selected_plot: FarmPlot = null
-
+var status_message = "None"
+var status_time = 0.0
 
 func _process(delta: float) -> void:
 	update_selected_plot()
-
-	if is_ui_open():
-		prompt_bar.hide()
-		return
-
+	if status_time > 0:
+		update_prompt()
+		status_time -= delta
+		
+	
 	if not is_instance_valid(selected_plot):
-		prompt_bar.hide()
 		return
 
 	# Reuse the same repair action and plot healing method.
 	if Input.is_action_pressed("farm_heal"):
 		if selected_plot.health < selected_plot.max_health:
 			selected_plot.heal(heal_per_second * delta)
-
+	
 	update_prompt()
 
 
@@ -64,28 +64,18 @@ func update_selected_plot() -> void:
 		selected_plot.set_highlighted(true)
 
 
-func is_ui_open() -> bool:
-	for path in [
-		"UI/UIRoot/Inventory",
-		"UI/UIRoot/Settings"
-	]:
-		var panel := get_parent().get_node_or_null(path) as Control
-
-		if panel != null and panel.is_visible_in_tree():
-			return true
-
-	return false
-
-
 func update_prompt() -> void:
 	# Hide health information for untouched, invulnerable plots.
-	if not Difficulty.attack_plots:
-		if selected_plot.health >= selected_plot.max_health:
-			prompt_bar.hide()
-			return
 
 	prompt_bar.show()
-
+	if status_time > 0:
+		prompt_label.text = status_message
+		return
+	
+	if not Difficulty.attack_plots:
+		if selected_plot.health >= selected_plot.max_health:
+			return
+			
 	var health_text: String = "Plot HP: %d/%d" % [
 		ceili(selected_plot.health),
 		ceili(selected_plot.max_health)
@@ -107,3 +97,7 @@ func update_prompt() -> void:
 		key_text = events[0].as_text()
 
 	prompt_label.text = health_text + " | Hold " + key_text + " to repair"
+
+func show_status(message: String) -> void:
+	status_message = message
+	status_time = 0.5

@@ -31,6 +31,19 @@ var rod_id = 0
 var base_rod = {"Fishing Speed":0.25,"Fishing Luck":0.25}
 var base_hoe = {"Harvest Speed":0.25,"Harvest Luck":0.25}
 
+signal music_volume_changed
+signal effect_volume_changed
+
+var music_volume := 1.0:
+	set(value):
+		music_volume = clampf(value, 0.0, 1.0)
+		music_volume_changed.emit()
+
+var effect_volume := 1.0:
+	set(value):
+		effect_volume = clampf(value, 0.0, 1.0)
+		effect_volume_changed.emit()
+
 func resetInventory():
 	seeds = {"tomato":10,"cucumber":10,"corn":10,"pumpkin":10,"onion":10,"chilli":10,"radish":10,"potato":10,"carrot":10}
 	ammo = {"tomato":10000,"cucumber":10000,"corn":100000,"pumpkin":100000,"onion":10000,"chilli":100000,"radish":100000,"potato":100000,"carrot":1000000}
@@ -155,21 +168,28 @@ func addCycle():
 func spawnLoot():
 	var rng = randf()
 	var chance = Player.battle_stats["Drop Chance"]
+	var message = ""
 	if rng < 2 * chance:
 		var rarity = calculateRarity()
 		rng = randi_range(0,1)
 		if rng == 1:
+			message += "+ %s hoe," % rarity
 			createNewHoe(rarity)
 		else:
+			message += "+ %s rod," % rarity
 			createNewRod(rarity)
 	rng = randf()	
 	if rng < 5 * chance:
 		var pool = ["tomato","cucumber","corn","pumpkin","onion","chilli","radish","potato","carrot"]
 		rng = randi_range(0,len(pool)-1)
 		var loot = pool[rng]
+		message += "+ 1 %s seeds," % loot
 		addSeeds(loot,1)
-	rng = randi_range(0,3)
+	rng = randi_range(1,3)
+	message += "+ %s coins" % str(rng)
 	updateCoins(rng)
+	if time == "night":
+		get_tree().current_scene.get_node("NightFarmingController").show_status(message)
 		
 
 func createNewGun(type,rarity):
@@ -204,7 +224,7 @@ func createNewRod(rarity):
 	var rod = {}
 	var speed_mult = randf_range(max(1,fire_range[rarity] - 0.5),fire_range[rarity])
 	rod["rarity"] = rarity
-	rod["type"] = "hoe"
+	rod["type"] = "rod"
 	rod["Fishing Speed"] = base_rod["Fishing Speed"] * speed_mult
 	var luck_mult = randf_range(max(1,fire_range[rarity] - 0.5),fire_range[rarity])
 	rod["Fishing Luck"] = base_rod["Fishing Luck"] * luck_mult

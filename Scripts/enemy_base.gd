@@ -116,7 +116,7 @@ func takeDamage(amount: float, attack_element := "none") -> void:
 	else:
 		AudioManager.play_sfx(
 			"res://Audio/SFX/Combat/enemy_hit.ogg",
-			-20.0,
+			-20.0 ,
 			randf_range(0.9, 1.1)
 		)
 		
