@@ -35,6 +35,7 @@ func _ready() -> void:
 	choose_target()
 	
 	attack_timer.one_shot = true
+	print(attack_cooldown)
 	attack_timer.wait_time = attack_cooldown
 	attack_timer.start()
 	repath_timer.one_shot = true
@@ -112,14 +113,18 @@ func behave() -> void:
 		move_toward_target()
 		
 func takeDamage(amount: float, attack_element := "none") -> void:
-<<<<<<< HEAD
-	health -= amount * Elements.attackMultiplier(attack_element, element) 
+	health -= amount * Elements.attackMultiplier(attack_element, element)
 	if attack_element != "none" and status_effects:
 		status_effects.apply_effect(attack_element)
-=======
-	health -= amount * Elements.attackMultiplier(attack_element, element)
+		
+	modulate = Color.RED
+	await get_tree().create_timer(0.15).timeout
 
->>>>>>> c0a147eafa3c641ac8f94c9ba5aeedf726580639
+	if not is_inside_tree():
+		return
+
+	modulate = Color.WHITE
+
 	if health <= 0.0:
 		die()
 	else:
