@@ -9,7 +9,7 @@ var saved_position: Vector2 = Vector2.ZERO
 var has_saved_position: bool = false
 
 func resetPlayer():
-	battle_stats = {"Max Health":100,"Regen":0.5,"Speed":300,"Drop Chance":0.05,"Damage":10}
+	battle_stats = {"Max Health":100,"Regen":1.0,"Speed":300,"Drop Chance":0.05,"Damage":10}
 	skill_stats = {"Fishing Speed":1.0,"Fishing Luck":1.0,"Harvest Speed":1.0,"Harvest Luck":1.0}
 	saved_position = Vector2.ZERO
 	has_saved_position= false

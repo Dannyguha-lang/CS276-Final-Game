@@ -179,7 +179,7 @@ func spawnLoot():
 			message += "+ %s rod," % rarity
 			createNewRod(rarity)
 	rng = randf()	
-	if rng < 5 * chance:
+	if rng < 10 * chance:
 		var pool = ["tomato","cucumber","corn","pumpkin","onion","chilli","radish","potato","carrot"]
 		rng = randi_range(0,len(pool)-1)
 		var loot = pool[rng]
