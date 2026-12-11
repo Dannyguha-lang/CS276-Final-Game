@@ -35,7 +35,6 @@ func _ready() -> void:
 	choose_target()
 	
 	attack_timer.one_shot = true
-	print(attack_cooldown)
 	attack_timer.wait_time = attack_cooldown
 	attack_timer.start()
 	repath_timer.one_shot = true

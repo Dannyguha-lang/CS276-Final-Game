@@ -22,7 +22,7 @@ var damage_range = {"common":1.0,"uncommon":1.5,"rare":2.0,"epic":2.5,"legendary
 var fire_range = {"common":1.0,"uncommon":1.25,"rare":1.5,"epic":1.75,"legendary":2.0}
 var current_id = 0
 const rarity_colours := {"common":"#b9b4b0","uncommon":"#8bcb27","rare":"#3b9bf0","epic":"#b05cf0","legendary":"#f2c230"}
-var heal_values = {"common":1,"uncommon":2,"rare":5,"epic":10,"legendary":20}
+var heal_values = {"common":2,"uncommon":4,"rare":10,"epic":20,"legendary":40}
 
 var hoes = {}
 var hoe_id = 0
