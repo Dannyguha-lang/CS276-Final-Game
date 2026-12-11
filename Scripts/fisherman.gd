@@ -12,6 +12,6 @@ func _process(delta: float) -> void:
 		game.start()
 		settings.hide()
 		inventory.hide()
-	elif position.distance_to(player.position) > 80 and game_open:
+	elif position.distance_to(player.position) > 80 and game.visible:
 		game_open = false
 		game.end()
