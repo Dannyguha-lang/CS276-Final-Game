@@ -1,0 +1,27 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bbhof2op7b6pk"]
+
+[ext_resource type="Texture2D" uid="uid://drfordvfy1n6n" path="res://Art/enemies/spider.png" id="1_c36rq"]
+[ext_resource type="Texture2D" uid="uid://btu6685uempnr" path="res://Art/enemies/spider_walk1.png" id="2_mk33o"]
+[ext_resource type="Texture2D" uid="uid://ckwbly0cifc7n" path="res://Art/enemies/spider_walk2.png" id="3_xe5am"]
+
+[resource]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_c36rq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_mk33o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_xe5am")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]

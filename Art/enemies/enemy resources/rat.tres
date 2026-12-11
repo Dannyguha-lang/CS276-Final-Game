@@ -1,0 +1,26 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dbpjrf8ipx7sw"]
+
+[ext_resource type="Texture2D" uid="uid://cx7hgfp58dsy2" path="res://Art/enemies/rat.png" id="1_akb4o"]
+[ext_resource type="Texture2D" uid="uid://o37752p1y7ik" path="res://Art/enemies/rat_walk.png" id="2_l4c8k"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_akb4o")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_akb4o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_l4c8k")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]

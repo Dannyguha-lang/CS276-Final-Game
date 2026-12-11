@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://bpwi37bd77ait"]
 
 [ext_resource type="Script" uid="uid://t8qsinls52l0" path="res://Scripts/enemy_base.gd" id="1_7k104"]
-[ext_resource type="Texture2D" uid="uid://b2dtouh737vjy" path="res://Art/Enemy sprites/frog.png" id="2_4gyqm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ayv6d"]
 size = Vector2(56, 40)
@@ -22,8 +21,7 @@ position = Vector2(10.999999, -1.9999999)
 scale = Vector2(0.4, 0.4)
 script = ExtResource("1_7k104")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=398730594]
-texture = ExtResource("2_4gyqm")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1311237170]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=54630104]
 shape = SubResource("RectangleShape2D_ayv6d")

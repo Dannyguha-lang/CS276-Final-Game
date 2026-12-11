@@ -159,8 +159,11 @@ func _apply_ability_modifier(bullet: Node2D) -> void:
 			bullet.element_type = "none"
 			bullet.damage = 17.5
 
-func takeDamage(amount: float, element: String) -> void:
+func takeDamage(amount: float, element: String = "none") -> void:
 	Player.takeDamage(amount)
+
+	if element != "none" and status_effects:
+		status_effects.apply_effect(element)
 
 	if health > 0:
 		AudioManager.play_sfx(
@@ -168,12 +171,6 @@ func takeDamage(amount: float, element: String) -> void:
 			-12.0,
 			randf_range(0.95, 1.05)
 		)
-
-	var message = "OUCH! -%d HP  |  HP: %d/%d" % [
-		int(amount),
-		int(health),
-		int(max_health)
-	]
 
 	modulate = Color.RED
 	await get_tree().create_timer(0.15).timeout

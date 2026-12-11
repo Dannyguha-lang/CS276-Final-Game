@@ -18,6 +18,6 @@ func attack():
 		mode = "attack"
 		nav.target_desired_distance = attack_range
 	elif target and mode == "attack":
-		#target.takeDamage(damage,element)
+		target.takeDamage(damage,element)
 		die()
 		
